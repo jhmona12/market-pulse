@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-29T21:21:55.252Z",
+  "generatedAt": "2026-11-30T08:35:49.043Z",
   "model": {
     "status": "ready",
-    "generatedAt": "2026-11-29T21:18:59.659839+00:00",
+    "generatedAt": "2026-11-30T08:32:53.158482+00:00",
     "asOfDate": "2026-11-27",
     "expectedAsOfDate": "2026-11-27",
     "isStale": false,
@@ -1438,10 +1438,9 @@
   },
   "note": {
     "headline": "Inflation and rates risk remain the main constraint on high-beta exposure.",
-    "body": "Stock-market rebounds tend to give way to lower lows if they happen while the Fed is raising interest rates. 52% of screened names are above both the 50-day and 200-day averages; trend-confirmed model leaders are MRNA, CSGP, HPQ.",
+    "body": "Ueda pointed out that the producer price index in Japan has remained high at about 7%, due to AI-related demand, high oil prices, and yen depreciation. 52% of screened names are above both the 50-day and 200-day averages; trend-confirmed model leaders are MRNA, CSGP, HPQ.",
     "changed": [
-      "Rates: Stock-market rebounds tend to give way to lower lows if they happen while the Fed is raising interest rates. (M1)",
-      "Earnings: No broad earnings-linked signal cleared the current screen; treat company reports as name-specific risk rather than a market driver.",
+      "Earnings: Post-report reactions skew positive, but confirm whether the strength clusters by sector before treating it as a broader risk-on signal.",
       "Retail attention: WIX, SPCX, VOO, QQQ have the strongest filtered Reddit attention in the authenticated sample; use it as a crowding check, not verified news.",
       "Breadth: 64% of the screened universe is above the 50-day average, 62% is above the 200-day, and 52% clears both trend lines.",
       "Tactical implication: MRNA (Top Decile), CSGP (Top Decile), HPQ (Top Decile), RDDT (Model Rebound Watch) are the setups that currently merit review after the market backdrop is considered."
@@ -1458,12 +1457,12 @@
     "model": "gpt-5-nano",
     "usage": {
       "model": "gpt-5-nano",
-      "inputTokens": 109444,
+      "inputTokens": 111805,
       "cachedInputTokens": 0,
-      "outputTokens": 2549,
+      "outputTokens": 2710,
       "reasoningTokens": 0,
-      "totalTokens": 111993,
-      "estimatedCostUsd": 0.006492,
+      "totalTokens": 114515,
+      "estimatedCostUsd": 0.006674,
       "pricingPerMillion": {
         "input": 0.05,
         "cachedInput": 0.005,
@@ -1472,39 +1471,9 @@
     },
     "companyContextCount": 12,
     "headline": "Inflation and rates risk remain the main constraint on high-beta exposure.",
-    "macroView": "Stock-market rebounds tend to give way to lower lows if they happen while the Fed is raising interest rates. Next macro decision points: Gross Domestic Product on 2026-12-02; Employment Situation on 2026-12-04; FOMC Rate Decision on 2026-12-09. Sector confirmation: Consumer Staples +6.73% over 30D, +12.43% vs SPY; Real Estate +4.77% over 30D, +10.47% vs SPY; Communication Services +4.21% over 30D, +9.91% vs SPY.",
+    "macroView": "Ueda pointed out that the producer price index in Japan has remained high at about 7%, due to AI-related demand, high oil prices, and yen depreciation. Next macro decision points: Gross Domestic Product on 2026-12-02; Employment Situation on 2026-12-04; FOMC Rate Decision on 2026-12-09. Sector confirmation: Consumer Staples +6.73% over 30D, +12.43% vs SPY; Real Estate +4.77% over 30D, +10.47% vs SPY; Communication Services +4.21% over 30D, +9.91% vs SPY.",
     "dailyRead": null,
     "recommendations": [
-      {
-        "symbol": "MRVL",
-        "action": "Watch for activation",
-        "conviction": "Review",
-        "setup": "Model rebound watch",
-        "whyNow": "Rank #3 of 499; -27.34% 60-day return versus SPY; below one or both major moving averages.",
-        "rationale": "The model ranks MRVL highly, but price has not confirmed a rebound. Requires a close above $149.76 within 5 trading days before it is actionable. Rank #3 of 499; -27.34% 60-day return versus SPY; below one or both major moving averages.",
-        "companyOverview": "To deliver the data infrastructure technology that connects the world, we're building solutions on the most powerful foundation: our partnerships with our customers. Trusted by the world's leading technology companies for over 30 years, we move, store, process and secure the world's data with semiconductor solutions...",
-        "marketCap": "$123.2B",
-        "earningsContext": "Last reported 2026-08-27 for the Jul 2026 fiscal quarter; EPS 0.62 versus consensus 0.65; surprise -4.62%. Exact next report date was not available; Nasdaq lists the next forecast fiscal period as Oct 2026 with consensus 0.79.",
-        "recentNews": "No clear recent company-specific catalyst was found in the supplied headlines.",
-        "macroLink": "Portfolio backdrop, not a company catalyst: Stock-market rebounds tend to give way to lower lows if they happen while the Fed is raising interest rates.",
-        "macroEvidence": "MarketWatch Top Stories RSS, 2026-11-29: A stock-market bottom could be forming - but the Fed remains a wild card",
-        "modelEvidence": "Rank #3 of 499; 99.6 percentile; reasons: Long-horizon momentum ahead of sector median; Liquid versus universe.",
-        "technicalEvidence": "7D +14.93%; 14D -10.35%; 30D -44.15%; 60D vs SPY -27.34%; RSI 50; below one or both major moving averages",
-        "momentumEvidence": "Model rebound watch; risk flags: Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation.",
-        "risk": "Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation",
-        "invalidation": "Downgrade if price loses trend confirmation, the model rank falls materially, or sector confirmation weakens.",
-        "sourceRefs": [
-          "C3-IR",
-          "C3-EARNINGS",
-          "C3-MARKETCAP",
-          "S4"
-        ],
-        "setupTags": [
-          "Model Rebound Watch",
-          "Not Momentum Confirmed",
-          "Activation Pending"
-        ]
-      },
       {
         "symbol": "INTC",
         "action": "Watch for activation",
@@ -1516,18 +1485,19 @@
         "marketCap": "$305.1B",
         "earningsContext": "Last reported 2026-10-29 for the Sep 2026 fiscal quarter; EPS 0.41 versus consensus 0.28; surprise 46.43%. Exact next report date was not available; Nasdaq lists the next forecast fiscal period as Dec 2026 with consensus 0.15.",
         "recentNews": "No clear recent company-specific catalyst was found in the supplied headlines.",
-        "macroLink": "Portfolio backdrop, not a company catalyst: Stock-market rebounds tend to give way to lower lows if they happen while the Fed is raising interest rates.",
-        "macroEvidence": "MarketWatch Top Stories RSS, 2026-11-29: A stock-market bottom could be forming - but the Fed remains a wild card",
+        "macroLink": "Portfolio backdrop, not a company catalyst: Ueda pointed out that the producer price index in Japan has remained high at about 7%, due to AI-related demand, high oil prices, and yen depreciation.",
+        "macroEvidence": "CNBC Top News RSS, 2026-11-30: Bank of Japan flags monthly core inflation could exceed 3% in 2027, raising rate hike expectations",
         "modelEvidence": "Rank #2 of 499; 99.8 percentile; reasons: Long-horizon momentum ahead of sector median; Liquid versus universe.",
         "technicalEvidence": "7D +11.93%; 14D -3.79%; 30D -39.91%; 60D vs SPY -31.68%; RSI 52; below one or both major moving averages",
         "momentumEvidence": "Model rebound watch; risk flags: Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation.",
         "risk": "Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation",
         "invalidation": "Downgrade if price loses trend confirmation, the model rank falls materially, or sector confirmation weakens.",
         "sourceRefs": [
-          "C2-IR",
           "C2-EARNINGS",
+          "C2-IR",
           "C2-MARKETCAP",
-          "S4"
+          "S1",
+          "S2"
         ],
         "setupTags": [
           "Model Rebound Watch",
@@ -1536,58 +1506,30 @@
         ]
       },
       {
-        "symbol": "RDDT",
+        "symbol": "MRVL",
         "action": "Watch for activation",
         "conviction": "Review",
         "setup": "Model rebound watch",
-        "whyNow": "Rank #1 of 499; -36.07% 60-day return versus SPY; below one or both major moving averages.",
-        "rationale": "The model ranks RDDT highly, but price has not confirmed a rebound. Requires a close above $99.40 within 5 trading days before it is actionable. Rank #1 of 499; -36.07% 60-day return versus SPY; below one or both major moving averages.",
-        "companyOverview": "Reddit is a community of communities. Built on shared interests and passions, it is home to the most open and authentic conversations online. Every day, millions of people post, vote, comment, and search for answers across nearly every topic imaginable, and brands build trusted relationships with their audiences. Wi...",
-        "marketCap": "$18.1B",
-        "earningsContext": "Last reported 2026-10-29 for the Sep 2026 fiscal quarter; EPS 1.4 versus consensus 1.31; surprise 6.87%. Exact next report date was not available; Nasdaq lists the next forecast fiscal period as Dec 2026 with consensus 1.76.",
+        "whyNow": "Rank #3 of 499; -27.34% 60-day return versus SPY; below one or both major moving averages.",
+        "rationale": "The model ranks MRVL highly, but price has not confirmed a rebound. Requires a close above $149.76 within 5 trading days before it is actionable. Rank #3 of 499; -27.34% 60-day return versus SPY; below one or both major moving averages.",
+        "companyOverview": "To deliver the data infrastructure technology that connects the world, we're building solutions on the most powerful foundation: our partnerships with our customers. Trusted by the world's leading technology companies for over 30 years, we move, store, process and secure the world's data with semiconductor solutions...",
+        "marketCap": "$123.2B",
+        "earningsContext": "Last reported 2026-08-27 for the Jul 2026 fiscal quarter; EPS 0.62 versus consensus 0.65; surprise -4.62%. Exact next report date was not available; Nasdaq lists the next forecast fiscal period as Oct 2026 with consensus 0.79.",
         "recentNews": "No clear recent company-specific catalyst was found in the supplied headlines.",
-        "macroLink": "Portfolio backdrop, not a company catalyst: Stock-market rebounds tend to give way to lower lows if they happen while the Fed is raising interest rates.",
-        "macroEvidence": "MarketWatch Top Stories RSS, 2026-11-29: A stock-market bottom could be forming - but the Fed remains a wild card",
-        "modelEvidence": "Rank #1 of 499; 100.0 percentile; reasons: model score and technical inputs.",
-        "technicalEvidence": "7D +9.96%; 14D -4.69%; 30D -30.34%; 60D vs SPY -36.07%; RSI 49; below one or both major moving averages",
+        "macroLink": "Portfolio backdrop, not a company catalyst: Ueda pointed out that the producer price index in Japan has remained high at about 7%, due to AI-related demand, high oil prices, and yen depreciation.",
+        "macroEvidence": "CNBC Top News RSS, 2026-11-30: Bank of Japan flags monthly core inflation could exceed 3% in 2027, raising rate hike expectations",
+        "modelEvidence": "Rank #3 of 499; 99.6 percentile; reasons: Long-horizon momentum ahead of sector median; Liquid versus universe.",
+        "technicalEvidence": "7D +14.93%; 14D -10.35%; 30D -44.15%; 60D vs SPY -27.34%; RSI 50; below one or both major moving averages",
         "momentumEvidence": "Model rebound watch; risk flags: Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation.",
         "risk": "Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation",
         "invalidation": "Downgrade if price loses trend confirmation, the model rank falls materially, or sector confirmation weakens.",
         "sourceRefs": [
-          "C1-IR",
-          "C1-EARNINGS",
-          "C1-MARKETCAP",
-          "S4"
-        ],
-        "setupTags": [
-          "Model Rebound Watch",
-          "Not Momentum Confirmed",
-          "Activation Pending"
-        ]
-      },
-      {
-        "symbol": "CIEN",
-        "action": "Watch for activation",
-        "conviction": "Review",
-        "setup": "Model rebound watch",
-        "whyNow": "Rank #5 of 499; -22.97% 60-day return versus SPY; below one or both major moving averages.",
-        "rationale": "The model ranks CIEN highly, but price has not confirmed a rebound. Requires a close above $272.17 within 5 trading days before it is actionable. Rank #5 of 499; -22.97% 60-day return versus SPY; below one or both major moving averages.",
-        "companyOverview": "Ciena is the global leader in high-speed connectivity. With a focus on optical networking, we deliver an AI advantage built on decades of expertise and innovation shaped by customer co-creation. Our portfolio is designed to address rapidly evolving requirements with proven end-to-end capabilities across systems, int...",
-        "marketCap": "$36.5B",
-        "earningsContext": "Last reported 2026-09-03 for the Jul 2026 fiscal quarter; EPS 1.91 versus consensus 1.46; surprise 30.82%. Exact next report date was not available; Nasdaq lists the next forecast fiscal period as Oct 2026 with consensus 1.77.",
-        "recentNews": "No clear recent company-specific catalyst was found in the supplied headlines.",
-        "macroLink": "Portfolio backdrop, not a company catalyst: Stock-market rebounds tend to give way to lower lows if they happen while the Fed is raising interest rates.",
-        "macroEvidence": "MarketWatch Top Stories RSS, 2026-11-29: A stock-market bottom could be forming - but the Fed remains a wild card",
-        "modelEvidence": "Rank #5 of 499; 99.2 percentile; reasons: Long-horizon momentum ahead of sector median; Liquid versus universe.",
-        "technicalEvidence": "7D +9.48%; 14D -8.54%; 30D -29.36%; 60D vs SPY -22.97%; RSI 53; below one or both major moving averages",
-        "momentumEvidence": "Model rebound watch; risk flags: Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation.",
-        "risk": "Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation",
-        "invalidation": "Downgrade if price loses trend confirmation, the model rank falls materially, or sector confirmation weakens.",
-        "sourceRefs": [
-          "C5-IR",
-          "C5-EARNINGS",
-          "C5-MARKETCAP",
-          "S4"
+          "C3-EARNINGS",
+          "C3-IR",
+          "C3-MARKETCAP",
+          "S1",
+          "S7",
+          "S2"
         ],
         "setupTags": [
           "Model Rebound Watch",
@@ -1606,18 +1548,52 @@
         "marketCap": "$109.3B",
         "earningsContext": "Last reported 2026-10-22 for the Sep 2026 fiscal quarter; EPS 4.43 versus consensus 3.99; surprise 11.03%. Exact next report date was not available; Nasdaq lists the next forecast fiscal period as Dec 2026 with consensus 5.63.",
         "recentNews": "No clear recent company-specific catalyst was found in the supplied headlines.",
-        "macroLink": "Portfolio backdrop, not a company catalyst: Stock-market rebounds tend to give way to lower lows if they happen while the Fed is raising interest rates.",
-        "macroEvidence": "MarketWatch Top Stories RSS, 2026-11-29: A stock-market bottom could be forming - but the Fed remains a wild card",
+        "macroLink": "Portfolio backdrop, not a company catalyst: Ueda pointed out that the producer price index in Japan has remained high at about 7%, due to AI-related demand, high oil prices, and yen depreciation.",
+        "macroEvidence": "CNBC Top News RSS, 2026-11-30: Bank of Japan flags monthly core inflation could exceed 3% in 2027, raising rate hike expectations",
         "modelEvidence": "Rank #6 of 499; 99.0 percentile; reasons: Long-horizon momentum ahead of sector median; Liquid versus universe.",
         "technicalEvidence": "7D +11.87%; 14D -1.20%; 30D -26.31%; 60D vs SPY -30.33%; RSI 57; below one or both major moving averages",
         "momentumEvidence": "Model rebound watch; risk flags: Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation.",
         "risk": "Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation",
         "invalidation": "Downgrade if price loses trend confirmation, the model rank falls materially, or sector confirmation weakens.",
         "sourceRefs": [
-          "C6-IR",
           "C6-EARNINGS",
+          "C6-IR",
           "C6-MARKETCAP",
-          "S4"
+          "S9",
+          "S11",
+          "S2"
+        ],
+        "setupTags": [
+          "Model Rebound Watch",
+          "Not Momentum Confirmed",
+          "Activation Pending"
+        ]
+      },
+      {
+        "symbol": "CIEN",
+        "action": "Watch for activation",
+        "conviction": "Review",
+        "setup": "Model rebound watch",
+        "whyNow": "Rank #5 of 499; -22.97% 60-day return versus SPY; below one or both major moving averages.",
+        "rationale": "The model ranks CIEN highly, but price has not confirmed a rebound. Requires a close above $272.17 within 5 trading days before it is actionable. Rank #5 of 499; -22.97% 60-day return versus SPY; below one or both major moving averages.",
+        "companyOverview": "Ciena is the global leader in high-speed connectivity. With a focus on optical networking, we deliver an AI advantage built on decades of expertise and innovation shaped by customer co-creation. Our portfolio is designed to address rapidly evolving requirements with proven end-to-end capabilities across systems, int...",
+        "marketCap": "$36.5B",
+        "earningsContext": "Last reported 2026-09-03 for the Jul 2026 fiscal quarter; EPS 1.91 versus consensus 1.46; surprise 30.82%. Exact next report date was not available; Nasdaq lists the next forecast fiscal period as Oct 2026 with consensus 1.77.",
+        "recentNews": "No clear recent company-specific catalyst was found in the supplied headlines.",
+        "macroLink": "Portfolio backdrop, not a company catalyst: Ueda pointed out that the producer price index in Japan has remained high at about 7%, due to AI-related demand, high oil prices, and yen depreciation.",
+        "macroEvidence": "CNBC Top News RSS, 2026-11-30: Bank of Japan flags monthly core inflation could exceed 3% in 2027, raising rate hike expectations",
+        "modelEvidence": "Rank #5 of 499; 99.2 percentile; reasons: Long-horizon momentum ahead of sector median; Liquid versus universe.",
+        "technicalEvidence": "7D +9.48%; 14D -8.54%; 30D -29.36%; 60D vs SPY -22.97%; RSI 53; below one or both major moving averages",
+        "momentumEvidence": "Model rebound watch; risk flags: Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation.",
+        "risk": "Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation",
+        "invalidation": "Downgrade if price loses trend confirmation, the model rank falls materially, or sector confirmation weakens.",
+        "sourceRefs": [
+          "C5-EARNINGS",
+          "C5-IR",
+          "C5-MARKETCAP",
+          "S11",
+          "S13",
+          "S2"
         ],
         "setupTags": [
           "Model Rebound Watch",
@@ -1636,18 +1612,52 @@
         "marketCap": "$240.7B",
         "earningsContext": "Last reported 2026-10-21 for the Sep 2026 fiscal quarter; EPS 2.2 versus consensus 2.17; surprise 1.38%. Exact next report date was not available; Nasdaq lists the next forecast fiscal period as Dec 2026 with consensus 2.34.",
         "recentNews": "No clear recent company-specific catalyst was found in the supplied headlines.",
-        "macroLink": "Portfolio backdrop, not a company catalyst: Stock-market rebounds tend to give way to lower lows if they happen while the Fed is raising interest rates.",
-        "macroEvidence": "MarketWatch Top Stories RSS, 2026-11-29: A stock-market bottom could be forming - but the Fed remains a wild card",
+        "macroLink": "Portfolio backdrop, not a company catalyst: Ueda pointed out that the producer price index in Japan has remained high at about 7%, due to AI-related demand, high oil prices, and yen depreciation.",
+        "macroEvidence": "CNBC Top News RSS, 2026-11-30: Bank of Japan flags monthly core inflation could exceed 3% in 2027, raising rate hike expectations",
         "modelEvidence": "Rank #9 of 499; 98.4 percentile; reasons: Long-horizon momentum ahead of sector median; Liquid versus universe.",
         "technicalEvidence": "7D +5.14%; 14D -14.71%; 30D -24.08%; 60D vs SPY -28.52%; RSI 47; below one or both major moving averages",
         "momentumEvidence": "Model rebound watch; risk flags: Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation.",
         "risk": "Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation",
         "invalidation": "Downgrade if price loses trend confirmation, the model rank falls materially, or sector confirmation weakens.",
         "sourceRefs": [
-          "C9-IR",
           "C9-EARNINGS",
+          "C9-IR",
           "C9-MARKETCAP",
-          "S4"
+          "S9",
+          "S13",
+          "S2"
+        ],
+        "setupTags": [
+          "Model Rebound Watch",
+          "Not Momentum Confirmed",
+          "Activation Pending"
+        ]
+      },
+      {
+        "symbol": "FLEX",
+        "action": "Watch for activation",
+        "conviction": "Review",
+        "setup": "Model rebound watch",
+        "whyNow": "Rank #4 of 499; -29.57% 60-day return versus SPY; below one or both major moving averages.",
+        "rationale": "The model ranks FLEX highly, but price has not confirmed a rebound. Requires a close above $73.51 within 5 trading days before it is actionable. Rank #4 of 499; -29.57% 60-day return versus SPY; below one or both major moving averages.",
+        "companyOverview": "Flex (Reg. No. 199002645H) is the manufacturing partner of choice that helps leading brands design, build, and manage products that improve the world. With a global footprint spanning 30 countries, Flex delivers advanced manufacturing and supply chain solutions, innovative products and technology, and lifecycle serv...",
+        "marketCap": "$25.8B",
+        "earningsContext": "Last reported 2026-10-28 for the Sep 2026 fiscal quarter; EPS 1.09 versus consensus 0.97; surprise 12.37%. Exact next report date was not available; Nasdaq lists the next forecast fiscal period as Dec 2026 with consensus 1.12.",
+        "recentNews": "No clear recent company-specific catalyst was found in the supplied headlines.",
+        "macroLink": "Portfolio backdrop, not a company catalyst: Ueda pointed out that the producer price index in Japan has remained high at about 7%, due to AI-related demand, high oil prices, and yen depreciation.",
+        "macroEvidence": "CNBC Top News RSS, 2026-11-30: Bank of Japan flags monthly core inflation could exceed 3% in 2027, raising rate hike expectations",
+        "modelEvidence": "Rank #4 of 499; 99.4 percentile; reasons: Long-horizon momentum ahead of sector median.",
+        "technicalEvidence": "7D +5.33%; 14D -6.95%; 30D -25.00%; 60D vs SPY -29.57%; RSI 50; below one or both major moving averages",
+        "momentumEvidence": "Model rebound watch; risk flags: Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation.",
+        "risk": "Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation",
+        "invalidation": "Downgrade if price loses trend confirmation, the model rank falls materially, or sector confirmation weakens.",
+        "sourceRefs": [
+          "C4-EARNINGS",
+          "C4-IR",
+          "C4-MARKETCAP",
+          "S9",
+          "S15",
+          "S2"
         ],
         "setupTags": [
           "Model Rebound Watch",
@@ -1862,31 +1872,30 @@
     ],
     "sourceRefs": [
       "S1",
+      "S2",
+      "S7",
       "S8",
-      "S9",
-      "S13",
-      "S17",
-      "S18",
       "C2-EARNINGS",
       "C3-EARNINGS",
-      "C5-EARNINGS",
       "C6-EARNINGS",
       "C9-EARNINGS",
+      "C10-EARNINGS",
+      "C11-EARNINGS",
       "C12-EARNINGS"
     ],
     "deeperRead": {
       "status": "ready",
       "lookbackDays": 7,
-      "summary": "Featured source angle: The article argues that oil supply and flows have improved after nine months of conflict, bringing the market toward better balance, but that depleted inventories, expensive freight, and tight refined-product markets may leave prices vulnerable to renewed disruption.",
+      "summary": "Featured source angle: The article asserts that energy supplies have improved, yet price risk persists due to depleted inventories, costly freight, and tight refined-product markets, which could keep inflation and interest-rate pressure elevated unless geopolitical conditions improve.",
       "cards": [
         {
           "sourceRef": "S17",
           "sourceName": "Schwab Weekly Market Outlook",
           "title": "How the Evolving Energy Shock May Impact Markets",
-          "thesis": "The article argues that oil supply and flows have improved after nine months of conflict, bringing the market toward better balance, but that depleted inventories, expensive freight, and tight refined-product markets may leave prices vulnerable to renewed disruption.",
-          "whyItMatters": "These nuances highlight that even with an improved supply backdrop, energy prices and associated inflationary pressures may remain a risk driver for markets, potentially influencing central-bank policy and broader asset prices without assuming a guaranteed outcome.",
-          "marketReadThrough": "Monitor: observe whether inventories stabilize and whether any renewed supply disruptions or freight-cost spikes materialize, which would test the persistence of the current balance in energy markets.",
-          "variantAngle": "Inference: if energy price risk remains elevated due to tight refined-product markets and inventories, this could sustain inflation pressures and affect rate expectations, but the effect is contingent on geopolitical developments and supply-flow resilience.",
+          "thesis": "The article asserts that energy supplies have improved, yet price risk persists due to depleted inventories, costly freight, and tight refined-product markets, which could keep inflation and interest-rate pressure elevated unless geopolitical conditions improve.",
+          "whyItMatters": "As energy shock dynamics influence inflation and policy responses, this analysis highlights a potential persistence of macro risk from energy markets that could affect broad asset pricing and consumer costs.",
+          "marketReadThrough": "Monitor: observable signals of inventory tightness, freight costs, and refinery tightness to assess whether energy prices resist a durable decline or push inflation metrics higher.",
+          "variantAngle": "Inference: if energy supplies stabilize further and inventories grow, one might see a gradual easing in energy-related price pressures, potentially softening inflation persistence, conditional on geopolitical stability.",
           "confidence": "Medium",
           "url": "https://www.schwab.com/learn/story/how-evolving-energy-shock-may-impact-markets",
           "publishedAt": "2026-11-23T20:26:12.000Z",
@@ -1900,16 +1909,16 @@
   "deeperRead": {
     "status": "ready",
     "lookbackDays": 7,
-    "summary": "Featured source angle: The article argues that oil supply and flows have improved after nine months of conflict, bringing the market toward better balance, but that depleted inventories, expensive freight, and tight refined-product markets may leave prices vulnerable to renewed disruption.",
+    "summary": "Featured source angle: The article asserts that energy supplies have improved, yet price risk persists due to depleted inventories, costly freight, and tight refined-product markets, which could keep inflation and interest-rate pressure elevated unless geopolitical conditions improve.",
     "cards": [
       {
         "sourceRef": "S17",
         "sourceName": "Schwab Weekly Market Outlook",
         "title": "How the Evolving Energy Shock May Impact Markets",
-        "thesis": "The article argues that oil supply and flows have improved after nine months of conflict, bringing the market toward better balance, but that depleted inventories, expensive freight, and tight refined-product markets may leave prices vulnerable to renewed disruption.",
-        "whyItMatters": "These nuances highlight that even with an improved supply backdrop, energy prices and associated inflationary pressures may remain a risk driver for markets, potentially influencing central-bank policy and broader asset prices without assuming a guaranteed outcome.",
-        "marketReadThrough": "Monitor: observe whether inventories stabilize and whether any renewed supply disruptions or freight-cost spikes materialize, which would test the persistence of the current balance in energy markets.",
-        "variantAngle": "Inference: if energy price risk remains elevated due to tight refined-product markets and inventories, this could sustain inflation pressures and affect rate expectations, but the effect is contingent on geopolitical developments and supply-flow resilience.",
+        "thesis": "The article asserts that energy supplies have improved, yet price risk persists due to depleted inventories, costly freight, and tight refined-product markets, which could keep inflation and interest-rate pressure elevated unless geopolitical conditions improve.",
+        "whyItMatters": "As energy shock dynamics influence inflation and policy responses, this analysis highlights a potential persistence of macro risk from energy markets that could affect broad asset pricing and consumer costs.",
+        "marketReadThrough": "Monitor: observable signals of inventory tightness, freight costs, and refinery tightness to assess whether energy prices resist a durable decline or push inflation metrics higher.",
+        "variantAngle": "Inference: if energy supplies stabilize further and inventories grow, one might see a gradual easing in energy-related price pressures, potentially softening inflation persistence, conditional on geopolitical stability.",
         "confidence": "Medium",
         "url": "https://www.schwab.com/learn/story/how-evolving-energy-shock-may-impact-markets",
         "publishedAt": "2026-11-23T20:26:12.000Z",
@@ -1928,12 +1937,12 @@
     "staleDataReused": false
   },
   "marketIntelligence": {
-    "generatedAt": "2026-11-29T21:21:18.608Z",
+    "generatedAt": "2026-11-30T08:35:12.691Z",
     "window": {
       "mode": "rolling_24h_with_important_older_context",
       "freshHours": 24,
       "importantLookbackHours": 96,
-      "previousRefreshAt": "2026-11-29T07:39:12.977Z"
+      "previousRefreshAt": "2026-11-29T21:21:55.252Z"
     },
     "marketDataStatus": {
       "status": "fresh",
@@ -1944,14 +1953,18 @@
       "staleDataReused": false
     },
     "officialMacro": {
-      "generatedAt": "2026-11-29T21:19:02.079Z",
+      "generatedAt": "2026-11-30T08:32:55.874Z",
       "lookbackHours": 96,
       "releases": []
     },
     "sourceHealth": {
       "checked": 25,
-      "live": 21,
+      "live": 20,
       "blockedOrFailed": [
+        {
+          "name": "Bank of America Institute",
+          "reason": "Source check failed: 403 Forbidden"
+        },
         {
           "name": "BLS Economic News Releases",
           "reason": "Source check failed: 403 Forbidden"
@@ -1973,6 +1986,26 @@
     "professionalDrivers": [
       {
         "id": "M1",
+        "title": "Bank of Japan flags monthly core inflation could exceed 3% in 2027, raising rate hike expectations",
+        "sourceName": "CNBC Top News RSS",
+        "sourceCategory": "News RSS",
+        "trust": "Medium",
+        "url": "https://www.cnbc.com/2026/11/30/japan-inflation-boj-kazuo-ueda.html",
+        "publishedAt": "2026-11-30T06:43:14.000Z",
+        "summary": "Ueda pointed out that the producer price index in Japan has remained high at about 7%, due to AI-related demand, high oil prices, and yen depreciation.",
+        "excerpt": "Ueda pointed out that the producer price index in Japan has remained high at about 7%, due to AI-related demand, high oil prices, and yen depreciation.",
+        "themes": [
+          "Rates and central banks",
+          "Commodities and energy",
+          "AI and semis"
+        ],
+        "freshness": "Since prior refresh",
+        "ageHours": 1.9,
+        "score": 100,
+        "tickers": []
+      },
+      {
+        "id": "M2",
         "title": "A stock-market bottom could be forming — but the Fed remains a wild card",
         "sourceName": "MarketWatch Top Stories RSS",
         "sourceCategory": "News RSS",
@@ -1984,35 +2017,35 @@
         "themes": [
           "Rates and central banks"
         ],
-        "freshness": "Since prior refresh",
-        "ageHours": 7.4,
-        "score": 92,
+        "freshness": "Last 24 hours",
+        "ageHours": 18.6,
+        "score": 62,
         "tickers": []
       }
     ],
     "topThemes": [
       {
         "theme": "Rates and central banks",
+        "count": 2
+      },
+      {
+        "theme": "Commodities and energy",
+        "count": 1
+      },
+      {
+        "theme": "AI and semis",
         "count": 1
       }
     ],
     "earnings": {
       "status": "ready",
-      "generatedAt": "2026-11-29T21:21:18.600Z",
+      "generatedAt": "2026-11-30T08:35:12.683Z",
       "dates": [
-        "2026-11-28",
         "2026-11-29",
-        "2026-11-30"
+        "2026-11-30",
+        "2026-12-01"
       ],
       "calendars": [
-        {
-          "date": "2026-11-28",
-          "asOf": "Sat, Nov 28, 2026",
-          "status": "ready",
-          "error": null,
-          "rowCount": 0,
-          "rows": []
-        },
         {
           "date": "2026-11-29",
           "asOf": "Sun, Nov 29, 2026",
@@ -2078,7 +2111,7 @@
               "marketCap": "$276,213,440",
               "fiscalQuarterEnding": "Sep/2026",
               "epsForecast": "",
-              "noOfEsts": "N/A",
+              "noOfEsts": "9",
               "lastYearReportDate": "N/A",
               "lastYearEps": "$0.05",
               "sourceName": "Nasdaq earnings calendar",
@@ -2106,7 +2139,7 @@
               "marketCap": "$206,527,056",
               "fiscalQuarterEnding": "Sep/2026",
               "epsForecast": "",
-              "noOfEsts": "N/A",
+              "noOfEsts": "9",
               "lastYearReportDate": "N/A",
               "lastYearEps": "$0.35",
               "sourceName": "Nasdaq earnings calendar",
@@ -2190,7 +2223,7 @@
               "marketCap": "$50,245,432",
               "fiscalQuarterEnding": "Sep/2026",
               "epsForecast": "",
-              "noOfEsts": "N/A",
+              "noOfEsts": "9",
               "lastYearReportDate": "N/A",
               "lastYearEps": "$0.11",
               "sourceName": "Nasdaq earnings calendar",
@@ -2204,7 +2237,7 @@
               "marketCap": "$30,851,370",
               "fiscalQuarterEnding": "Sep/2026",
               "epsForecast": "",
-              "noOfEsts": "N/A",
+              "noOfEsts": "9",
               "lastYearReportDate": "N/A",
               "lastYearEps": "$0.10",
               "sourceName": "Nasdaq earnings calendar",
@@ -2267,21 +2300,486 @@
               "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-11-30"
             }
           ]
+        },
+        {
+          "date": "2026-12-01",
+          "asOf": "Tue, Dec 1, 2026",
+          "status": "ready",
+          "error": null,
+          "rowCount": 31,
+          "rows": [
+            {
+              "date": "2026-12-01",
+              "symbol": "BHP",
+              "name": "BHP Group Limited",
+              "time": "time-not-supplied",
+              "marketCap": "$178,525,585,000",
+              "fiscalQuarterEnding": "Sep/2026",
+              "epsForecast": "",
+              "noOfEsts": "3",
+              "lastYearReportDate": "N/A",
+              "lastYearEps": "N/A",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "MRVL",
+              "name": "Marvell Technology, Inc.",
+              "time": "time-after-hours",
+              "marketCap": "$114,812,518,000",
+              "fiscalQuarterEnding": "Oct/2026",
+              "epsForecast": "$0.79",
+              "noOfEsts": "12",
+              "lastYearReportDate": "12/02/2025",
+              "lastYearEps": "$0.62",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "OKTA",
+              "name": "Okta, Inc.",
+              "time": "time-after-hours",
+              "marketCap": "$35,273,617,000",
+              "fiscalQuarterEnding": "Oct/2026",
+              "epsForecast": "$0.43",
+              "noOfEsts": "10",
+              "lastYearReportDate": "12/02/2025",
+              "lastYearEps": "$0.31",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "NTAP",
+              "name": "NetApp, Inc.",
+              "time": "time-after-hours",
+              "marketCap": "$32,409,135,100",
+              "fiscalQuarterEnding": "Oct/2026",
+              "epsForecast": "$2.14",
+              "noOfEsts": "8",
+              "lastYearReportDate": "11/25/2025",
+              "lastYearEps": "$1.63",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "CPRT",
+              "name": "Copart, Inc.",
+              "time": "time-pre-market",
+              "marketCap": "$30,723,326,000",
+              "fiscalQuarterEnding": "Oct/2026",
+              "epsForecast": "$0.40",
+              "noOfEsts": "4",
+              "lastYearReportDate": "11/20/2025",
+              "lastYearEps": "$0.41",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "TCOM",
+              "name": "Trip.com Group Limited",
+              "time": "time-after-hours",
+              "marketCap": "$25,742,350,300",
+              "fiscalQuarterEnding": "Sep/2026",
+              "epsForecast": "$1.07",
+              "noOfEsts": "2",
+              "lastYearReportDate": "11/17/2025",
+              "lastYearEps": "$3.76",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "MDB",
+              "name": "MongoDB, Inc.",
+              "time": "time-after-hours",
+              "marketCap": "$25,256,828,900",
+              "fiscalQuarterEnding": "Oct/2026",
+              "epsForecast": "$0.08",
+              "noOfEsts": "9",
+              "lastYearReportDate": "12/01/2025",
+              "lastYearEps": "($0.08)",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "CRDO",
+              "name": "Credo Technology Group Holding Ltd",
+              "time": "time-after-hours",
+              "marketCap": "$20,072,325,100",
+              "fiscalQuarterEnding": "Oct/2026",
+              "epsForecast": "$1.03",
+              "noOfEsts": "6",
+              "lastYearReportDate": "12/01/2025",
+              "lastYearEps": "$0.44",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "HQY",
+              "name": "HealthEquity, Inc.",
+              "time": "time-after-hours",
+              "marketCap": "$8,096,173,100",
+              "fiscalQuarterEnding": "Oct/2026",
+              "epsForecast": "$0.96",
+              "noOfEsts": "4",
+              "lastYearReportDate": "12/03/2025",
+              "lastYearEps": "$0.82",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "GTLB",
+              "name": "GitLab Inc.",
+              "time": "time-after-hours",
+              "marketCap": "$7,525,322,200",
+              "fiscalQuarterEnding": "Oct/2026",
+              "epsForecast": "($0.09)",
+              "noOfEsts": "7",
+              "lastYearReportDate": "12/02/2025",
+              "lastYearEps": "N/A",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "NIO",
+              "name": "NIO Inc.",
+              "time": "time-pre-market",
+              "marketCap": "$6,740,244,500",
+              "fiscalQuarterEnding": "Sep/2026",
+              "epsForecast": "($0.03)",
+              "noOfEsts": "1",
+              "lastYearReportDate": "11/25/2025",
+              "lastYearEps": "($0.21)",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "BOX",
+              "name": "Box, Inc.",
+              "time": "time-after-hours",
+              "marketCap": "$6,361,999,900",
+              "fiscalQuarterEnding": "Oct/2026",
+              "epsForecast": "$0.09",
+              "noOfEsts": "3",
+              "lastYearReportDate": "12/02/2025",
+              "lastYearEps": "$0.02",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "NCNO",
+              "name": "nCino, Inc.",
+              "time": "time-after-hours",
+              "marketCap": "$2,282,843,900",
+              "fiscalQuarterEnding": "Oct/2026",
+              "epsForecast": "$0.16",
+              "noOfEsts": "6",
+              "lastYearReportDate": "12/03/2025",
+              "lastYearEps": "$0.17",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "ASAN",
+              "name": "Asana, Inc.",
+              "time": "time-after-hours",
+              "marketCap": "$2,227,879,170",
+              "fiscalQuarterEnding": "Oct/2026",
+              "epsForecast": "($0.17)",
+              "noOfEsts": "3",
+              "lastYearReportDate": "12/02/2025",
+              "lastYearEps": "($0.16)",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "VSTS",
+              "name": "Vestis Corporation",
+              "time": "time-pre-market",
+              "marketCap": "$1,948,039,940",
+              "fiscalQuarterEnding": "Sep/2026",
+              "epsForecast": "$0.17",
+              "noOfEsts": "2",
+              "lastYearReportDate": "12/01/2025",
+              "lastYearEps": "$0.03",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "DRVN",
+              "name": "Driven Brands Holdings Inc.",
+              "time": "time-not-supplied",
+              "marketCap": "$1,905,516,930",
+              "fiscalQuarterEnding": "Sep/2026",
+              "epsForecast": "$0.27",
+              "noOfEsts": "3",
+              "lastYearReportDate": "11/04/2025",
+              "lastYearEps": "$0.32",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "VLGEA",
+              "name": "Village Super Market, Inc.",
+              "time": "time-not-supplied",
+              "marketCap": "$588,255,420",
+              "fiscalQuarterEnding": "Oct/2026",
+              "epsForecast": "",
+              "noOfEsts": "3",
+              "lastYearReportDate": "N/A",
+              "lastYearEps": "$0.84",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "OOMA",
+              "name": "Ooma, Inc.",
+              "time": "time-after-hours",
+              "marketCap": "$487,416,000",
+              "fiscalQuarterEnding": "Oct/2026",
+              "epsForecast": "$0.21",
+              "noOfEsts": "6",
+              "lastYearReportDate": "12/08/2025",
+              "lastYearEps": "$0.14",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "CTRN",
+              "name": "Citi Trends, Inc.",
+              "time": "time-pre-market",
+              "marketCap": "$354,593,280",
+              "fiscalQuarterEnding": "Oct/2026",
+              "epsForecast": "",
+              "noOfEsts": "3",
+              "lastYearReportDate": "N/A",
+              "lastYearEps": "($0.88)",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "CRNC",
+              "name": "Cerence Inc.",
+              "time": "time-after-hours",
+              "marketCap": "$288,569,024",
+              "fiscalQuarterEnding": "Sep/2026",
+              "epsForecast": "$0.03",
+              "noOfEsts": "1",
+              "lastYearReportDate": "11/19/2025",
+              "lastYearEps": "($0.11)",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "RGCO",
+              "name": "RGC Resources Inc.",
+              "time": "time-after-hours",
+              "marketCap": "$225,166,608",
+              "fiscalQuarterEnding": "Sep/2026",
+              "epsForecast": "",
+              "noOfEsts": "3",
+              "lastYearReportDate": "N/A",
+              "lastYearEps": "($0.02)",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "ZENA",
+              "name": "ZenaTech, Inc.",
+              "time": "time-not-supplied",
+              "marketCap": "$94,262,584",
+              "fiscalQuarterEnding": "Sep/2026",
+              "epsForecast": "($0.18)",
+              "noOfEsts": "1",
+              "lastYearReportDate": "11/11/2025",
+              "lastYearEps": "($0.25)",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "AVXL",
+              "name": "Anavex Life Sciences Corp.",
+              "time": "time-not-supplied",
+              "marketCap": "$81,730,808",
+              "fiscalQuarterEnding": "Sep/2026",
+              "epsForecast": "($0.11)",
+              "noOfEsts": "1",
+              "lastYearReportDate": "11/25/2025",
+              "lastYearEps": "($0.11)",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "HERE",
+              "name": "Here Group Limited",
+              "time": "time-not-supplied",
+              "marketCap": "$80,907,048",
+              "fiscalQuarterEnding": "Sep/2026",
+              "epsForecast": "",
+              "noOfEsts": "3",
+              "lastYearReportDate": "N/A",
+              "lastYearEps": "($0.06)",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "AFJK",
+              "name": "Aimei Health Technology Co., Ltd",
+              "time": "time-not-supplied",
+              "marketCap": "$73,260,000",
+              "fiscalQuarterEnding": "Sep/2026",
+              "epsForecast": "",
+              "noOfEsts": "3",
+              "lastYearReportDate": "N/A",
+              "lastYearEps": "$0.06",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "JFIN",
+              "name": "Jiayin Group Inc.",
+              "time": "time-not-supplied",
+              "marketCap": "$64,365,344",
+              "fiscalQuarterEnding": "Sep/2026",
+              "epsForecast": "",
+              "noOfEsts": "3",
+              "lastYearReportDate": "N/A",
+              "lastYearEps": "$1.04",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "DAVA",
+              "name": "Endava plc",
+              "time": "time-not-supplied",
+              "marketCap": "$62,476,744",
+              "fiscalQuarterEnding": "Sep/2026",
+              "epsForecast": "$0.03",
+              "noOfEsts": "2",
+              "lastYearReportDate": "11/11/2025",
+              "lastYearEps": "$0.04",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "AMBR",
+              "name": "Amber International Holding Limited",
+              "time": "time-pre-market",
+              "marketCap": "$60,741,544",
+              "fiscalQuarterEnding": "Sep/2026",
+              "epsForecast": "",
+              "noOfEsts": "3",
+              "lastYearReportDate": "N/A",
+              "lastYearEps": "$0.03",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "EVTL",
+              "name": "Vertical Aerospace Ltd.",
+              "time": "time-not-supplied",
+              "marketCap": "$49,284,684",
+              "fiscalQuarterEnding": "Sep/2026",
+              "epsForecast": "($0.29)",
+              "noOfEsts": "3",
+              "lastYearReportDate": "11/04/2025",
+              "lastYearEps": "($0.32)",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "PSHG",
+              "name": "Performance Shipping Inc.",
+              "time": "time-not-supplied",
+              "marketCap": "$22,376,624",
+              "fiscalQuarterEnding": "Sep/2026",
+              "epsForecast": "",
+              "noOfEsts": "3",
+              "lastYearReportDate": "N/A",
+              "lastYearEps": "$0.10",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            },
+            {
+              "date": "2026-12-01",
+              "symbol": "YRD",
+              "name": "Yiren Digital Ltd.",
+              "time": "time-not-supplied",
+              "marketCap": "$21,880,864",
+              "fiscalQuarterEnding": "Sep/2026",
+              "epsForecast": "",
+              "noOfEsts": "3",
+              "lastYearReportDate": "N/A",
+              "lastYearEps": "$0.51",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-01"
+            }
+          ]
         }
       ],
-      "earningsMovers": [],
+      "earningsMovers": [
+        {
+          "symbol": "NIO",
+          "name": "NIO Inc.",
+          "price": 2.85,
+          "changePct": 5.95,
+          "change": 0.16,
+          "volume": 32082030,
+          "marketCap": 7141150720,
+          "sourceName": "Yahoo Finance screener",
+          "sourceUrl": "https://finance.yahoo.com/markets/stocks/most-actives/",
+          "moverBucket": "most_active"
+        }
+      ],
       "articleHeadlines": [
         {
           "id": "E1",
-          "title": "Musk&apos;s SpaceX denies Post report Iran used Starlink against U.S. forces, demands retraction",
+          "title": "North Korea’s Kim Jong Un to visit China at Xi’s invitation, state media report",
           "sourceName": "CNBC Top News RSS",
-          "url": "https://www.cnbc.com/2026/11/29/elon-musk-spacex-starlink-iran-us-military.html",
-          "publishedAt": "2026-11-29T20:10:34.000Z",
-          "summary": "Elon Musk's SpaceX is demanding a Washington Post retraction over Iran's alleged use of Starlink against U.S. forces as scrutiny of its contracts mounts.",
+          "url": "https://www.cnbc.com/2026/11/30/north-korea-china-kim-jong-un-xi-jinping-visit.html",
+          "publishedAt": "2026-11-30T05:28:42.000Z",
+          "summary": "North Korean leader Kim Jong Un will pay a state visit to China at the invitation of Chinese President Xi Jinping, according to state media reports.",
           "tickers": []
         },
         {
           "id": "E2",
+          "title": "Some AI Relief, But Market Isn't Healed Yet",
+          "sourceName": "Schwab Weekly Market Outlook",
+          "url": "https://www.schwab.com/learn/story/weekly-digest",
+          "publishedAt": "2026-11-28T02:38:02.000Z",
+          "summary": "The return of Nvidia's Jensen Huang eased some AI funding fears, but the S&P 500 still needs to reclaim key levels. Plus: a technical look at falling yields.",
+          "tickers": []
+        },
+        {
+          "id": "E3",
           "title": "Stocks Set to Pop Early as Investors Hunt Deals",
           "sourceName": "Schwab Weekly Market Outlook",
           "url": "https://www.schwab.com/learn/story/stock-market-update-open",
@@ -2290,7 +2788,7 @@
           "tickers": []
         },
         {
-          "id": "E3",
+          "id": "E4",
           "title": "Market News | Wells Fargo Investment Institute",
           "sourceName": "Wells Fargo Advisors Stock Market News",
           "url": "https://www.wellsfargoadvisors.com/research-analysis/commentary/stock-market-news.htm?linknav=topnav:ourInsights:marketCommentary:stockMarket",
@@ -2299,7 +2797,7 @@
           "tickers": []
         },
         {
-          "id": "E4",
+          "id": "E5",
           "title": "U.S. economy grew at rapid 4.3% pace in third quarter, new estimate shows - Axios",
           "sourceName": "Axios Macro RSS",
           "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5YdXR1UWd2RzJxbkJlTmNnNm9hcTA1ajJaaUVSSlloOEwxTjl6WTFERzVvT2dfVk9lTnZhVGRmSUt1Q21BdkZxQzgxZlZLdnFIN2VNQ0JYV3pvWmFNZmlFRXdyVHY1bm50?oc=5",
@@ -2308,7 +2806,7 @@
           "tickers": []
         },
         {
-          "id": "E5",
+          "id": "E6",
           "title": "Dell earnings beat on AI strength, company authorizes $25 billion buyback",
           "sourceName": "CNBC Earnings RSS",
           "url": "https://www.cnbc.com/2026/11/24/dell-earnings-report-q3-2027.html",
@@ -2317,7 +2815,7 @@
           "tickers": []
         },
         {
-          "id": "E6",
+          "id": "E7",
           "title": "Retail turnarounds are taking hold just in time for the holiday season",
           "sourceName": "CNBC Earnings RSS",
           "url": "https://www.cnbc.com/2026/11/24/retail-turnarounds-holiday-season.html",
@@ -2326,7 +2824,7 @@
           "tickers": []
         },
         {
-          "id": "E7",
+          "id": "E8",
           "title": "Best Buy reports comparable sales growth of 6.1%, highest in five years",
           "sourceName": "CNBC Earnings RSS",
           "url": "https://www.cnbc.com/2026/11/24/best-buy-bby-q3-2027-earnings.html",
@@ -2335,7 +2833,7 @@
           "tickers": []
         },
         {
-          "id": "E8",
+          "id": "E9",
           "title": "How the Evolving Energy Shock May Impact Markets",
           "sourceName": "Schwab Weekly Market Outlook",
           "url": "https://www.schwab.com/learn/story/how-evolving-energy-shock-may-impact-markets",
@@ -2344,7 +2842,7 @@
           "tickers": []
         },
         {
-          "id": "E9",
+          "id": "E10",
           "title": "Weekly Natural Gas Storage Report - EIA",
           "sourceName": "EIA Today In Energy",
           "url": "http://ir.eia.gov/ngs/ngs.html",
@@ -2353,7 +2851,7 @@
           "tickers": []
         },
         {
-          "id": "E10",
+          "id": "E11",
           "title": "S&P 500 snaps 3-day skid on Election Day as chip stocks rebound",
           "sourceName": "CNBC Markets",
           "url": "https://www.cnbc.com/2026/11/02/stock-market-today-live-updates.html",
@@ -2366,7 +2864,7 @@
     },
     "reddit": {
       "status": "ready",
-      "generatedAt": "2026-11-29T21:19:06.196Z",
+      "generatedAt": "2026-11-30T08:33:00.121Z",
       "authMode": "oauth",
       "metricMode": "ranked_attention",
       "sampleCoverage": {
@@ -2376,9 +2874,9 @@
           "new",
           "top"
         ],
-        "postCount": 34,
+        "postCount": 35,
         "includesVoteAndCommentCounts": true,
-        "oauthPostCount": 34,
+        "oauthPostCount": 35,
         "rssPostCount": 0
       },
       "sourceNote": "Reddit OAuth API across hot/new/top-day posts; generic megathreads and portfolio dumps are filtered. Use as sentiment and attention only, not verified news.",
@@ -2389,7 +2887,7 @@
           "segment": "Retail momentum",
           "status": "ready",
           "error": null,
-          "postCount": 13,
+          "postCount": 10,
           "sortStatuses": [
             {
               "sort": "hot",
@@ -2419,7 +2917,7 @@
           "segment": "Retail investing",
           "status": "ready",
           "error": null,
-          "postCount": 9,
+          "postCount": 8,
           "sortStatuses": [
             {
               "sort": "hot",
@@ -2440,13 +2938,73 @@
               "status": "ready",
               "method": "oauth_json",
               "error": null,
-              "postCount": 9
+              "postCount": 8
             }
           ]
         },
         {
           "subreddit": "investing",
           "segment": "Retail investing",
+          "status": "ready",
+          "error": null,
+          "postCount": 8,
+          "sortStatuses": [
+            {
+              "sort": "hot",
+              "status": "ready",
+              "method": "oauth_json",
+              "error": null,
+              "postCount": 40
+            },
+            {
+              "sort": "new",
+              "status": "ready",
+              "method": "oauth_json",
+              "error": null,
+              "postCount": 40
+            },
+            {
+              "sort": "top",
+              "status": "ready",
+              "method": "oauth_json",
+              "error": null,
+              "postCount": 8
+            }
+          ]
+        },
+        {
+          "subreddit": "SecurityAnalysis",
+          "segment": "Fundamental research",
+          "status": "ready",
+          "error": null,
+          "postCount": 2,
+          "sortStatuses": [
+            {
+              "sort": "hot",
+              "status": "ready",
+              "method": "oauth_json",
+              "error": null,
+              "postCount": 40
+            },
+            {
+              "sort": "new",
+              "status": "ready",
+              "method": "oauth_json",
+              "error": null,
+              "postCount": 40
+            },
+            {
+              "sort": "top",
+              "status": "ready",
+              "method": "oauth_json",
+              "error": null,
+              "postCount": 2
+            }
+          ]
+        },
+        {
+          "subreddit": "options",
+          "segment": "Options sentiment",
           "status": "ready",
           "error": null,
           "postCount": 7,
@@ -2473,66 +3031,6 @@
               "postCount": 7
             }
           ]
-        },
-        {
-          "subreddit": "SecurityAnalysis",
-          "segment": "Fundamental research",
-          "status": "error",
-          "error": "hot: no posts | new: no posts | top: no posts",
-          "postCount": 0,
-          "sortStatuses": [
-            {
-              "sort": "hot",
-              "status": "ready",
-              "method": "oauth_json",
-              "error": null,
-              "postCount": 40
-            },
-            {
-              "sort": "new",
-              "status": "ready",
-              "method": "oauth_json",
-              "error": null,
-              "postCount": 40
-            },
-            {
-              "sort": "top",
-              "status": "ready",
-              "method": "oauth_json",
-              "error": null,
-              "postCount": 0
-            }
-          ]
-        },
-        {
-          "subreddit": "options",
-          "segment": "Options sentiment",
-          "status": "ready",
-          "error": null,
-          "postCount": 5,
-          "sortStatuses": [
-            {
-              "sort": "hot",
-              "status": "ready",
-              "method": "oauth_json",
-              "error": null,
-              "postCount": 40
-            },
-            {
-              "sort": "new",
-              "status": "ready",
-              "method": "oauth_json",
-              "error": null,
-              "postCount": 40
-            },
-            {
-              "sort": "top",
-              "status": "ready",
-              "method": "oauth_json",
-              "error": null,
-              "postCount": 5
-            }
-          ]
         }
       ],
       "topTickers": [
@@ -2541,8 +3039,8 @@
           "mentions": 1,
           "signalStrength": 5.3,
           "directMentions": 1,
-          "score": 18,
-          "comments": 49,
+          "score": 39,
+          "comments": 71,
           "subreddits": [
             "stocks"
           ],
@@ -2550,20 +3048,20 @@
             {
               "title": "$WIX existential threat by ChatGPT Sites",
               "subreddit": "stocks",
-              "score": 18,
-              "comments": 49,
+              "score": 39,
+              "comments": 71,
               "permalink": "https://www.reddit.com/r/stocks/comments/1y8n4m4/wix_existential_threat_by_chatgpt_sites/"
             }
           ],
-          "attentionScore": 79.23
+          "attentionScore": 80.42
         },
         {
           "symbol": "SPCX",
           "mentions": 1,
           "signalStrength": 4.5,
           "directMentions": 1,
-          "score": 91,
-          "comments": 111,
+          "score": 208,
+          "comments": 204,
           "subreddits": [
             "wallstreetbets"
           ],
@@ -2571,20 +3069,20 @@
             {
               "title": "SpaceX Has a $120.5 Billion AI Compute Deal With Anthropic, Google Wants More, and Musk Is Targeting 13 GW by the End of 2027 ($SPCX)",
               "subreddit": "wallstreetbets",
-              "score": 91,
-              "comments": 111,
+              "score": 208,
+              "comments": 204,
               "permalink": "https://www.reddit.com/r/wallstreetbets/comments/1y8n9wc/spacex_has_a_1205_billion_ai_compute_deal_with/"
             }
           ],
-          "attentionScore": 74.8
+          "attentionScore": 80.28
         },
         {
           "symbol": "VOO",
           "mentions": 1,
           "signalStrength": 4.1,
           "directMentions": 1,
-          "score": 152,
-          "comments": 88,
+          "score": 221,
+          "comments": 107,
           "subreddits": [
             "wallstreetbets"
           ],
@@ -2592,20 +3090,20 @@
             {
               "title": "Someone bought the dip. VOO, QQQ Record Inflows: Investors Bought the November Dip",
               "subreddit": "wallstreetbets",
-              "score": 215,
-              "comments": 124,
+              "score": 313,
+              "comments": 151,
               "permalink": "https://www.reddit.com/r/wallstreetbets/comments/1y8hmk1/someone_bought_the_dip_voo_qqq_record_inflows/"
             }
           ],
-          "attentionScore": 70.79
+          "attentionScore": 72.59
         },
         {
           "symbol": "QQQ",
           "mentions": 1,
           "signalStrength": 4.1,
           "directMentions": 1,
-          "score": 152,
-          "comments": 88,
+          "score": 221,
+          "comments": 107,
           "subreddits": [
             "wallstreetbets"
           ],
@@ -2613,20 +3111,41 @@
             {
               "title": "Someone bought the dip. VOO, QQQ Record Inflows: Investors Bought the November Dip",
               "subreddit": "wallstreetbets",
-              "score": 215,
-              "comments": 124,
+              "score": 313,
+              "comments": 151,
               "permalink": "https://www.reddit.com/r/wallstreetbets/comments/1y8hmk1/someone_bought_the_dip_voo_qqq_record_inflows/"
             }
           ],
-          "attentionScore": 70.79
+          "attentionScore": 72.59
+        },
+        {
+          "symbol": "ANT",
+          "mentions": 1,
+          "signalStrength": 4.5,
+          "directMentions": 1,
+          "score": 115,
+          "comments": 46,
+          "subreddits": [
+            "stocks"
+          ],
+          "posts": [
+            {
+              "title": "Anyone buying the $ANT bounce should look at the December 15 unlock schedule first",
+              "subreddit": "stocks",
+              "score": 115,
+              "comments": 46,
+              "permalink": "https://www.reddit.com/r/stocks/comments/1y8v08r/anyone_buying_the_ant_bounce_should_look_at_the/"
+            }
+          ],
+          "attentionScore": 72.56
         },
         {
           "symbol": "AMD",
           "mentions": 1,
           "signalStrength": 4.1,
           "directMentions": 1,
-          "score": 33,
-          "comments": 23,
+          "score": 38,
+          "comments": 26,
           "subreddits": [
             "stocks"
           ],
@@ -2634,20 +3153,20 @@
             {
               "title": "AMD on broadcom fell with the chip group on Nov 19-20, then sat out the recovery",
               "subreddit": "stocks",
-              "score": 33,
-              "comments": 23,
+              "score": 38,
+              "comments": 26,
               "permalink": "https://www.reddit.com/r/stocks/comments/1y8cft2/amd_on_broadcom_fell_with_the_chip_group_on_nov/"
             }
           ],
-          "attentionScore": 66.42
+          "attentionScore": 66.61
         },
         {
           "symbol": "SPY",
           "mentions": 1,
           "signalStrength": 2.9,
           "directMentions": 1,
-          "score": 3,
-          "comments": 2,
+          "score": 0,
+          "comments": 4,
           "subreddits": [
             "options"
           ],
@@ -2655,204 +3174,54 @@
             {
               "title": "Do you use Options Gamma (GEX) &amp; IV shifts to filter your intraday SPY/SPX setups?",
               "subreddit": "options",
-              "score": 3,
-              "comments": 2,
+              "score": 0,
+              "comments": 4,
               "permalink": "https://www.reddit.com/r/options/comments/1y8lvnt/do_you_use_options_gamma_gex_iv_shifts_to_filter/"
             }
           ],
-          "attentionScore": 53.13
+          "attentionScore": 53.16
         },
         {
-          "symbol": "TT",
+          "symbol": "PANW",
           "mentions": 1,
-          "signalStrength": 2.4,
+          "signalStrength": 2.5,
           "directMentions": 1,
-          "score": 6,
-          "comments": 2,
+          "score": 3,
+          "comments": 0,
           "subreddits": [
-            "stocks"
+            "SecurityAnalysis"
           ],
           "posts": [
             {
-              "title": "10 stocks that recently caught my attention. Any favorites?",
-              "subreddit": "stocks",
-              "score": 17,
-              "comments": 6,
-              "permalink": "https://www.reddit.com/r/stocks/comments/1y894nt/10_stocks_that_recently_caught_my_attention_any/"
+              "title": "Is PANW A Short?",
+              "subreddit": "SecurityAnalysis",
+              "score": 3,
+              "comments": 0,
+              "permalink": "https://www.reddit.com/r/SecurityAnalysis/comments/1y8u5ld/is_panw_a_short/"
             }
           ],
-          "attentionScore": 48.16
-        },
-        {
-          "symbol": "RMD",
-          "mentions": 1,
-          "signalStrength": 2.4,
-          "directMentions": 1,
-          "score": 6,
-          "comments": 2,
-          "subreddits": [
-            "stocks"
-          ],
-          "posts": [
-            {
-              "title": "10 stocks that recently caught my attention. Any favorites?",
-              "subreddit": "stocks",
-              "score": 17,
-              "comments": 6,
-              "permalink": "https://www.reddit.com/r/stocks/comments/1y894nt/10_stocks_that_recently_caught_my_attention_any/"
-            }
-          ],
-          "attentionScore": 48.16
-        },
-        {
-          "symbol": "FIX",
-          "mentions": 1,
-          "signalStrength": 2.4,
-          "directMentions": 1,
-          "score": 6,
-          "comments": 2,
-          "subreddits": [
-            "stocks"
-          ],
-          "posts": [
-            {
-              "title": "10 stocks that recently caught my attention. Any favorites?",
-              "subreddit": "stocks",
-              "score": 17,
-              "comments": 6,
-              "permalink": "https://www.reddit.com/r/stocks/comments/1y894nt/10_stocks_that_recently_caught_my_attention_any/"
-            }
-          ],
-          "attentionScore": 48.16
-        },
-        {
-          "symbol": "IESC",
-          "mentions": 1,
-          "signalStrength": 2.4,
-          "directMentions": 1,
-          "score": 6,
-          "comments": 2,
-          "subreddits": [
-            "stocks"
-          ],
-          "posts": [
-            {
-              "title": "10 stocks that recently caught my attention. Any favorites?",
-              "subreddit": "stocks",
-              "score": 17,
-              "comments": 6,
-              "permalink": "https://www.reddit.com/r/stocks/comments/1y894nt/10_stocks_that_recently_caught_my_attention_any/"
-            }
-          ],
-          "attentionScore": 48.16
-        },
-        {
-          "symbol": "AOS",
-          "mentions": 1,
-          "signalStrength": 2.4,
-          "directMentions": 1,
-          "score": 6,
-          "comments": 2,
-          "subreddits": [
-            "stocks"
-          ],
-          "posts": [
-            {
-              "title": "10 stocks that recently caught my attention. Any favorites?",
-              "subreddit": "stocks",
-              "score": 17,
-              "comments": 6,
-              "permalink": "https://www.reddit.com/r/stocks/comments/1y894nt/10_stocks_that_recently_caught_my_attention_any/"
-            }
-          ],
-          "attentionScore": 48.16
-        },
-        {
-          "symbol": "DXCM",
-          "mentions": 1,
-          "signalStrength": 2.4,
-          "directMentions": 1,
-          "score": 6,
-          "comments": 2,
-          "subreddits": [
-            "stocks"
-          ],
-          "posts": [
-            {
-              "title": "10 stocks that recently caught my attention. Any favorites?",
-              "subreddit": "stocks",
-              "score": 17,
-              "comments": 6,
-              "permalink": "https://www.reddit.com/r/stocks/comments/1y894nt/10_stocks_that_recently_caught_my_attention_any/"
-            }
-          ],
-          "attentionScore": 48.16
-        },
-        {
-          "symbol": "HWM",
-          "mentions": 1,
-          "signalStrength": 2.4,
-          "directMentions": 1,
-          "score": 6,
-          "comments": 2,
-          "subreddits": [
-            "stocks"
-          ],
-          "posts": [
-            {
-              "title": "10 stocks that recently caught my attention. Any favorites?",
-              "subreddit": "stocks",
-              "score": 17,
-              "comments": 6,
-              "permalink": "https://www.reddit.com/r/stocks/comments/1y894nt/10_stocks_that_recently_caught_my_attention_any/"
-            }
-          ],
-          "attentionScore": 48.16
-        },
-        {
-          "symbol": "APH",
-          "mentions": 1,
-          "signalStrength": 2.4,
-          "directMentions": 1,
-          "score": 6,
-          "comments": 2,
-          "subreddits": [
-            "stocks"
-          ],
-          "posts": [
-            {
-              "title": "10 stocks that recently caught my attention. Any favorites?",
-              "subreddit": "stocks",
-              "score": 17,
-              "comments": 6,
-              "permalink": "https://www.reddit.com/r/stocks/comments/1y894nt/10_stocks_that_recently_caught_my_attention_any/"
-            }
-          ],
-          "attentionScore": 48.16
-        },
-        {
-          "symbol": "IDCC",
-          "mentions": 1,
-          "signalStrength": 2.4,
-          "directMentions": 1,
-          "score": 6,
-          "comments": 2,
-          "subreddits": [
-            "stocks"
-          ],
-          "posts": [
-            {
-              "title": "10 stocks that recently caught my attention. Any favorites?",
-              "subreddit": "stocks",
-              "score": 17,
-              "comments": 6,
-              "permalink": "https://www.reddit.com/r/stocks/comments/1y894nt/10_stocks_that_recently_caught_my_attention_any/"
-            }
-          ],
-          "attentionScore": 48.16
+          "attentionScore": 49.05
         }
       ],
       "topPosts": [
+        {
+          "id": "1y8pdo0",
+          "subreddit": "wallstreetbets",
+          "segment": "Retail momentum",
+          "title": "What Are Your Moves Tomorrow, November 30, 2026",
+          "url": "https://www.reddit.com/r/wallstreetbets/comments/1y8pdo0/what_are_your_moves_tomorrow_november_30_2026/",
+          "permalink": "https://www.reddit.com/r/wallstreetbets/comments/1y8pdo0/what_are_your_moves_tomorrow_november_30_2026/",
+          "createdAt": "2026-11-29T21:00:37.000Z",
+          "score": 113,
+          "comments": 5645,
+          "upvoteRatio": 0.86,
+          "flair": null,
+          "tickers": [],
+          "tickerWeights": {},
+          "directTickers": [],
+          "filteredAsGeneric": true,
+          "fetchMethod": "oauth_json"
+        },
         {
           "id": "1y8ks0u",
           "subreddit": "wallstreetbets",
@@ -2861,10 +3230,28 @@
           "url": "https://i.redd.it/vhyz3jcwal4i1.jpeg",
           "permalink": "https://www.reddit.com/r/wallstreetbets/comments/1y8ks0u/nvidia_over_the_past_2_years/",
           "createdAt": "2026-11-29T17:51:53.000Z",
-          "score": 4008,
-          "comments": 309,
+          "score": 8942,
+          "comments": 524,
           "upvoteRatio": 0.92,
           "flair": "Meme",
+          "tickers": [],
+          "tickerWeights": {},
+          "directTickers": [],
+          "filteredAsGeneric": false,
+          "fetchMethod": "oauth_json"
+        },
+        {
+          "id": "1y8u69k",
+          "subreddit": "wallstreetbets",
+          "segment": "Retail momentum",
+          "title": "SpaceX and Tesla Close In on Merger (WSJ)",
+          "url": "https://www.wsj.com/business/deals/spacex-and-tesla-close-in-on-merger-to-consolidate-musks-empire-3c294f3e",
+          "permalink": "https://www.reddit.com/r/wallstreetbets/comments/1y8u69k/spacex_and_tesla_close_in_on_merger_wsj/",
+          "createdAt": "2026-11-30T00:36:49.000Z",
+          "score": 2699,
+          "comments": 571,
+          "upvoteRatio": 0.93,
+          "flair": "News",
           "tickers": [],
           "tickerWeights": {},
           "directTickers": [],
@@ -2879,44 +3266,8 @@
           "url": "https://www.koreajoongangdaily.com/business/us-takes-aim-at-koreas-chip-expansion-threatens-tariffs-of-up-to-25/12991786",
           "permalink": "https://www.reddit.com/r/wallstreetbets/comments/1y8do0x/us_takes_aim_at_koreas_chip_expansion_threatens/",
           "createdAt": "2026-11-29T12:33:55.000Z",
-          "score": 1807,
-          "comments": 264,
-          "upvoteRatio": 0.96,
-          "flair": "News",
-          "tickers": [],
-          "tickerWeights": {},
-          "directTickers": [],
-          "filteredAsGeneric": false,
-          "fetchMethod": "oauth_json"
-        },
-        {
-          "id": "1y80dq1",
-          "subreddit": "wallstreetbets",
-          "segment": "Retail momentum",
-          "title": "Musk says Google is interested in renting more computing capacity from SpaceX",
-          "url": "https://www.reuters.com/business/media-telecom/musk-says-google-is-interested-renting-more-computing-capacity-spacex-2026-11-28/",
-          "permalink": "https://www.reddit.com/r/wallstreetbets/comments/1y80dq1/musk_says_google_is_interested_in_renting_more/",
-          "createdAt": "2026-11-29T00:01:26.000Z",
-          "score": 1075,
-          "comments": 323,
-          "upvoteRatio": 0.94,
-          "flair": "News",
-          "tickers": [],
-          "tickerWeights": {},
-          "directTickers": [],
-          "filteredAsGeneric": false,
-          "fetchMethod": "oauth_json"
-        },
-        {
-          "id": "1y87g9s",
-          "subreddit": "wallstreetbets",
-          "segment": "Retail momentum",
-          "title": "Nasdaq advances 23/5 U.S. equities trading launch",
-          "url": "https://tradersunion.com/news/institutions/show/4457057-nasdaq-23-5-us-equities-trading/",
-          "permalink": "https://www.reddit.com/r/wallstreetbets/comments/1y87g9s/nasdaq_advances_235_us_equities_trading_launch/",
-          "createdAt": "2026-11-29T06:09:32.000Z",
-          "score": 814,
-          "comments": 135,
+          "score": 2292,
+          "comments": 309,
           "upvoteRatio": 0.97,
           "flair": "News",
           "tickers": [],
@@ -2926,17 +3277,17 @@
           "fetchMethod": "oauth_json"
         },
         {
-          "id": "1y8jeos",
+          "id": "1y8tkqv",
           "subreddit": "wallstreetbets",
           "segment": "Retail momentum",
-          "title": "Black Friday shopping in shopping centers and malls this year and was surprised!",
-          "url": "https://www.reddit.com/r/wallstreetbets/comments/1y8jeos/black_friday_shopping_in_shopping_centers_and/",
-          "permalink": "https://www.reddit.com/r/wallstreetbets/comments/1y8jeos/black_friday_shopping_in_shopping_centers_and/",
-          "createdAt": "2026-11-29T16:56:30.000Z",
-          "score": 172,
-          "comments": 287,
-          "upvoteRatio": 0.73,
-          "flair": "Discussion",
+          "title": "Fixed that guy's chart",
+          "url": "https://i.redd.it/sk54ycyz5n4i1.jpeg",
+          "permalink": "https://www.reddit.com/r/wallstreetbets/comments/1y8tkqv/fixed_that_guys_chart/",
+          "createdAt": "2026-11-30T00:08:55.000Z",
+          "score": 2196,
+          "comments": 57,
+          "upvoteRatio": 0.98,
+          "flair": "Meme",
           "tickers": [],
           "tickerWeights": {},
           "directTickers": [],
@@ -2951,9 +3302,9 @@
           "url": "https://www.reddit.com/r/options/comments/1y8mah2/my_uncle_is_selling_uncovered_options_to_pay_for/",
           "permalink": "https://www.reddit.com/r/options/comments/1y8mah2/my_uncle_is_selling_uncovered_options_to_pay_for/",
           "createdAt": "2026-11-29T18:53:18.000Z",
-          "score": 130,
-          "comments": 240,
-          "upvoteRatio": 0.87,
+          "score": 573,
+          "comments": 659,
+          "upvoteRatio": 0.9,
           "flair": null,
           "tickers": [],
           "tickerWeights": {},
@@ -2962,17 +3313,17 @@
           "fetchMethod": "oauth_json"
         },
         {
-          "id": "1y8nt5l",
+          "id": "1y8v0ha",
           "subreddit": "wallstreetbets",
           "segment": "Retail momentum",
-          "title": "The Beer Analogy",
-          "url": "https://v.redd.it/h45b719xwl4i1",
-          "permalink": "https://www.reddit.com/r/wallstreetbets/comments/1y8nt5l/the_beer_analogy/",
-          "createdAt": "2026-11-29T19:55:34.000Z",
-          "score": 337,
-          "comments": 112,
-          "upvoteRatio": 0.89,
-          "flair": "Discussion",
+          "title": "Amazon Angles to Take On Nvidia With New AI Chip Business",
+          "url": "https://news.bloomberglaw.com/ip-law/amazon-angles-to-take-on-nvidia-with-new-ai-chip-business",
+          "permalink": "https://www.reddit.com/r/wallstreetbets/comments/1y8v0ha/amazon_angles_to_take_on_nvidia_with_new_ai_chip/",
+          "createdAt": "2026-11-30T01:17:24.000Z",
+          "score": 570,
+          "comments": 142,
+          "upvoteRatio": 0.95,
+          "flair": "News",
           "tickers": [],
           "tickerWeights": {},
           "directTickers": [],
@@ -2980,20 +3331,44 @@
           "fetchMethod": "oauth_json"
         },
         {
-          "id": "1y871pt",
+          "id": "1y8slr1",
           "subreddit": "wallstreetbets",
           "segment": "Retail momentum",
-          "title": "Five US Exchanges Target Dec. 6 for Overnight Trading",
-          "url": "https://thedefiant.io/converge/tradfi-and-fintech/five-us-exchanges-target-dec-6-for-overnight-trading",
-          "permalink": "https://www.reddit.com/r/wallstreetbets/comments/1y871pt/five_us_exchanges_target_dec_6_for_overnight/",
-          "createdAt": "2026-11-29T05:46:58.000Z",
-          "score": 374,
-          "comments": 69,
-          "upvoteRatio": 0.96,
+          "title": "Prosecutors Map Nvidia's Smuggling Route to China",
+          "url": "https://ailately.com/articles/chip-smuggling-route-to-china",
+          "permalink": "https://www.reddit.com/r/wallstreetbets/comments/1y8slr1/prosecutors_map_nvidias_smuggling_route_to_china/",
+          "createdAt": "2026-11-29T23:25:08.000Z",
+          "score": 592,
+          "comments": 85,
+          "upvoteRatio": 0.9,
           "flair": "News",
           "tickers": [],
           "tickerWeights": {},
           "directTickers": [],
+          "filteredAsGeneric": false,
+          "fetchMethod": "oauth_json"
+        },
+        {
+          "id": "1y8n9wc",
+          "subreddit": "wallstreetbets",
+          "segment": "Retail momentum",
+          "title": "SpaceX Has a $120.5 Billion AI Compute Deal With Anthropic, Google Wants More, and Musk Is Targeting 13 GW by the End of 2027 ($SPCX)",
+          "url": "https://www.reddit.com/r/wallstreetbets/comments/1y8n9wc/spacex_has_a_1205_billion_ai_compute_deal_with/",
+          "permalink": "https://www.reddit.com/r/wallstreetbets/comments/1y8n9wc/spacex_has_a_1205_billion_ai_compute_deal_with/",
+          "createdAt": "2026-11-29T19:33:02.000Z",
+          "score": 208,
+          "comments": 204,
+          "upvoteRatio": 0.78,
+          "flair": "News",
+          "tickers": [
+            "SPCX"
+          ],
+          "tickerWeights": {
+            "SPCX": 4.5
+          },
+          "directTickers": [
+            "SPCX"
+          ],
           "filteredAsGeneric": false,
           "fetchMethod": "oauth_json"
         },
@@ -3005,9 +3380,9 @@
           "url": "https://www.reddit.com/r/wallstreetbets/comments/1y8hmk1/someone_bought_the_dip_voo_qqq_record_inflows/",
           "permalink": "https://www.reddit.com/r/wallstreetbets/comments/1y8hmk1/someone_bought_the_dip_voo_qqq_record_inflows/",
           "createdAt": "2026-11-29T15:42:31.000Z",
-          "score": 215,
-          "comments": 124,
-          "upvoteRatio": 0.9,
+          "score": 313,
+          "comments": 151,
+          "upvoteRatio": 0.91,
           "flair": "News",
           "tickers": [
             "VOO",
@@ -3025,113 +3400,35 @@
           "fetchMethod": "oauth_json"
         },
         {
-          "id": "1y80wtx",
-          "subreddit": "stocks",
-          "segment": "Retail investing",
-          "title": "United Fidelity Bank seized in biggest U.S. bank failure since 2024",
-          "url": "https://www.reddit.com/r/stocks/comments/1y80wtx/united_fidelity_bank_seized_in_biggest_us_bank/",
-          "permalink": "https://www.reddit.com/r/stocks/comments/1y80wtx/united_fidelity_bank_seized_in_biggest_us_bank/",
-          "createdAt": "2026-11-29T00:26:17.000Z",
-          "score": 291,
-          "comments": 64,
-          "upvoteRatio": 0.91,
-          "flair": "Industry Discussion",
-          "tickers": [],
-          "tickerWeights": {},
-          "directTickers": [],
-          "filteredAsGeneric": false,
-          "fetchMethod": "oauth_json"
-        },
-        {
-          "id": "1y8pdo0",
-          "subreddit": "wallstreetbets",
-          "segment": "Retail momentum",
-          "title": "What Are Your Moves Tomorrow, November 30, 2026",
-          "url": "https://www.reddit.com/r/wallstreetbets/comments/1y8pdo0/what_are_your_moves_tomorrow_november_30_2026/",
-          "permalink": "https://www.reddit.com/r/wallstreetbets/comments/1y8pdo0/what_are_your_moves_tomorrow_november_30_2026/",
-          "createdAt": "2026-11-29T21:00:37.000Z",
-          "score": 11,
-          "comments": 177,
-          "upvoteRatio": 0.87,
-          "flair": null,
-          "tickers": [],
-          "tickerWeights": {},
-          "directTickers": [],
-          "filteredAsGeneric": true,
-          "fetchMethod": "oauth_json"
-        },
-        {
-          "id": "1y8p8dk",
-          "subreddit": "wallstreetbets",
-          "segment": "Retail momentum",
-          "title": "We are still in longest period without recession",
-          "url": "https://i.redd.it/vmmshd1c7m4i1.jpeg",
-          "permalink": "https://www.reddit.com/r/wallstreetbets/comments/1y8p8dk/we_are_still_in_longest_period_without_recession/",
-          "createdAt": "2026-11-29T20:54:28.000Z",
-          "score": 174,
-          "comments": 77,
-          "upvoteRatio": 0.74,
-          "flair": "Discussion",
-          "tickers": [],
-          "tickerWeights": {},
-          "directTickers": [],
-          "filteredAsGeneric": false,
-          "fetchMethod": "oauth_json"
-        },
-        {
-          "id": "1y8n9wc",
-          "subreddit": "wallstreetbets",
-          "segment": "Retail momentum",
-          "title": "SpaceX Has a $120.5 Billion AI Compute Deal With Anthropic, Google Wants More, and Musk Is Targeting 13 GW by the End of 2027 ($SPCX)",
-          "url": "https://www.reddit.com/r/wallstreetbets/comments/1y8n9wc/spacex_has_a_1205_billion_ai_compute_deal_with/",
-          "permalink": "https://www.reddit.com/r/wallstreetbets/comments/1y8n9wc/spacex_has_a_1205_billion_ai_compute_deal_with/",
-          "createdAt": "2026-11-29T19:33:02.000Z",
-          "score": 91,
-          "comments": 111,
-          "upvoteRatio": 0.75,
-          "flair": "News",
-          "tickers": [
-            "SPCX"
-          ],
-          "tickerWeights": {
-            "SPCX": 4.5
-          },
-          "directTickers": [
-            "SPCX"
-          ],
-          "filteredAsGeneric": false,
-          "fetchMethod": "oauth_json"
-        },
-        {
-          "id": "1y8oucz",
-          "subreddit": "wallstreetbets",
-          "segment": "Retail momentum",
-          "title": "Tom Lee with a prediction",
-          "url": "https://v.redd.it/xhzm3qej4m4i1",
-          "permalink": "https://www.reddit.com/r/wallstreetbets/comments/1y8oucz/tom_lee_with_a_prediction/",
-          "createdAt": "2026-11-29T20:38:05.000Z",
-          "score": 76,
-          "comments": 91,
-          "upvoteRatio": 0.79,
-          "flair": "Discussion",
-          "tickers": [],
-          "tickerWeights": {},
-          "directTickers": [],
-          "filteredAsGeneric": false,
-          "fetchMethod": "oauth_json"
-        },
-        {
-          "id": "1y89sah",
+          "id": "1y8wo31",
           "subreddit": "investing",
           "segment": "Retail investing",
-          "title": "No, Bitcoin won't be fine",
-          "url": "https://www.reddit.com/r/investing/comments/1y89sah/no_bitcoin_wont_be_fine/",
-          "permalink": "https://www.reddit.com/r/investing/comments/1y89sah/no_bitcoin_wont_be_fine/",
-          "createdAt": "2026-11-29T08:31:12.000Z",
-          "score": 0,
-          "comments": 121,
-          "upvoteRatio": 0.47,
+          "title": "If AI breaks encryption will buying physical assets help?",
+          "url": "https://www.reddit.com/r/investing/comments/1y8wo31/if_ai_breaks_encryption_will_buying_physical/",
+          "permalink": "https://www.reddit.com/r/investing/comments/1y8wo31/if_ai_breaks_encryption_will_buying_physical/",
+          "createdAt": "2026-11-30T02:38:28.000Z",
+          "score": 115,
+          "comments": 179,
+          "upvoteRatio": 0.81,
           "flair": null,
+          "tickers": [],
+          "tickerWeights": {},
+          "directTickers": [],
+          "filteredAsGeneric": false,
+          "fetchMethod": "oauth_json"
+        },
+        {
+          "id": "1y8vxlr",
+          "subreddit": "stocks",
+          "segment": "Retail investing",
+          "title": "SpaceX and Tesla Close In on Merger to Consolidate Musk’s Empire",
+          "url": "https://www.reddit.com/r/stocks/comments/1y8vxlr/spacex_and_tesla_close_in_on_merger_to/",
+          "permalink": "https://www.reddit.com/r/stocks/comments/1y8vxlr/spacex_and_tesla_close_in_on_merger_to/",
+          "createdAt": "2026-11-30T02:02:42.000Z",
+          "score": 193,
+          "comments": 123,
+          "upvoteRatio": 0.78,
+          "flair": "Company News",
           "tickers": [],
           "tickerWeights": {},
           "directTickers": [],
@@ -3146,10 +3443,70 @@
           "url": "https://www.reddit.com/r/stocks/comments/1y8jocp/south_korea_readies_8b_stock_rescue_fund_eyes_15b/",
           "permalink": "https://www.reddit.com/r/stocks/comments/1y8jocp/south_korea_readies_8b_stock_rescue_fund_eyes_15b/",
           "createdAt": "2026-11-29T17:07:11.000Z",
-          "score": 146,
-          "comments": 40,
-          "upvoteRatio": 0.97,
+          "score": 211,
+          "comments": 62,
+          "upvoteRatio": 0.96,
           "flair": "Broad market news",
+          "tickers": [],
+          "tickerWeights": {},
+          "directTickers": [],
+          "filteredAsGeneric": false,
+          "fetchMethod": "oauth_json"
+        },
+        {
+          "id": "1y8iqr5",
+          "subreddit": "stocks",
+          "segment": "Retail investing",
+          "title": "Stocks just had a strong week, but how much has actually changed?",
+          "url": "https://www.reddit.com/r/stocks/comments/1y8iqr5/stocks_just_had_a_strong_week_but_how_much_has/",
+          "permalink": "https://www.reddit.com/r/stocks/comments/1y8iqr5/stocks_just_had_a_strong_week_but_how_much_has/",
+          "createdAt": "2026-11-29T16:29:27.000Z",
+          "score": 45,
+          "comments": 118,
+          "upvoteRatio": 0.7,
+          "flair": "Broad market news",
+          "tickers": [],
+          "tickerWeights": {},
+          "directTickers": [],
+          "filteredAsGeneric": false,
+          "fetchMethod": "oauth_json"
+        },
+        {
+          "id": "1y8v08r",
+          "subreddit": "stocks",
+          "segment": "Retail investing",
+          "title": "Anyone buying the $ANT bounce should look at the December 15 unlock schedule first",
+          "url": "https://www.reddit.com/r/stocks/comments/1y8v08r/anyone_buying_the_ant_bounce_should_look_at_the/",
+          "permalink": "https://www.reddit.com/r/stocks/comments/1y8v08r/anyone_buying_the_ant_bounce_should_look_at_the/",
+          "createdAt": "2026-11-30T01:17:04.000Z",
+          "score": 115,
+          "comments": 46,
+          "upvoteRatio": 0.86,
+          "flair": null,
+          "tickers": [
+            "ANT"
+          ],
+          "tickerWeights": {
+            "ANT": 4.5
+          },
+          "directTickers": [
+            "ANT"
+          ],
+          "filteredAsGeneric": false,
+          "fetchMethod": "oauth_json"
+        },
+        {
+          "id": "1y8tqm4",
+          "subreddit": "investing",
+          "segment": "Retail investing",
+          "title": "If Spacex acquires Tesla, does it automatically get into S&amp;p500?",
+          "url": "https://www.reddit.com/r/investing/comments/1y8tqm4/if_spacex_acquires_tesla_does_it_automatically/",
+          "permalink": "https://www.reddit.com/r/investing/comments/1y8tqm4/if_spacex_acquires_tesla_does_it_automatically/",
+          "createdAt": "2026-11-30T00:16:39.000Z",
+          "score": 100,
+          "comments": 41,
+          "upvoteRatio": 0.9,
+          "flair": null,
           "tickers": [],
           "tickerWeights": {},
           "directTickers": [],
@@ -3157,9 +3514,7 @@
           "fetchMethod": "oauth_json"
         }
       ],
-      "currentFetchErrors": [
-        "SecurityAnalysis: hot: no posts | new: no posts | top: no posts"
-      ]
+      "currentFetchErrors": []
     },
     "marketMovers": {
       "source": "Yahoo Finance predefined screeners",
@@ -3536,8 +3891,8 @@
       "errors": []
     },
     "briefingBullets": [
-      "Rates: Stock-market rebounds tend to give way to lower lows if they happen while the Fed is raising interest rates. (M1)",
-      "Earnings: No broad earnings-linked signal cleared the current screen; treat company reports as name-specific risk rather than a market driver.",
+      "Rates: Ueda pointed out that the producer price index in Japan has remained high at about 7%, due to AI-related demand, high oil prices, and yen depreciation. (M1)",
+      "Earnings: Post-report reactions skew positive, but confirm whether the strength clusters by sector before treating it as a broader risk-on signal.",
       "Retail attention: WIX, SPCX, VOO, QQQ have the strongest filtered Reddit attention in the authenticated sample; use it as a crowding check, not verified news."
     ]
   },
@@ -25134,7 +25489,7 @@
       "type": "stock",
       "sector": "Industrials",
       "score": 60,
-      "close": 434.01,
+      "close": 432.49,
       "changePct": 1.23,
       "rsi14": 51.9,
       "volumeRatio": 0.53,
@@ -25152,42 +25507,42 @@
       "recentCross": false,
       "relativeStrength": 4.37,
       "history": [
-        475.4,
-        474.11,
-        474.05,
-        477.93,
-        473.37,
-        464.71,
-        461.1,
-        464.92,
-        459.32,
-        460.76,
-        445.8,
-        448.1,
-        459.4,
-        434.28,
-        437.33,
-        438.23,
-        422.44,
-        433.74,
-        449.27,
-        438.26,
-        418.79,
-        429.45,
-        441.57,
-        437.79,
-        443.48,
-        437.98,
-        436.98,
-        424.43,
-        424.82,
-        426.47,
-        418.74,
-        403.66,
-        434.72,
-        422.1,
-        428.74,
-        434.01
+        473.74,
+        472.45,
+        472.39,
+        476.26,
+        471.71,
+        463.08,
+        459.49,
+        463.29,
+        457.71,
+        459.15,
+        444.24,
+        446.53,
+        457.79,
+        432.76,
+        435.8,
+        436.7,
+        420.96,
+        432.22,
+        447.7,
+        436.73,
+        417.32,
+        427.95,
+        440.02,
+        436.26,
+        441.93,
+        436.45,
+        435.45,
+        422.94,
+        423.33,
+        424.98,
+        417.27,
+        402.25,
+        433.2,
+        420.62,
+        427.24,
+        432.49
       ],
       "tags": [
         "Ranked"
@@ -56816,11 +57171,11 @@
       "cadence": "Weekly",
       "trust": "High",
       "notes": "Public consumer, macro, and market research.",
-      "title": "Bank of America Institute – Where Thought Finds Leadership",
-      "summary": "No recent dated articles found in the last 30 days.",
+      "title": "Bank of America Institute",
+      "summary": "Source check failed: 403 Forbidden",
       "articles": [],
       "articleCount": 0,
-      "ok": true
+      "ok": false
     },
     {
       "name": "Schwab Weekly Market Outlook",
@@ -56834,11 +57189,20 @@
       "articles": [
         {
           "sourceName": "Schwab Weekly Market Outlook",
+          "title": "Some AI Relief, But Market Isn't Healed Yet",
+          "url": "https://www.schwab.com/learn/story/weekly-digest",
+          "publishedAt": "2026-11-28T02:38:02.000Z",
+          "summary": "The return of Nvidia's Jensen Huang eased some AI funding fears, but the S&P 500 still needs to reclaim key levels. Plus: a technical look at falling yields.",
+          "excerpt": "Some AI Relief, But Market Isn't Healed Yet | Charles Schwab Search Insights & Education Markets and Economy Some AI Relief, But Market Isn't Healed Yet The return of Nvidia's Jensen Huang eased some AI funding fears, but the S&P 500 still sits below key levels. Plus: a check on IPO dollars and a technical look at falling yields. November 27, 2026 • Beginner Every morning before the opening bell, the Schwab Market Update sets the stage for the day ahead, covering key market movers, economic developments, and emerging themes. Each edition includes \"Three things to watch\" while Thursdays feature a weekly section, \"Crypto currents.\" This recap revisits select items for those who may have missed them, helping traders head into the weekend better informed. Editor's note: This week's Digest is a bit shorter than usual, due to Thursday's holiday and Friday's abbreviated trading session. DIY investing? Trading? Professional advice? See how Schwab can help AI liquidity fear calmed, but market anxiety persists Jensen Huang's reinstatement as Nvidia (NVDA) CEO does a lot to ease AI financing concerns that plagued the sector, as Nvidia is arguably the bank, financier, and developer of the AI trade. That may mean less concern for now about liquidity drying up in the push for chip production and data center construction. Still, the industry could face challenges like tighter export controls. Markets aren't completely out of the woods, either. It would likely take a close above the 200-day moving average of 7,350 in the S&P 500 ® Index to make this feel like a turnaround with legs, and volatility remains elevated. Technically, the charts have suffered severe damage. While fundamentals are firm thanks to strong earnings and jobs growth, institutional investors remain cautious. Oversold",
+          "discoveredFrom": "https://www.schwab.com/learn/story/weekly-market-outlook"
+        },
+        {
+          "sourceName": "Schwab Weekly Market Outlook",
           "title": "Stocks Set to Pop Early as Investors Hunt Deals",
           "url": "https://www.schwab.com/learn/story/stock-market-update-open",
           "publishedAt": "2026-11-27T14:37:50.000Z",
           "summary": "Investors snapped up beaten-down tech names on Black Friday, helping the tech-heavy Nasdaq-100 regain its footing after Wednesday's late rally.",
-          "excerpt": "Stocks Set to Pop Early as Investors Hunt Deals | Charles Schwab Search all articles, videos, and podcasts Markets and Economy Stocks Set to Pop Early as Investors Hunt Deals Investors snapped up beaten-down tech names on Black Friday, helping the tech-heavy Nasdaq-100 regain its footing after Wednesday's late rally. November 27, 2026 • Joe Mazzola Published as of: November 27, 2026, 9:15 a.m. ET Listen to this update Listen here or subscribe to the Schwab Market Update in your favorite podcast app. Current time: 0 seconds, 0:00 / Duration: 0 seconds 0:00 1 X Current time: 0 seconds, 0:00 / Duration: 0 seconds 0:00 Read Transcript The markets Last price Change % change S&P 500 ® Index 7,182.78 -18.31 -0.25% Dow Jones Industrial Average ® 50,182.95 +164.25 +0.33% Nasdaq Composite ® 23,585.80 -147.73 -0.62% 10-year Treasury yield 4.90% +0.05 -- U.S. Dollar Index 103.90 +0.12 +0.11% Cboe Volatility Index ® 25.36 -1.44 -5.37% Gold $3,675.70 +$111.10 +3.12% WTI Crude Oil $84.47 +$0.79 +0.94% Bitcoin $61,396 +$892 +1.47% Disclosure (Editor's note: Due to the 1:00 p.m. ET market close, today’s Schwab Market Update is a slightly abbreviated version. For late-breaking market news, please tune in to the Schwab Network , which will be broadcasting today from 8 a.m. until 1 p.m. ET.) (Friday market open) Stocks were set to rise at the end of a wild, holiday-shortened trading week as investors snapped up beaten-down tech shares on Black Friday. The major indexes were on track to record solid weekly gains, including the best week for the Dow Jones Industrial Average since April 2025. The calendar is clear from earnings and economic data today, so attention will turn to Black Friday shopping results and the coming week's crop of data. Next Friday will feature November's employment num",
+          "excerpt": "Stocks Set to Pop Early as Investors Hunt Deals | Charles Schwab Search Learn Markets and Economy Stocks Set to Pop Early as Investors Hunt Deals Investors snapped up beaten-down tech names on Black Friday, helping the tech-heavy Nasdaq-100 regain its footing after Wednesday's late rally. November 27, 2026 • Joe Mazzola Published as of: November 27, 2026, 9:15 a.m. ET Listen to this update Listen here or subscribe to the Schwab Market Update in your favorite podcast app. Current time: 0 seconds, 0:00 / Duration: 0 seconds 0:00 1 X Current time: 0 seconds, 0:00 / Duration: 0 seconds 0:00 Read Transcript The markets Last price (as of 11/27 close) Change % change S&P 500 ® Index 7,297.49 +114.71 +1.60% Dow Jones Industrial Average ® 50,774.94 +591.99 +1.18% Nasdaq Composite ® 24,129.50 +543.70 +2.31% Disclosure (Editor's note: Due to the 1:00 p.m. ET market close, today’s Schwab Market Update is a slightly abbreviated version. For late-breaking market news, please tune in to the Schwab Network , which will be broadcasting today from 8 a.m. until 1 p.m. ET.) (Friday market open) Stocks were set to rise at the end of a wild, holiday-shortened trading week as investors snapped up beaten-down tech shares on Black Friday. The major indexes were on track to record solid weekly gains, including the best week for the Dow Jones Industrial Average since April 2025. The calendar is clear from earnings and economic data today, so attention will turn to Black Friday shopping results and the coming week's crop of data. Next Friday will feature November's employment numbers, but factory orders, manufacturing data, and earnings from Marvell Technology (MRVL) and Kroger (KR) are also on the week's docket. A rocky start to trading Wednesday—driven by continued weakness in AI stocks, rate-hi",
           "discoveredFrom": "https://www.schwab.com/learn/story/weekly-market-outlook"
         },
         {
@@ -56847,16 +57211,7 @@
           "url": "https://www.schwab.com/learn/story/how-evolving-energy-shock-may-impact-markets",
           "publishedAt": "2026-11-23T20:26:12.000Z",
           "summary": "Energy supplies have improved, but price risks remain. Learn what changing oil-market dynamics could mean for the economy, markets, and Energy stocks in 2027.",
-          "excerpt": "How the Evolving Energy Shock May Impact Markets | Charles Schwab Search Insights & Education International How the Evolving Energy Shock May Impact Markets Energy supplies have improved, but price risks remain. Learn what changing oil-market dynamics could mean for the economy, markets, and Energy stocks in 2027. November 23, 2026 • Chris Ferrarone • Heather O'Leary Key takeaways Nine months into the Iran war, the oil shock has evolved. Oil production and flows have improved and demand has adjusted, bringing the market into better balance. But depleted inventories, expensive freight, and tight refined-product markets may leave prices vulnerable to renewed disruption. Persistently expensive energy would likely keep inflation and interest-rate pressure elevated. A durable peace could reverse that mix quickly, supporting consumers, bonds, and broader equity participation while challenging the Energy-sector leadership since the Iran war started. Exposure to the U.S. Energy sector remains useful as a potential geopolitical and inflation hedge, but the opportunity has become more selective as earnings expectations have risen. The key risk to Energy stocks in 2027 may not be recession, but a resolution of the Iran war. The oil shock is changing Nine months into the Iran war, the most surprising development may be what has not happened. Early in the conflict, the sudden halt of oil flows through the Strait of Hormuz led many forecasters to warn that a prolonged disruption could significantly weaken global growth and raise inflation. For example, the International Monetary Fund's (IMF) April World Economic Outlook estimated that under a prolonged-disruption scenario, global gross domestic product (GDP) growth could slow to 2.5%, and inflation could rise to 5.4%. Its latest fore",
-          "discoveredFrom": "https://www.schwab.com/learn/story/weekly-market-outlook"
-        },
-        {
-          "sourceName": "Schwab Weekly Market Outlook",
-          "title": "Fed Watches Inflation Picture Turn Uglier",
-          "url": "https://www.schwab.com/learn/story/fed-watches-inflation-picture-turn-uglier",
-          "publishedAt": "2026-11-23T17:10:57.000Z",
-          "summary": "Inflation appears to be gaining steam and spreading beyond energy, raising the heat on Federal Reserve policymakers to raise rates again in December.",
-          "excerpt": "Fed Watches Inflation Picture Turn Uglier | Charles Schwab Search Learn Markets and Economy Fed Watches Inflation Picture Turn Uglier Inflation appears to be gaining steam and spreading beyond energy, raising the heat on Federal Reserve policymakers to raise rates again in December. November 23, 2026 • Henry Hoenig In late October, Federal Reserve Chair Kevin Warsh said policymakers wanted more information before agreeing to raise interest rates again. At least some of what they've seen hasn't been pretty. Yes, the rise in the Consumer Price Index (CPI) decelerated from 0.6% month over month in September to 0.4% in October. But energy accounted for 58% of September's rise, while in October it accounted for only 15%, making energy a relatively minor factor in the latest reading. Still, October's gain works out to annualized inflation of about 4.3%. Zooming out also reveals a less-than-attractive picture. Over the three months through October, CPI rose an annualized 5.7%, while the wholesale Producer Price Index (PPI) for final demand rose an annualized 9%. Core CPI, which excludes food and energy, rose at a 3.7% annualized rate during the same period. That's more than double the 1.6% pace it set in the three months through July. Personal Consumption Expenditures (PCE) price data for October is due November 25. PCE is the Fed's preferred inflation gauge. But Fed Governor Christopher J. Waller didn't wait for it. Hours before the CPI release on November 10, he said that if October CPI rose 0.3% or more, the Fed should consider raising rates by a half percentage point at its December meeting to maintain its inflation-fighting credibility . Waller, who voted to hold rates steady in October, noted particular concern about the breadth of price increases. DIY investing? Trading",
+          "excerpt": "How the Evolving Energy Shock May Impact Markets | Charles Schwab Search all articles, videos, and podcasts International How the Evolving Energy Shock May Impact Markets Energy supplies have improved, but price risks remain. Learn what changing oil-market dynamics could mean for the economy, markets, and Energy stocks in 2027. November 23, 2026 • Chris Ferrarone • Heather O'Leary Key takeaways Nine months into the Iran war, the oil shock has evolved. Oil production and flows have improved and demand has adjusted, bringing the market into better balance. But depleted inventories, expensive freight, and tight refined-product markets may leave prices vulnerable to renewed disruption. Persistently expensive energy would likely keep inflation and interest-rate pressure elevated. A durable peace could reverse that mix quickly, supporting consumers, bonds, and broader equity participation while challenging the Energy-sector leadership since the Iran war started. Exposure to the U.S. Energy sector remains useful as a potential geopolitical and inflation hedge, but the opportunity has become more selective as earnings expectations have risen. The key risk to Energy stocks in 2027 may not be recession, but a resolution of the Iran war. The oil shock is changing Nine months into the Iran war, the most surprising development may be what has not happened. Early in the conflict, the sudden halt of oil flows through the Strait of Hormuz led many forecasters to warn that a prolonged disruption could significantly weaken global growth and raise inflation. For example, the International Monetary Fund's (IMF) April World Economic Outlook estimated that under a prolonged-disruption scenario, global gross domestic product (GDP) growth could slow to 2.5%, and inflation could rise to 5.4%. I",
           "discoveredFrom": "https://www.schwab.com/learn/story/weekly-market-outlook"
         }
       ],
@@ -57136,15 +57491,6 @@
       "articles": [
         {
           "sourceName": "CNBC Markets",
-          "title": "Chinese chip stocks notch biggest ever one-day gains as Beijing signals broader market support",
-          "url": "https://www.cnbc.com/2026/11/27/china-chip-stocks-beijing-market-support.html",
-          "publishedAt": "2026-11-27T10:07:47.000Z",
-          "summary": "Chinese stocks rebounded sharply after a rare intraday state media readout cheered investors as top policymakers pledged market liquidity support.",
-          "excerpt": "China's chip stocks log biggest one-day gain Skip Navigation Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Key Points China’s State Council called for a bigger role for state-backed funds in stabilizing markets. Chinese chip shares led a broad rally after the midday policy readout. Analysts said the unusual timing and stronger stabilization language could improve investor confidence. FUYANG, CHINA - MARCH 23, 2026 - Stock investors are following the stock market situation at a securities trading hall in Fuyang, Anhui, China on March 23, 2026. (Photo credit should read CFOTO/Future Publishing via Getty Images) Cfoto | Future Publishing | Getty Images Chinese stocks rebounded sharply on Friday after a rare intraday state media readout cheered investors as top policymakers pledged to expand the role of state-backed funds in supporting the market. The STAR index surged 14%, led by Chinese chipmakers such as CXMT , Cambricon and SMIC. The CSI Semiconductor index of 40 chip stocks climbed by 17.6% in its biggest single-day gain on record, surpassing the prior record of nearly 17% in late 2024, according to Wind Information. The gains were widespread across mainland and Hong Kong stock indexes. The Hang Seng index rose 2%, while the CSI 300 index climbed 4%, its biggest jump since October 2024, according to Wind data. The rally comes as governments pour support into domestic chip industries while tightening controls on sensitive technology in the global race for artificial intelligence. The U.S. unveiled a new rule last week to further restrict Chinese companies’ access to advanced AI chips, including through overseas data centers, adding pressure on Beijing to accelerate its push for semiconductor self-sufficiency. State ",
-          "discoveredFrom": "https://www.cnbc.com/markets/"
-        },
-        {
-          "sourceName": "CNBC Markets",
           "title": "S&P 500 snaps 3-day skid on Election Day as chip stocks rebound",
           "url": "https://www.cnbc.com/2026/11/02/stock-market-today-live-updates.html",
           "publishedAt": "2026-11-02T23:09:32.000Z",
@@ -57153,7 +57499,7 @@
           "discoveredFrom": "https://www.cnbc.com/markets/"
         }
       ],
-      "articleCount": 2,
+      "articleCount": 1,
       "ok": true
     },
     {
@@ -57168,29 +57514,29 @@
       "articles": [
         {
           "sourceName": "CNBC Top News RSS",
-          "title": "Musk&apos;s SpaceX denies Post report Iran used Starlink against U.S. forces, demands retraction",
-          "url": "https://www.cnbc.com/2026/11/29/elon-musk-spacex-starlink-iran-us-military.html",
-          "publishedAt": "2026-11-29T20:10:34.000Z",
-          "summary": "Elon Musk's SpaceX is demanding a Washington Post retraction over Iran's alleged use of Starlink against U.S. forces as scrutiny of its contracts mounts.",
-          "excerpt": "Elon Musk's SpaceX is demanding a Washington Post retraction over Iran's alleged use of Starlink against U.S. forces as scrutiny of its contracts mounts.",
+          "title": "Nvidia-backed Sakana AI CEO says foundation models are among history’s fastest-depreciating assets",
+          "url": "https://www.cnbc.com/2026/11/30/nvidia-sakana-ai-foundation-models-depreciate.html",
+          "publishedAt": "2026-11-30T07:20:26.000Z",
+          "summary": "Sakana AI CEO David Ha said foundation models depreciate rapidly and that AI advances could sharply reduce the cost of training large models.",
+          "excerpt": "Sakana AI CEO David Ha said foundation models depreciate rapidly and that AI advances could sharply reduce the cost of training large models.",
           "discoveredFrom": "https://www.cnbc.com/id/100003114/device/rss/rss.html"
         },
         {
           "sourceName": "CNBC Top News RSS",
-          "title": "Polls close in Spain’s election that could pull Madrid closer to Trump’s Washington",
-          "url": "https://www.cnbc.com/2026/11/27/spain-election-trump-sanchez.html",
-          "publishedAt": "2026-11-29T20:05:52.000Z",
-          "summary": "Polls closed on Sunday for a snap election in Spain that could bring socialist Prime Minister Pedro Sánchez's eight years in power to an end.",
-          "excerpt": "Polls closed on Sunday for a snap election in Spain that could bring socialist Prime Minister Pedro Sánchez's eight years in power to an end.",
+          "title": "Bank of Japan flags monthly core inflation could exceed 3% in 2027, raising rate hike expectations",
+          "url": "https://www.cnbc.com/2026/11/30/japan-inflation-boj-kazuo-ueda.html",
+          "publishedAt": "2026-11-30T06:43:14.000Z",
+          "summary": "Ueda pointed out that the producer price index in Japan has remained high at about 7%, due to AI-related demand, high oil prices, and yen depreciation.",
+          "excerpt": "Ueda pointed out that the producer price index in Japan has remained high at about 7%, due to AI-related demand, high oil prices, and yen depreciation.",
           "discoveredFrom": "https://www.cnbc.com/id/100003114/device/rss/rss.html"
         },
         {
           "sourceName": "CNBC Top News RSS",
-          "title": "4 big things we&apos;re watching in the stock market in the week ahead",
-          "url": "https://www.cnbc.com/investingclub/2026/11/29/4-big-things-were-watching-in-the-stock-market-in-the-week-ahead.html",
-          "publishedAt": "2026-11-29T15:49:19.000Z",
-          "summary": "Stocks will look to build on Friday's momentum as they enter the final month of 2026.",
-          "excerpt": "Stocks will look to build on Friday's momentum as they enter the final month of 2026.",
+          "title": "North Korea’s Kim Jong Un to visit China at Xi’s invitation, state media report",
+          "url": "https://www.cnbc.com/2026/11/30/north-korea-china-kim-jong-un-xi-jinping-visit.html",
+          "publishedAt": "2026-11-30T05:28:42.000Z",
+          "summary": "North Korean leader Kim Jong Un will pay a state visit to China at the invitation of Chinese President Xi Jinping, according to state media reports.",
+          "excerpt": "North Korean leader Kim Jong Un will pay a state visit to China at the invitation of Chinese President Xi Jinping, according to state media reports.",
           "discoveredFrom": "https://www.cnbc.com/id/100003114/device/rss/rss.html"
         }
       ],
