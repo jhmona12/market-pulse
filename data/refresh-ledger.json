@@ -1,7 +1,23 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T03:54:22.028Z",
+  "updatedAt": "2026-12-01T16:15:31.775Z",
   "successfulTargets": [
+    {
+      "targetKey": "2026-11-30-evening",
+      "targetWindow": "evening",
+      "publishStatus": "published",
+      "statusGeneratedAt": "2026-12-01T16:15:31.775Z",
+      "scheduledPacific": "2026-11-30T16:17:00[America/Los_Angeles]",
+      "scheduledUtc": "2026-12-01T00:17:00.000Z",
+      "actualStartUtc": "2026-12-01T16:09:43.159Z",
+      "scheduleDelayMinutes": 953,
+      "runId": "46687763158",
+      "runUrl": "https://github.com/jhmona12/market-pulse/actions/runs/46687763158",
+      "headSha": "346bfaf64564ae1794444ab98e684f9460384450",
+      "snapshotGeneratedAt": "2026-12-01T16:15:16.463Z",
+      "modelAsOfDate": "2026-11-30",
+      "marketDataStatus": "fresh"
+    },
     {
       "targetKey": "2026-11-30-morning",
       "targetWindow": "morning",
@@ -1904,22 +1920,6 @@
       "headSha": "3a2b32f338c1f6175e95369eac560d87b3b681db",
       "snapshotGeneratedAt": "2026-10-01T02:16:39.551Z",
       "modelAsOfDate": "2026-09-30",
-      "marketDataStatus": "fresh"
-    },
-    {
-      "targetKey": "2026-09-30-morning",
-      "targetWindow": "morning",
-      "publishStatus": "published",
-      "statusGeneratedAt": "2026-09-30T18:04:55.641Z",
-      "scheduledPacific": "2026-09-30T05:17:00[America/Los_Angeles]",
-      "scheduledUtc": "2026-09-30T12:17:00.000Z",
-      "actualStartUtc": "2026-09-30T17:59:35.428Z",
-      "scheduleDelayMinutes": 343,
-      "runId": "36755327390",
-      "runUrl": "https://github.com/jhmona12/market-pulse/actions/runs/36755327390",
-      "headSha": "e56e94349a71fffbf2d939a6086906886d294453",
-      "snapshotGeneratedAt": "2026-09-30T18:04:27.522Z",
-      "modelAsOfDate": "2026-09-29",
       "marketDataStatus": "fresh"
     }
   ]
