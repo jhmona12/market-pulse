@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-06T07:45:39.802Z",
+  "generatedAt": "2026-12-06T21:21:13.647Z",
   "model": {
     "status": "ready",
-    "generatedAt": "2026-12-06T07:42:30.334545+00:00",
+    "generatedAt": "2026-12-06T21:17:59.888222+00:00",
     "asOfDate": "2026-12-04",
     "expectedAsOfDate": "2026-12-04",
     "isStale": false,
@@ -1354,12 +1354,12 @@
     }
   },
   "note": {
-    "headline": "Inflation and rates risk remain the main constraint on high-beta exposure.",
+    "headline": "Funding and credit signals argue for tighter risk control.",
     "body": "Income is back in the spotlight for 2027 bonds. We favor short- and intermediate-term over longer-term bonds, though interest-rate risk remains. 53% of screened names are above both the 50-day and 200-day averages; trend-confirmed model leaders are CVNA, GNRC, PWR, MRNA, MPWR.",
     "changed": [
-      "Policy/geopolitics: Income is back in the spotlight for 2027 bonds. We favor short- and intermediate-term over longer-term bonds, though interest-rate risk remains. (M1)",
+      "Policy/geopolitics: Income is back in the spotlight for 2027 bonds. We favor short- and intermediate-term over longer-term bonds, though interest-rate risk remains. (M2)",
       "Earnings: No broad earnings-linked signal cleared the current screen; treat company reports as name-specific risk rather than a market driver.",
-      "Retail attention: NVDA, MSTR, WOLF have the strongest filtered Reddit attention in the authenticated sample; use it as a crowding check, not verified news.",
+      "Retail attention: The last successful Reddit sample (13.6 hours old) highlighted NVDA, MSTR, WOLF; treat this as stale sentiment context, not verified news.",
       "Breadth: 65% of the screened universe is above the 50-day average, 62% is above the 200-day, and 53% clears both trend lines.",
       "Tactical implication: CVNA (Top Decile), GNRC (Top Decile), PWR (Top Decile), MRNA (Top Decile) are the setups that currently merit review after the market backdrop is considered."
     ],
@@ -1375,12 +1375,12 @@
     "model": "gpt-5-nano",
     "usage": {
       "model": "gpt-5-nano",
-      "inputTokens": 102701,
+      "inputTokens": 103195,
       "cachedInputTokens": 0,
-      "outputTokens": 2535,
+      "outputTokens": 2399,
       "reasoningTokens": 0,
-      "totalTokens": 105236,
-      "estimatedCostUsd": 0.006149,
+      "totalTokens": 105594,
+      "estimatedCostUsd": 0.006119,
       "pricingPerMillion": {
         "input": 0.05,
         "cachedInput": 0.005,
@@ -1388,8 +1388,8 @@
       }
     },
     "companyContextCount": 12,
-    "headline": "Inflation and rates risk remain the main constraint on high-beta exposure.",
-    "macroView": "Income is back in the spotlight for 2027 bonds. We favor short- and intermediate-term over longer-term bonds, though interest-rate risk remains. Next macro decision points: FOMC Rate Decision on 2026-12-09; FOMC Rate Decision on 2026-12-10; Consumer Price Index on 2026-12-10. Sector confirmation: Communication Services +2.92% over 30D, +7.97% vs SPY; Utilities +1.83% over 30D, +6.88% vs SPY; Consumer Staples +0.74% over 30D, +5.79% vs SPY.",
+    "headline": "Funding and credit signals argue for tighter risk control.",
+    "macroView": "Income is back in the spotlight for 2027 bonds. We favor short- and intermediate-term over longer-term bonds, though interest-rate risk remains. “My costs last year came to $3,000, and they went straight onto my credit card.” Next macro decision points: FOMC Rate Decision on 2026-12-09; FOMC Rate Decision on 2026-12-10; Consumer Price Index on 2026-12-10. Sector confirmation: Communication Services +2.92% over 30D, +7.97% vs SPY; Utilities +1.83% over 30D, +6.88% vs SPY; Consumer Staples +0.74% over 30D, +5.79% vs SPY.",
     "dailyRead": null,
     "recommendations": [
       {
@@ -1403,18 +1403,18 @@
         "marketCap": "$310.7B",
         "earningsContext": "Last reported 2026-10-29 for the Sep 2026 fiscal quarter; EPS 0.41 versus consensus 0.28; surprise 46.43%. Exact next report date was not available; Nasdaq lists the next forecast fiscal period as Dec 2026 with consensus 0.15.",
         "recentNews": "No clear recent company-specific catalyst was found in the supplied headlines.",
-        "macroLink": "Portfolio backdrop, not a company catalyst: Income is back in the spotlight for 2027 bonds. We favor short- and intermediate-term over longer-term bonds, though interest-rate risk remains.",
-        "macroEvidence": "Schwab Weekly Market Outlook, 2026-12-04: 2027 Outlook: Treasury and Fixed Income",
+        "macroLink": "Portfolio backdrop, not a company catalyst: “My costs last year came to $3,000, and they went straight onto my credit card.”",
+        "macroEvidence": "MarketWatch Top Stories RSS, 2026-12-06: My wealthy brother and I split a $6,000 bill for our parents’ Christmas flights and hotel 50 / 50.",
         "modelEvidence": "Rank #1 of 498; 100.0 percentile; reasons: Long-horizon momentum ahead of sector median; Liquid versus universe.",
         "technicalEvidence": "7D +1.93%; 14D +14.10%; 30D +0.41%; 60D vs SPY -37.99%; RSI 49; below one or both major moving averages",
         "momentumEvidence": "Not momentum confirmed; risk flags: Above-sector volatility; Below 50d trend; Below 200d trend.",
         "risk": "Above-sector volatility; Below 50d trend; Below 200d trend",
         "invalidation": "Downgrade if price loses trend confirmation, the model rank falls materially, or sector confirmation weakens.",
         "sourceRefs": [
-          "C1-IR",
           "C1-EARNINGS",
           "C1-MARKETCAP",
-          "S8"
+          "C1-IR",
+          "S3"
         ],
         "setupTags": [
           "Not Momentum Confirmed"
@@ -1431,8 +1431,8 @@
         "marketCap": "$131.3B",
         "earningsContext": "Last reported 2026-10-29 for the Sep 2026 fiscal quarter; EPS 6.11 versus consensus 5.77; surprise 5.89%. Exact next report date was not available; Nasdaq lists the next forecast fiscal period as Dec 2026 with consensus 7.02.",
         "recentNews": "No clear recent company-specific catalyst was found in the supplied headlines.",
-        "macroLink": "Portfolio backdrop, not a company catalyst: Income is back in the spotlight for 2027 bonds. We favor short- and intermediate-term over longer-term bonds, though interest-rate risk remains.",
-        "macroEvidence": "Schwab Weekly Market Outlook, 2026-12-04: 2027 Outlook: Treasury and Fixed Income",
+        "macroLink": "Portfolio backdrop, not a company catalyst: “My costs last year came to $3,000, and they went straight onto my credit card.”",
+        "macroEvidence": "MarketWatch Top Stories RSS, 2026-12-06: My wealthy brother and I split a $6,000 bill for our parents’ Christmas flights and hotel 50 / 50.",
         "modelEvidence": "Rank #2 of 498; 99.8 percentile; reasons: Long-horizon momentum ahead of sector median; Liquid versus universe.",
         "technicalEvidence": "7D +20.03%; 14D +29.30%; 30D -20.99%; 60D vs SPY -47.89%; RSI 46; below one or both major moving averages",
         "momentumEvidence": "Not momentum confirmed; risk flags: Above-sector volatility; Below 50d trend; Below 200d trend.",
@@ -1442,7 +1442,7 @@
           "C2-EARNINGS",
           "C2-MARKETCAP",
           "C2-IR",
-          "S8"
+          "S3"
         ],
         "setupTags": [
           "Not Momentum Confirmed"
@@ -1459,8 +1459,8 @@
         "marketCap": "$245.3B",
         "earningsContext": "Last reported 2026-10-21 for the Sep 2026 fiscal quarter; EPS 2.2 versus consensus 2.17; surprise 1.38%. Exact next report date was not available; Nasdaq lists the next forecast fiscal period as Dec 2026 with consensus 2.34.",
         "recentNews": "No clear recent company-specific catalyst was found in the supplied headlines.",
-        "macroLink": "Portfolio backdrop, not a company catalyst: Income is back in the spotlight for 2027 bonds. We favor short- and intermediate-term over longer-term bonds, though interest-rate risk remains.",
-        "macroEvidence": "Schwab Weekly Market Outlook, 2026-12-04: 2027 Outlook: Treasury and Fixed Income",
+        "macroLink": "Portfolio backdrop, not a company catalyst: “My costs last year came to $3,000, and they went straight onto my credit card.”",
+        "macroEvidence": "MarketWatch Top Stories RSS, 2026-12-06: My wealthy brother and I split a $6,000 bill for our parents’ Christmas flights and hotel 50 / 50.",
         "modelEvidence": "Rank #3 of 498; 99.6 percentile; reasons: Long-horizon momentum ahead of sector median; Liquid versus universe.",
         "technicalEvidence": "7D +2.14%; 14D +7.39%; 30D -11.12%; 60D vs SPY -30.20%; RSI 40; below one or both major moving averages",
         "momentumEvidence": "Not momentum confirmed; risk flags: Above-sector volatility; Below 50d trend; Below 200d trend.",
@@ -1470,63 +1470,63 @@
           "C3-EARNINGS",
           "C3-MARKETCAP",
           "C3-IR",
-          "S8"
+          "S3"
         ],
         "setupTags": [
           "Not Momentum Confirmed"
         ]
       },
       {
-        "symbol": "MRVL",
+        "symbol": "RDDT",
         "action": "Watch, do not chase",
         "conviction": "Review",
         "setup": "Not momentum confirmed",
-        "whyNow": "Rank #9 of 498; -29.37% 60-day return versus SPY; below one or both major moving averages.",
-        "rationale": "The model ranks MRVL highly, but the setup is not clean momentum yet. Rank #9 of 498; -29.37% 60-day return versus SPY; below one or both major moving averages.",
-        "companyOverview": "To deliver the data infrastructure technology that connects the world, we're building solutions on the most powerful foundation: our partnerships with our customers. Trusted by the world's leading technology companies for over 30 years, we move, store, process and secure the world's data with semiconductor solutions...",
-        "marketCap": "$133.3B",
-        "earningsContext": "Last reported 2026-12-01 for the Oct 2026 fiscal quarter; EPS 0.85 versus consensus 0.79; surprise 7.59%. Exact next report date was not available; Nasdaq lists the next forecast fiscal period as Jan 2027 with consensus 1.11.",
+        "whyNow": "Rank #4 of 498; -33.62% 60-day return versus SPY; below one or both major moving averages.",
+        "rationale": "The model ranks RDDT highly, but the setup is not clean momentum yet. Rank #4 of 498; -33.62% 60-day return versus SPY; below one or both major moving averages.",
+        "companyOverview": "Reddit is a community of communities. Built on shared interests and passions, it is home to the most open and authentic conversations online. Every day, millions of people post, vote, comment, and search for answers across nearly every topic imaginable, and brands build trusted relationships with their audiences. Wi...",
+        "marketCap": "$18.8B",
+        "earningsContext": "Last reported 2026-10-29 for the Sep 2026 fiscal quarter; EPS 1.4 versus consensus 1.31; surprise 6.87%. Exact next report date was not available; Nasdaq lists the next forecast fiscal period as Dec 2026 with consensus 1.78.",
         "recentNews": "No clear recent company-specific catalyst was found in the supplied headlines.",
-        "macroLink": "Portfolio backdrop, not a company catalyst: Income is back in the spotlight for 2027 bonds. We favor short- and intermediate-term over longer-term bonds, though interest-rate risk remains.",
-        "macroEvidence": "Schwab Weekly Market Outlook, 2026-12-04: 2027 Outlook: Treasury and Fixed Income",
-        "modelEvidence": "Rank #9 of 498; 98.4 percentile; reasons: Long-horizon momentum ahead of sector median; Liquid versus universe.",
-        "technicalEvidence": "7D +8.09%; 14D +24.23%; 30D -4.94%; 60D vs SPY -29.37%; RSI 48; below one or both major moving averages",
+        "macroLink": "Portfolio backdrop, not a company catalyst: “My costs last year came to $3,000, and they went straight onto my credit card.”",
+        "macroEvidence": "MarketWatch Top Stories RSS, 2026-12-06: My wealthy brother and I split a $6,000 bill for our parents’ Christmas flights and hotel 50 / 50.",
+        "modelEvidence": "Rank #4 of 498; 99.4 percentile; reasons: model score and technical inputs.",
+        "technicalEvidence": "7D +3.79%; 14D +14.13%; 30D -4.42%; 60D vs SPY -33.62%; RSI 48; below one or both major moving averages",
         "momentumEvidence": "Not momentum confirmed; risk flags: Above-sector volatility; Below 50d trend; Below 200d trend.",
         "risk": "Above-sector volatility; Below 50d trend; Below 200d trend",
         "invalidation": "Downgrade if price loses trend confirmation, the model rank falls materially, or sector confirmation weakens.",
         "sourceRefs": [
-          "C9-EARNINGS",
-          "C9-MARKETCAP",
-          "C9-IR",
-          "S8"
+          "C4-EARNINGS",
+          "C4-MARKETCAP",
+          "C4-IR",
+          "S3"
         ],
         "setupTags": [
           "Not Momentum Confirmed"
         ]
       },
       {
-        "symbol": "SKYD",
+        "symbol": "COIN",
         "action": "Watch for activation",
         "conviction": "Review",
         "setup": "Model rebound watch",
-        "whyNow": "Rank #10 of 498; -34.27% 60-day return versus SPY; below one or both major moving averages.",
-        "rationale": "The model ranks SKYD highly, but price has not confirmed a rebound. Requires a close above $6.58 within 5 trading days before it is actionable. Rank #10 of 498; -34.27% 60-day return versus SPY; below one or both major moving averages.",
-        "companyOverview": "Skydance is a next-generation global media and entertainment company, composed of three business segments: Skydance Studios, Skydance Direct-to-Consumer, and Skydance TV. Skydance's portfolio unites legendary brands, including Paramount, Warner Bros., HBO and HBO Max, Paramount+, Pluto TV, CBS, CNN Sports, TNT...",
-        "marketCap": "$32.3B",
-        "earningsContext": "Last reported 2026-11-09 for the Sep 2026 fiscal quarter; EPS 0.45 versus consensus 0.18; surprise 150%. Exact next report date was not available; Nasdaq lists the next forecast fiscal period as Dec 2026 with consensus -0.14.",
+        "whyNow": "Rank #5 of 498; -43.31% 60-day return versus SPY; below one or both major moving averages.",
+        "rationale": "The model ranks COIN highly, but price has not confirmed a rebound. Requires a close above $94.26 within 5 trading days before it is actionable. Rank #5 of 498; -43.31% 60-day return versus SPY; below one or both major moving averages.",
+        "companyOverview": "Coinbase (NASDAQ: COIN) is building the future of finance for people, institutions and their agents, with one place to trade crypto, equities, derivatives and prediction markets, use stablecoins, and connect AI agents with clear controls.",
+        "marketCap": "$24.2B",
+        "earningsContext": "Last reported 2026-10-29 for the Sep 2026 fiscal quarter; EPS 0.28 versus consensus -0.16; surprise 275%. Exact next report date was not available; Nasdaq lists the next forecast fiscal period as Dec 2026 with consensus -0.07.",
         "recentNews": "No clear recent company-specific catalyst was found in the supplied headlines.",
-        "macroLink": "Portfolio backdrop, not a company catalyst: Income is back in the spotlight for 2027 bonds. We favor short- and intermediate-term over longer-term bonds, though interest-rate risk remains.",
-        "macroEvidence": "Schwab Weekly Market Outlook, 2026-12-04: 2027 Outlook: Treasury and Fixed Income",
-        "modelEvidence": "Rank #10 of 498; 98.2 percentile; reasons: model score and technical inputs.",
-        "technicalEvidence": "7D -3.17%; 14D +3.39%; 30D -23.60%; 60D vs SPY -34.27%; RSI 23; below one or both major moving averages",
+        "macroLink": "Portfolio backdrop, not a company catalyst: “My costs last year came to $3,000, and they went straight onto my credit card.”",
+        "macroEvidence": "MarketWatch Top Stories RSS, 2026-12-06: My wealthy brother and I split a $6,000 bill for our parents’ Christmas flights and hotel 50 / 50.",
+        "modelEvidence": "Rank #5 of 498; 99.2 percentile; reasons: Liquid versus universe.",
+        "technicalEvidence": "7D -14.69%; 14D -10.44%; 30D -39.72%; 60D vs SPY -43.31%; RSI 24; below one or both major moving averages",
         "momentumEvidence": "Model rebound watch; risk flags: Above-sector volatility; Below 50d trend; Below 200d trend.",
         "risk": "Above-sector volatility; Below 50d trend; Below 200d trend",
         "invalidation": "Downgrade if price loses trend confirmation, the model rank falls materially, or sector confirmation weakens.",
         "sourceRefs": [
-          "C10-EARNINGS",
-          "C10-IR",
-          "C10-MARKETCAP",
-          "S8"
+          "C5-EARNINGS",
+          "C5-MARKETCAP",
+          "C5-IR",
+          "S3"
         ],
         "setupTags": [
           "Model Rebound Watch",
@@ -1535,28 +1535,28 @@
         ]
       },
       {
-        "symbol": "AMAT",
+        "symbol": "WDC",
         "action": "Watch, do not chase",
         "conviction": "Review",
         "setup": "Not momentum confirmed",
-        "whyNow": "Rank #11 of 498; -25.37% 60-day return versus SPY; below one or both major moving averages.",
-        "rationale": "The model ranks AMAT highly, but the setup is not clean momentum yet. Rank #11 of 498; -25.37% 60-day return versus SPY; below one or both major moving averages.",
-        "companyOverview": "Applied Materials, Inc. (Nasdaq: AMAT) is the leader in materials engineering solutions that are at the foundation of virtually every new semiconductor and advanced display in the world. The technology we create is essential to advancing AI and accelerating the commercialization of next-generation chips. At Applied,...",
-        "marketCap": "$255.1B",
-        "earningsContext": "Last reported 2026-11-12 for the Oct 2026 fiscal quarter; EPS 4.16 versus consensus 4.06; surprise 2.46%. Exact next report date was not available; Nasdaq lists the next forecast fiscal period as Jan 2027 with consensus 4.35.",
+        "whyNow": "Rank #6 of 498; -27.80% 60-day return versus SPY; below one or both major moving averages.",
+        "rationale": "The model ranks WDC highly, but the setup is not clean momentum yet. Rank #6 of 498; -27.80% 60-day return versus SPY; below one or both major moving averages.",
+        "companyOverview": "WD, also known as Western Digital, builds the storage infrastructure that powers certainty in the AI-driven data economy. At the forefront of innovation, WD partners with the world's leading hyperscalers, cloud service providers, and enterprises to enable reliable storage solutions that are proven and trusted at sca...",
+        "marketCap": "$118.2B",
+        "earningsContext": "Last reported 2026-10-22 for the Sep 2026 fiscal quarter; EPS 4.43 versus consensus 3.99; surprise 11.03%. Exact next report date was not available; Nasdaq lists the next forecast fiscal period as Dec 2026 with consensus 5.63.",
         "recentNews": "No clear recent company-specific catalyst was found in the supplied headlines.",
-        "macroLink": "Portfolio backdrop, not a company catalyst: Income is back in the spotlight for 2027 bonds. We favor short- and intermediate-term over longer-term bonds, though interest-rate risk remains.",
-        "macroEvidence": "Schwab Weekly Market Outlook, 2026-12-04: 2027 Outlook: Treasury and Fixed Income",
-        "modelEvidence": "Rank #11 of 498; 98.0 percentile; reasons: Long-horizon momentum ahead of sector median; Liquid versus universe.",
-        "technicalEvidence": "7D -0.14%; 14D +6.27%; 30D -12.81%; 60D vs SPY -25.37%; RSI 40; below one or both major moving averages",
+        "macroLink": "Portfolio backdrop, not a company catalyst: “My costs last year came to $3,000, and they went straight onto my credit card.”",
+        "macroEvidence": "MarketWatch Top Stories RSS, 2026-12-06: My wealthy brother and I split a $6,000 bill for our parents’ Christmas flights and hotel 50 / 50.",
+        "modelEvidence": "Rank #6 of 498; 99.0 percentile; reasons: Long-horizon momentum ahead of sector median; Liquid versus universe.",
+        "technicalEvidence": "7D +8.11%; 14D +20.95%; 30D -2.48%; 60D vs SPY -27.80%; RSI 54; below one or both major moving averages",
         "momentumEvidence": "Not momentum confirmed; risk flags: Above-sector volatility; Below 50d trend; Below 200d trend.",
         "risk": "Above-sector volatility; Below 50d trend; Below 200d trend",
         "invalidation": "Downgrade if price loses trend confirmation, the model rank falls materially, or sector confirmation weakens.",
         "sourceRefs": [
-          "C11-EARNINGS",
-          "C11-IR",
-          "C11-MARKETCAP",
-          "S8"
+          "C6-EARNINGS",
+          "C6-MARKETCAP",
+          "C6-IR",
+          "S3"
         ],
         "setupTags": [
           "Not Momentum Confirmed"
@@ -1756,52 +1756,52 @@
       "Do watch names INTC, SNDK, LRCX regain the missing trend confirmation, or should they stay out of the active book?"
     ],
     "sourceRefs": [
+      "O1",
       "S1",
       "S2",
       "S3",
       "S4",
       "S5",
-      "S6",
-      "S7",
-      "S8",
-      "S9",
-      "S10",
-      "S11",
-      "S12"
+      "C1-EARNINGS",
+      "C2-EARNINGS",
+      "C3-EARNINGS",
+      "C4-EARNINGS",
+      "C5-EARNINGS",
+      "C6-EARNINGS"
     ],
     "deeperRead": {
       "status": "ready",
       "lookbackDays": 7,
-      "summary": "Featured source angle: The Schwab note links recent week volatility and AI-driven news flow to a renewed emphasis on how policy and macro headlines shape stock mixed reactions, suggesting a cautious, news-driven backdrop rather than a stable, clear trend.",
+      "summary": "Featured source angle: The week featured a mixed setup where earlier gains in the tech / AI complex retraced in a volatile, news-driven environment, with a particular note that a WSJ report about OpenAI’s relative pace influenced selling pressure in tech portions of the market.",
       "cards": [
         {
-          "sourceRef": "S7",
+          "sourceRef": "S8",
           "sourceName": "Schwab Weekly Market Outlook",
           "title": "Weekly Trader's Outlook",
-          "thesis": "The Schwab note links recent week volatility and AI-driven news flow to a renewed emphasis on how policy and macro headlines shape stock mixed reactions, suggesting a cautious, news-driven backdrop rather than a stable, clear trend.",
-          "whyItMatters": "It highlights how AI news flow and policy signals can reframe market sentiment within a volatile week, drawing attention to near-term mixed reactions rather than a directional move in a broad index.",
-          "marketReadThrough": "Monitor: observe whether the week’s AI-related headlines and policy developments continue to coincide with mixed reactions in tech stocks and with the tone of upcoming-week commentary.",
-          "variantAngle": "Inference: if AI-news momentum remains the dominant driver, spread between AI-related equities and the broader market may persist, reflecting policy-driven sentiment rather than broad demand shifts.",
+          "thesis": "The week featured a mixed setup where earlier gains in the tech / AI complex retraced in a volatile, news-driven environment, with a particular note that a WSJ report about OpenAI’s relative pace influenced selling pressure in tech portions of the market.",
+          "whyItMatters": "This underscores how AI-related equities can swing on a single narrative or data point, highlighting sensitivity to policy-linked or competitive-pace news and the potential for sharp intratech volatility even when broader indices hold or bounce.",
+          "marketReadThrough": "Monitor: The week’s tech / AI drag appears linked to news flow and competitive pacing signals, suggesting ongoing sensitivity to policy headlines and AI market dynamics rather than a stable trend.",
+          "variantAngle": "Inference: If policy or competitive-news flow remains salient, the tech / AI segment may exhibit episodic pullbacks even amid macro support, rather than establishing a durable upside in the near term.",
           "confidence": "Medium",
           "url": "https://www.schwab.com/learn/story/weekly-traders-outlook",
           "publishedAt": "2026-12-05T00:05:47.000Z",
           "sourceRefs": [
-            "S7"
+            "S8"
           ]
         },
         {
-          "sourceRef": "S16",
+          "sourceRef": "S15",
           "sourceName": "Bank of America Institute",
           "title": "Data centers: At the intersection of economics and policy",
-          "thesis": "BOA Institute frames data-center investment as a meaningful growth contributor whose pace and location will be shaped by policy choices, implying a macro backdrop where capex in data infrastructure supports regional employment and manufacturing activity.",
-          "whyItMatters": "This angle connects infrastructure spending to macro growth and policy risk, offering a lens on where economic momentum could arise or pause based on policy direction and project pipelines.",
-          "marketReadThrough": "Monitor: confirm whether data-center capex and project pipelines respond to policy signals and whether regional effects (jobs, wages) show visible shifts in the coming quarters.",
-          "variantAngle": "Inference: policy timing and incentives may influence where data-center investment concentrates, potentially altering localized growth signals without asserting industry-wide certainty.",
+          "thesis": "Data center investment has become a meaningful growth driver, contributing to growth in H1 2026 and supporting jobs and wages, with policy shaping the pace, location, and scale of further investment.",
+          "whyItMatters": "This points to a tangible, policy-influenced growth channel tied to the AI and semiconductors ecosystem, suggesting that data-center demand could sustain capex and employment even if other AI-adjacent sectors slow.",
+          "marketReadThrough": "Monitor: Growth contributions from data-center activity are observed, with policy choices likely to influence future investment pace and geographic distribution.",
+          "variantAngle": "Inference: If policy remains supportive and capex remains elevated, data-center investment could continue to provide an underpinning for related tech sectors, albeit with sensitivity to policy adjustments and local regulatory constraints.",
           "confidence": "Medium",
           "url": "https://institute.bankofamerica.com/transformation/data-centers-economics-and-policy.html",
           "publishedAt": "2026-12-01T00:00:00.000Z",
           "sourceRefs": [
-            "S16"
+            "S15"
           ]
         }
       ]
@@ -1810,36 +1810,36 @@
   "deeperRead": {
     "status": "ready",
     "lookbackDays": 7,
-    "summary": "Featured source angle: The Schwab note links recent week volatility and AI-driven news flow to a renewed emphasis on how policy and macro headlines shape stock mixed reactions, suggesting a cautious, news-driven backdrop rather than a stable, clear trend.",
+    "summary": "Featured source angle: The week featured a mixed setup where earlier gains in the tech / AI complex retraced in a volatile, news-driven environment, with a particular note that a WSJ report about OpenAI’s relative pace influenced selling pressure in tech portions of the market.",
     "cards": [
       {
-        "sourceRef": "S7",
+        "sourceRef": "S8",
         "sourceName": "Schwab Weekly Market Outlook",
         "title": "Weekly Trader's Outlook",
-        "thesis": "The Schwab note links recent week volatility and AI-driven news flow to a renewed emphasis on how policy and macro headlines shape stock mixed reactions, suggesting a cautious, news-driven backdrop rather than a stable, clear trend.",
-        "whyItMatters": "It highlights how AI news flow and policy signals can reframe market sentiment within a volatile week, drawing attention to near-term mixed reactions rather than a directional move in a broad index.",
-        "marketReadThrough": "Monitor: observe whether the week’s AI-related headlines and policy developments continue to coincide with mixed reactions in tech stocks and with the tone of upcoming-week commentary.",
-        "variantAngle": "Inference: if AI-news momentum remains the dominant driver, spread between AI-related equities and the broader market may persist, reflecting policy-driven sentiment rather than broad demand shifts.",
+        "thesis": "The week featured a mixed setup where earlier gains in the tech / AI complex retraced in a volatile, news-driven environment, with a particular note that a WSJ report about OpenAI’s relative pace influenced selling pressure in tech portions of the market.",
+        "whyItMatters": "This underscores how AI-related equities can swing on a single narrative or data point, highlighting sensitivity to policy-linked or competitive-pace news and the potential for sharp intratech volatility even when broader indices hold or bounce.",
+        "marketReadThrough": "Monitor: The week’s tech / AI drag appears linked to news flow and competitive pacing signals, suggesting ongoing sensitivity to policy headlines and AI market dynamics rather than a stable trend.",
+        "variantAngle": "Inference: If policy or competitive-news flow remains salient, the tech / AI segment may exhibit episodic pullbacks even amid macro support, rather than establishing a durable upside in the near term.",
         "confidence": "Medium",
         "url": "https://www.schwab.com/learn/story/weekly-traders-outlook",
         "publishedAt": "2026-12-05T00:05:47.000Z",
         "sourceRefs": [
-          "S7"
+          "S8"
         ]
       },
       {
-        "sourceRef": "S16",
+        "sourceRef": "S15",
         "sourceName": "Bank of America Institute",
         "title": "Data centers: At the intersection of economics and policy",
-        "thesis": "BOA Institute frames data-center investment as a meaningful growth contributor whose pace and location will be shaped by policy choices, implying a macro backdrop where capex in data infrastructure supports regional employment and manufacturing activity.",
-        "whyItMatters": "This angle connects infrastructure spending to macro growth and policy risk, offering a lens on where economic momentum could arise or pause based on policy direction and project pipelines.",
-        "marketReadThrough": "Monitor: confirm whether data-center capex and project pipelines respond to policy signals and whether regional effects (jobs, wages) show visible shifts in the coming quarters.",
-        "variantAngle": "Inference: policy timing and incentives may influence where data-center investment concentrates, potentially altering localized growth signals without asserting industry-wide certainty.",
+        "thesis": "Data center investment has become a meaningful growth driver, contributing to growth in H1 2026 and supporting jobs and wages, with policy shaping the pace, location, and scale of further investment.",
+        "whyItMatters": "This points to a tangible, policy-influenced growth channel tied to the AI and semiconductors ecosystem, suggesting that data-center demand could sustain capex and employment even if other AI-adjacent sectors slow.",
+        "marketReadThrough": "Monitor: Growth contributions from data-center activity are observed, with policy choices likely to influence future investment pace and geographic distribution.",
+        "variantAngle": "Inference: If policy remains supportive and capex remains elevated, data-center investment could continue to provide an underpinning for related tech sectors, albeit with sensitivity to policy adjustments and local regulatory constraints.",
         "confidence": "Medium",
         "url": "https://institute.bankofamerica.com/transformation/data-centers-economics-and-policy.html",
         "publishedAt": "2026-12-01T00:00:00.000Z",
         "sourceRefs": [
-          "S16"
+          "S15"
         ]
       }
     ]
@@ -1853,12 +1853,12 @@
     "staleDataReused": false
   },
   "marketIntelligence": {
-    "generatedAt": "2026-12-06T07:44:49.909Z",
+    "generatedAt": "2026-12-06T21:20:19.116Z",
     "window": {
       "mode": "rolling_24h_with_important_older_context",
       "freshHours": 24,
       "importantLookbackHours": 96,
-      "previousRefreshAt": "2026-12-05T21:21:46.488Z"
+      "previousRefreshAt": "2026-12-06T07:45:39.802Z"
     },
     "marketDataStatus": {
       "status": "fresh",
@@ -1869,7 +1869,7 @@
       "staleDataReused": false
     },
     "officialMacro": {
-      "generatedAt": "2026-12-06T07:42:33.459Z",
+      "generatedAt": "2026-12-06T21:18:02.856Z",
       "lookbackHours": 96,
       "releases": [
         {
@@ -1917,6 +1917,24 @@
     "professionalDrivers": [
       {
         "id": "M1",
+        "title": "My wealthy brother and I split a $6,000 bill for our parents’ Christmas flights and hotel 50/50. Is that fair?",
+        "sourceName": "MarketWatch Top Stories RSS",
+        "sourceCategory": "News RSS",
+        "trust": "Medium",
+        "url": "https://www.marketwatch.com/story/my-wealthy-brother-and-i-split-a-6-000-bill-to-host-our-parents-for-christmas-50-50-is-that-fair-6064feca?mod=mw_rss_topstories",
+        "publishedAt": "2026-12-06T18:30:00.000Z",
+        "summary": "“My costs last year came to $3,000, and they went straight onto my credit card.”",
+        "excerpt": "“My costs last year came to $3,000, and they went straight onto my credit card.”",
+        "themes": [
+          "Credit and liquidity"
+        ],
+        "freshness": "Since prior refresh",
+        "ageHours": 2.8,
+        "score": 78,
+        "tickers": []
+      },
+      {
+        "id": "M2",
         "title": "2027 Outlook: Treasury and Fixed Income",
         "sourceName": "Schwab Weekly Market Outlook",
         "sourceCategory": "Institution research",
@@ -1924,7 +1942,7 @@
         "url": "https://www.schwab.com/learn/story/fixed-income-outlook",
         "publishedAt": "2026-12-04T19:02:01.000Z",
         "summary": "Income is back in the spotlight for 2027 bonds. We favor short- and intermediate-term over longer-term bonds, though interest-rate risk remains.",
-        "excerpt": "2027 Outlook: Treasury and Fixed Income | Charles Schwab Search Insights & Education Fixed Income 2027 Outlook: Treasury and Fixed Income We currently expect two more Fed rate hikes, putting bond income in focus for 2027. We favor short- and intermediate-term over longer-term bonds, though interest-rate risk remains. December 4, 2026 • Collin Martin Key takeaways High starting yields give us a positive outlook for bonds in 2027. With the average yield of the Bloomberg Intermediate US Aggregate Bond Index back above 5%, income can help offset potential price declines if yields move higher. We currently expect two more Federal Reserve rate hikes, one in December 2026 and one in early 2027. Inflation is the main concern, but tighter financial conditions may keep the Fed from overtightening. We favor short- and intermediate-term maturities over long-term bonds until we get closer to the Fed's final rate hike, although interest rate risk remains if the Fed hikes more than expected. That doesn't mean hiding in cash. Treasury Inflation-Protected Securities (TIPS) might look attractive given their currently high real yields, although their prices could decline if their yields move higher. Corporate fundamentals are solid, but selectivity is key. Investment-grade corporate bonds and preferred securities are two of our more favored fixed income investments, and we're now neutral on high-yield bonds and bank loans. Risks remain, however, and economic growth concerns or disappointing corporate earnings in 2027 could pull prices lower. Bonds appear attractive as we enter 2027 There's a lot for investors to sort through heading into 2027. Artificial intelligence (AI) is reshaping the economy and the stock market, a more fragmented world is changing trade and supply chains, and inflat",
+        "excerpt": "2027 Outlook: Treasury and Fixed Income | Charles Schwab Search all articles, videos, and podcasts Fixed Income 2027 Outlook: Treasury and Fixed Income We currently expect two more Fed rate hikes, putting bond income in focus for 2027. We favor short- and intermediate-term over longer-term bonds, though interest-rate risk remains. December 4, 2026 • Collin Martin Key takeaways High starting yields give us a positive outlook for bonds in 2027. With the average yield of the Bloomberg Intermediate US Aggregate Bond Index back above 5%, income can help offset potential price declines if yields move higher. We currently expect two more Federal Reserve rate hikes, one in December 2026 and one in early 2027. Inflation is the main concern, but tighter financial conditions may keep the Fed from overtightening. We favor short- and intermediate-term maturities over long-term bonds until we get closer to the Fed's final rate hike, although interest rate risk remains if the Fed hikes more than expected. That doesn't mean hiding in cash. Treasury Inflation-Protected Securities (TIPS) might look attractive given their currently high real yields, although their prices could decline if their yields move higher. Corporate fundamentals are solid, but selectivity is key. Investment-grade corporate bonds and preferred securities are two of our more favored fixed income investments, and we're now neutral on high-yield bonds and bank loans. Risks remain, however, and economic growth concerns or disappointing corporate earnings in 2027 could pull prices lower. Bonds appear attractive as we enter 2027 There's a lot for investors to sort through heading into 2027. Artificial intelligence (AI) is reshaping the economy and the stock market, a more fragmented world is changing trade and supply chai",
         "themes": [
           "Earnings",
           "Rates and central banks",
@@ -1933,7 +1951,7 @@
           "AI and semis"
         ],
         "freshness": "Important older item",
-        "ageHours": 36.7,
+        "ageHours": 50.3,
         "score": 62,
         "tickers": []
       }
@@ -1942,6 +1960,10 @@
       {
         "theme": "Macro and growth",
         "count": 2
+      },
+      {
+        "theme": "Credit and liquidity",
+        "count": 1
       },
       {
         "theme": "Earnings",
@@ -1962,166 +1984,13 @@
     ],
     "earnings": {
       "status": "ready",
-      "generatedAt": "2026-12-06T07:44:49.898Z",
+      "generatedAt": "2026-12-06T21:20:19.108Z",
       "dates": [
-        "2026-12-04",
         "2026-12-05",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-07"
       ],
       "calendars": [
-        {
-          "date": "2026-12-04",
-          "asOf": "Fri, Dec 4, 2026",
-          "status": "ready",
-          "error": null,
-          "rowCount": 12,
-          "rows": [
-            {
-              "date": "2026-12-04",
-              "symbol": "AREC",
-              "name": "American Resources Corporation",
-              "time": "time-not-supplied",
-              "marketCap": "$167,990,688",
-              "fiscalQuarterEnding": "Sep/2026",
-              "epsForecast": "($0.08)",
-              "noOfEsts": "2",
-              "sourceName": "Nasdaq earnings calendar",
-              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-04"
-            },
-            {
-              "date": "2026-12-04",
-              "symbol": "SIDU",
-              "name": "Sidus Space, Inc.",
-              "time": "time-not-supplied",
-              "marketCap": "$124,507,152",
-              "fiscalQuarterEnding": "Sep/2026",
-              "epsForecast": "",
-              "noOfEsts": "2",
-              "sourceName": "Nasdaq earnings calendar",
-              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-04"
-            },
-            {
-              "date": "2026-12-04",
-              "symbol": "TORO",
-              "name": "Toro Corp.",
-              "time": "time-not-supplied",
-              "marketCap": "$123,722,400",
-              "fiscalQuarterEnding": "Sep/2026",
-              "epsForecast": "",
-              "noOfEsts": "2",
-              "sourceName": "Nasdaq earnings calendar",
-              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-04"
-            },
-            {
-              "date": "2026-12-04",
-              "symbol": "PVL",
-              "name": "Permianville Royalty Trust",
-              "time": "time-not-supplied",
-              "marketCap": "$63,360,000",
-              "fiscalQuarterEnding": "Sep/2026",
-              "epsForecast": "",
-              "noOfEsts": "2",
-              "sourceName": "Nasdaq earnings calendar",
-              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-04"
-            },
-            {
-              "date": "2026-12-04",
-              "symbol": "JFIN",
-              "name": "Jiayin Group Inc.",
-              "time": "time-not-supplied",
-              "marketCap": "$61,748,864",
-              "fiscalQuarterEnding": "Sep/2026",
-              "epsForecast": "",
-              "noOfEsts": "N/A",
-              "sourceName": "Nasdaq earnings calendar",
-              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-04"
-            },
-            {
-              "date": "2026-12-04",
-              "symbol": "CMCM",
-              "name": "Cheetah Mobile Inc.",
-              "time": "time-not-supplied",
-              "marketCap": "$58,298,816",
-              "fiscalQuarterEnding": "Sep/2026",
-              "epsForecast": "",
-              "noOfEsts": "N/A",
-              "sourceName": "Nasdaq earnings calendar",
-              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-04"
-            },
-            {
-              "date": "2026-12-04",
-              "symbol": "TOUR",
-              "name": "Tuniu Corporation",
-              "time": "time-not-supplied",
-              "marketCap": "$40,739,088",
-              "fiscalQuarterEnding": "Sep/2026",
-              "epsForecast": "",
-              "noOfEsts": "2",
-              "sourceName": "Nasdaq earnings calendar",
-              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-04"
-            },
-            {
-              "date": "2026-12-04",
-              "symbol": "AAME",
-              "name": "Atlantic American Corporation",
-              "time": "time-not-supplied",
-              "marketCap": "$25,292,636",
-              "fiscalQuarterEnding": "Sep/2026",
-              "epsForecast": "",
-              "noOfEsts": "2",
-              "sourceName": "Nasdaq earnings calendar",
-              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-04"
-            },
-            {
-              "date": "2026-12-04",
-              "symbol": "CELU",
-              "name": "Celularity Inc.",
-              "time": "time-not-supplied",
-              "marketCap": "$22,339,048",
-              "fiscalQuarterEnding": "Sep/2026",
-              "epsForecast": "",
-              "noOfEsts": "2",
-              "sourceName": "Nasdaq earnings calendar",
-              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-04"
-            },
-            {
-              "date": "2026-12-04",
-              "symbol": "SCLX",
-              "name": "Scilex Holding Company",
-              "time": "time-not-supplied",
-              "marketCap": "$12,909,360",
-              "fiscalQuarterEnding": "Sep/2026",
-              "epsForecast": "",
-              "noOfEsts": "2",
-              "sourceName": "Nasdaq earnings calendar",
-              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-04"
-            },
-            {
-              "date": "2026-12-04",
-              "symbol": "CETY",
-              "name": "Clean Energy Technologies, Inc.",
-              "time": "time-not-supplied",
-              "marketCap": "$10,097,868",
-              "fiscalQuarterEnding": "Sep/2026",
-              "epsForecast": "",
-              "noOfEsts": "N/A",
-              "sourceName": "Nasdaq earnings calendar",
-              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-04"
-            },
-            {
-              "date": "2026-12-04",
-              "symbol": "ENLV",
-              "name": "Enlivex Ltd.",
-              "time": "time-not-supplied",
-              "marketCap": "$2,084,417",
-              "fiscalQuarterEnding": "Sep/2026",
-              "epsForecast": "",
-              "noOfEsts": "N/A",
-              "sourceName": "Nasdaq earnings calendar",
-              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-04"
-            }
-          ]
-        },
         {
           "date": "2026-12-05",
           "asOf": "Sat, Dec 5, 2026",
@@ -2137,6 +2006,169 @@
           "error": null,
           "rowCount": 0,
           "rows": []
+        },
+        {
+          "date": "2026-12-07",
+          "asOf": "Mon, Dec 7, 2026",
+          "status": "ready",
+          "error": null,
+          "rowCount": 11,
+          "rows": [
+            {
+              "date": "2026-12-07",
+              "symbol": "TOL",
+              "name": "Toll Brothers, Inc.",
+              "time": "time-after-hours",
+              "marketCap": "$13,265,481,700",
+              "fiscalQuarterEnding": "Oct/2026",
+              "epsForecast": "$4.88",
+              "noOfEsts": "7",
+              "lastYearReportDate": "12/08/2025",
+              "lastYearEps": "$4.58",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-07"
+            },
+            {
+              "date": "2026-12-07",
+              "symbol": "ODC",
+              "name": "Oil-Dri Corporation Of America",
+              "time": "time-after-hours",
+              "marketCap": "$989,335,550",
+              "fiscalQuarterEnding": "Oct/2026",
+              "epsForecast": "",
+              "noOfEsts": "N/A",
+              "lastYearReportDate": "N/A",
+              "lastYearEps": "$1.06",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-07"
+            },
+            {
+              "date": "2026-12-07",
+              "symbol": "MOMO",
+              "name": "Hello Group Inc. ",
+              "time": "time-pre-market",
+              "marketCap": "$593,944,580",
+              "fiscalQuarterEnding": "Sep/2026",
+              "epsForecast": "",
+              "noOfEsts": "1",
+              "lastYearReportDate": "N/A",
+              "lastYearEps": "$0.29",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-07"
+            },
+            {
+              "date": "2026-12-07",
+              "symbol": "CURR",
+              "name": "Currenc Group Inc.",
+              "time": "time-not-supplied",
+              "marketCap": "$251,511,424",
+              "fiscalQuarterEnding": "Sep/2026",
+              "epsForecast": "",
+              "noOfEsts": "1",
+              "lastYearReportDate": "N/A",
+              "lastYearEps": "$0.05",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-07"
+            },
+            {
+              "date": "2026-12-07",
+              "symbol": "HTT",
+              "name": "High Templar Tech Limited",
+              "time": "time-not-supplied",
+              "marketCap": "$217,396,912",
+              "fiscalQuarterEnding": "Sep/2026",
+              "epsForecast": "",
+              "noOfEsts": "N/A",
+              "lastYearReportDate": "N/A",
+              "lastYearEps": "$0.35",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-07"
+            },
+            {
+              "date": "2026-12-07",
+              "symbol": "AIV",
+              "name": "Apartment Investment and Management Company",
+              "time": "time-not-supplied",
+              "marketCap": "$196,926,160",
+              "fiscalQuarterEnding": "Sep/2026",
+              "epsForecast": "",
+              "noOfEsts": "1",
+              "lastYearReportDate": "N/A",
+              "lastYearEps": "N/A",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-07"
+            },
+            {
+              "date": "2026-12-07",
+              "symbol": "LOT",
+              "name": "Lotus Technology Inc.",
+              "time": "time-not-supplied",
+              "marketCap": "$127,326,424",
+              "fiscalQuarterEnding": "Sep/2026",
+              "epsForecast": "",
+              "noOfEsts": "N/A",
+              "lastYearReportDate": "11/24/2025",
+              "lastYearEps": "($0.10)",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-07"
+            },
+            {
+              "date": "2026-12-07",
+              "symbol": "GDEV",
+              "name": "GDEV Inc.",
+              "time": "time-not-supplied",
+              "marketCap": "$127,053,424",
+              "fiscalQuarterEnding": "Sep/2026",
+              "epsForecast": "$1.33",
+              "noOfEsts": "1",
+              "lastYearReportDate": "11/24/2025",
+              "lastYearEps": "$1.32",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-07"
+            },
+            {
+              "date": "2026-12-07",
+              "symbol": "CBAT",
+              "name": "CBAK Energy Technology Limited",
+              "time": "time-not-supplied",
+              "marketCap": "$90,418,752",
+              "fiscalQuarterEnding": "Sep/2026",
+              "epsForecast": "",
+              "noOfEsts": "N/A",
+              "lastYearReportDate": "11/10/2025",
+              "lastYearEps": "$0.03",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-07"
+            },
+            {
+              "date": "2026-12-07",
+              "symbol": "GDC",
+              "name": "GD Culture Group Limited",
+              "time": "time-not-supplied",
+              "marketCap": "$3,280,050",
+              "fiscalQuarterEnding": "Sep/2026",
+              "epsForecast": "",
+              "noOfEsts": "N/A",
+              "lastYearReportDate": "N/A",
+              "lastYearEps": "$40",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-07"
+            },
+            {
+              "date": "2026-12-07",
+              "symbol": "IPST",
+              "name": "IP Strategy Holdings, Inc.",
+              "time": "time-not-supplied",
+              "marketCap": "$1,324,591",
+              "fiscalQuarterEnding": "Sep/2026",
+              "epsForecast": "",
+              "noOfEsts": "1",
+              "lastYearReportDate": "N/A",
+              "lastYearEps": "$1",
+              "sourceName": "Nasdaq earnings calendar",
+              "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-07"
+            }
+          ]
         }
       ],
       "earningsMovers": [],
@@ -2217,8 +2249,8 @@
       "sourceNote": "Nasdaq earnings calendar plus Yahoo Finance daily mover screeners and earnings-related article headlines."
     },
     "reddit": {
-      "status": "ready",
-      "generatedAt": "2026-12-06T07:42:37.005Z",
+      "status": "cache_fallback",
+      "generatedAt": "2026-12-06T21:18:07.915Z",
       "authMode": "oauth",
       "metricMode": "ranked_attention",
       "sampleCoverage": {
@@ -2233,7 +2265,7 @@
         "oauthPostCount": 30,
         "rssPostCount": 0
       },
-      "sourceNote": "Reddit OAuth API across hot/new/top-day posts; generic megathreads and portfolio dumps are filtered. Use as sentiment and attention only, not verified news.",
+      "sourceNote": "Latest Reddit fetch failed; showing the last successful Reddit attention sample from 2026-12-06T07:42:37.005Z. Treat as stale sentiment context, not live news.",
       "statusReason": null,
       "subreddits": [
         {
@@ -2760,7 +2792,9 @@
           "fetchMethod": "oauth_json"
         }
       ],
-      "currentFetchErrors": []
+      "currentFetchErrors": [],
+      "sourceGeneratedAt": "2026-12-06T07:42:37.005Z",
+      "cacheAgeHours": 13.6
     },
     "marketMovers": {
       "source": "Yahoo Finance predefined screeners",
@@ -2772,7 +2806,7 @@
           "price": 66.02,
           "changePct": 23.89,
           "change": 12.73,
-          "volume": 2305665,
+          "volume": 2332172,
           "marketCap": 3361889024,
           "sourceName": "Yahoo Finance screener",
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/day-gainers/"
@@ -2794,7 +2828,7 @@
           "price": 88.28,
           "changePct": 15.07,
           "change": 11.56,
-          "volume": 10081487,
+          "volume": 10123769,
           "marketCap": 16499747840,
           "sourceName": "Yahoo Finance screener",
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/day-gainers/"
@@ -2816,7 +2850,7 @@
           "price": 178.25,
           "changePct": 8.31,
           "change": 13.67,
-          "volume": 9513047,
+          "volume": 9789512,
           "marketCap": 130962014208,
           "sourceName": "Yahoo Finance screener",
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/day-gainers/"
@@ -2827,7 +2861,7 @@
           "price": 77.08,
           "changePct": 8.08,
           "change": 5.76,
-          "volume": 2355323,
+          "volume": 2357946,
           "marketCap": 7499379712,
           "sourceName": "Yahoo Finance screener",
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/day-gainers/"
@@ -2838,7 +2872,7 @@
           "price": 108.82,
           "changePct": 7.28,
           "change": 7.38,
-          "volume": 9065713,
+          "volume": 9072985,
           "marketCap": 15695017984,
           "sourceName": "Yahoo Finance screener",
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/day-gainers/"
@@ -2849,7 +2883,7 @@
           "price": 72.16,
           "changePct": 6.92,
           "change": 4.67,
-          "volume": 1465369,
+          "volume": 1470844,
           "marketCap": 2081254400,
           "sourceName": "Yahoo Finance screener",
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/day-gainers/"
@@ -2860,7 +2894,7 @@
           "price": 35.81,
           "changePct": 6.83,
           "change": 2.29,
-          "volume": 2385126,
+          "volume": 2386274,
           "marketCap": 4902386688,
           "sourceName": "Yahoo Finance screener",
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/day-gainers/"
@@ -2871,7 +2905,7 @@
           "price": 41.88,
           "changePct": 6.11,
           "change": 2.41,
-          "volume": 813931,
+          "volume": 813961,
           "marketCap": 5245797888,
           "sourceName": "Yahoo Finance screener",
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/day-gainers/"
@@ -2893,7 +2927,7 @@
           "price": 50.44,
           "changePct": 6.06,
           "change": 2.88,
-          "volume": 416695,
+          "volume": 416917,
           "marketCap": 3709807872,
           "sourceName": "Yahoo Finance screener",
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/day-gainers/"
@@ -2906,7 +2940,7 @@
           "price": 131.01,
           "changePct": -25.4,
           "change": -44.61,
-          "volume": 1427785,
+          "volume": 1428272,
           "marketCap": 8359065600,
           "sourceName": "Yahoo Finance screener",
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/day-losers/"
@@ -2917,7 +2951,7 @@
           "price": 105.36,
           "changePct": -17.71,
           "change": -22.67,
-          "volume": 14519241,
+          "volume": 14819061,
           "marketCap": 25602834432,
           "sourceName": "Yahoo Finance screener",
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/day-losers/"
@@ -2928,7 +2962,7 @@
           "price": 11.03,
           "changePct": -14.5,
           "change": -1.87,
-          "volume": 62295387,
+          "volume": 64349576,
           "marketCap": 5531783168,
           "sourceName": "Yahoo Finance screener",
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/day-losers/"
@@ -2950,7 +2984,7 @@
           "price": 47.94,
           "changePct": -12.23,
           "change": -6.68,
-          "volume": 53092687,
+          "volume": 53778173,
           "marketCap": 26660665344,
           "sourceName": "Yahoo Finance screener",
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/day-losers/"
@@ -2961,7 +2995,7 @@
           "price": 10.36,
           "changePct": -12.05,
           "change": -1.42,
-          "volume": 12171323,
+          "volume": 12315698,
           "marketCap": 3996234752,
           "sourceName": "Yahoo Finance screener",
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/day-losers/"
@@ -2972,7 +3006,7 @@
           "price": 101.65,
           "changePct": -11.49,
           "change": -13.2,
-          "volume": 27973595,
+          "volume": 28457975,
           "marketCap": 29773529088,
           "sourceName": "Yahoo Finance screener",
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/day-losers/"
@@ -2983,7 +3017,7 @@
           "price": 36.7,
           "changePct": -11.29,
           "change": -4.67,
-          "volume": 9283602,
+          "volume": 9400198,
           "marketCap": 2412010496,
           "sourceName": "Yahoo Finance screener",
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/day-losers/"
@@ -2994,7 +3028,7 @@
           "price": 10.675,
           "changePct": -11.26,
           "change": -1.35,
-          "volume": 44483576,
+          "volume": 45391536,
           "marketCap": 3659208704,
           "sourceName": "Yahoo Finance screener",
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/day-losers/"
@@ -3005,7 +3039,7 @@
           "price": 14.48,
           "changePct": -11.17,
           "change": -1.82,
-          "volume": 76157251,
+          "volume": 77519945,
           "marketCap": 6144694784,
           "sourceName": "Yahoo Finance screener",
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/day-losers/"
@@ -3016,7 +3050,7 @@
           "price": 65.43,
           "changePct": -10.96,
           "change": -8.05,
-          "volume": 3091465,
+          "volume": 3108192,
           "marketCap": 6894720512,
           "sourceName": "Yahoo Finance screener",
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/day-losers/"
@@ -3040,7 +3074,7 @@
           "price": 138.81,
           "changePct": -7.81,
           "change": -11.76,
-          "volume": 334956173,
+          "volume": 345830899,
           "marketCap": 3351845011456,
           "sourceName": "Yahoo Finance screener",
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/most-actives/"
@@ -3051,7 +3085,7 @@
           "price": 126,
           "changePct": 4.1,
           "change": 4.96,
-          "volume": 183559254,
+          "volume": 189537306,
           "marketCap": 1684196950016,
           "sourceName": "Yahoo Finance screener",
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/most-actives/"
@@ -3062,7 +3096,7 @@
           "price": 102.46,
           "changePct": 1.33,
           "change": 1.34,
-          "volume": 152822615,
+          "volume": 155570832,
           "marketCap": 116631740416,
           "sourceName": "Yahoo Finance screener",
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/most-actives/"
@@ -3073,7 +3107,7 @@
           "price": 58.51,
           "changePct": -7.22,
           "change": -4.55,
-          "volume": 109094544,
+          "volume": 110337105,
           "marketCap": 310980640768,
           "sourceName": "Yahoo Finance screener",
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/most-actives/"
@@ -3090,13 +3124,13 @@
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/most-actives/"
         },
         {
-          "symbol": "F",
-          "name": "Ford Motor Company",
-          "price": 11.98,
-          "changePct": 5.83,
-          "change": 0.66,
-          "volume": 76503033,
-          "marketCap": 47838744576,
+          "symbol": "GRAB",
+          "name": "Grab Holdings Limited",
+          "price": 2.79,
+          "changePct": -1.41,
+          "change": -0.04,
+          "volume": 78506161,
+          "marketCap": 11263229952,
           "sourceName": "Yahoo Finance screener",
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/most-actives/"
         },
@@ -3106,30 +3140,19 @@
           "price": 14.48,
           "changePct": -11.17,
           "change": -1.82,
-          "volume": 76157251,
+          "volume": 77519945,
           "marketCap": 6144694784,
           "sourceName": "Yahoo Finance screener",
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/most-actives/"
         },
         {
-          "symbol": "AES",
-          "name": "The AES Corporation",
-          "price": 15.04,
-          "changePct": 0,
-          "change": 0,
-          "volume": 74496917,
-          "marketCap": 10732012544,
-          "sourceName": "Yahoo Finance screener",
-          "sourceUrl": "https://finance.yahoo.com/markets/stocks/most-actives/"
-        },
-        {
-          "symbol": "GRAB",
-          "name": "Grab Holdings Limited",
-          "price": 2.79,
-          "changePct": -1.41,
-          "change": -0.04,
-          "volume": 74466023,
-          "marketCap": 11263229952,
+          "symbol": "F",
+          "name": "Ford Motor Company",
+          "price": 11.98,
+          "changePct": 5.83,
+          "change": 0.66,
+          "volume": 76503033,
+          "marketCap": 47838744576,
           "sourceName": "Yahoo Finance screener",
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/most-actives/"
         },
@@ -3145,24 +3168,35 @@
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/most-actives/"
         },
         {
+          "symbol": "AES",
+          "name": "The AES Corporation",
+          "price": 15.04,
+          "changePct": 0,
+          "change": 0,
+          "volume": 74496917,
+          "marketCap": 10732012544,
+          "sourceName": "Yahoo Finance screener",
+          "sourceUrl": "https://finance.yahoo.com/markets/stocks/most-actives/"
+        },
+        {
           "symbol": "SPCX",
           "name": "Space Exploration Technologies ",
           "price": 132.01,
           "changePct": -4.85,
           "change": -6.73,
-          "volume": 70233237,
+          "volume": 71974552,
           "marketCap": 1792836239360,
           "sourceName": "Yahoo Finance screener",
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/most-actives/"
         },
         {
-          "symbol": "WULF",
-          "name": "TeraWulf Inc.",
-          "price": 11.03,
-          "changePct": -14.5,
-          "change": -1.87,
-          "volume": 62295387,
-          "marketCap": 5531783168,
+          "symbol": "MSTR",
+          "name": "Strategy Inc",
+          "price": 64.4,
+          "changePct": -9.24,
+          "change": -6.56,
+          "volume": 67920570,
+          "marketCap": 27415916544,
           "sourceName": "Yahoo Finance screener",
           "sourceUrl": "https://finance.yahoo.com/markets/stocks/most-actives/"
         }
@@ -3170,9 +3204,10 @@
       "errors": []
     },
     "briefingBullets": [
-      "Policy/geopolitics: Income is back in the spotlight for 2027 bonds. We favor short- and intermediate-term over longer-term bonds, though interest-rate risk remains. (M1)",
+      "Policy/geopolitics: Income is back in the spotlight for 2027 bonds. We favor short- and intermediate-term over longer-term bonds, though interest-rate risk remains. (M2)",
+      "Credit: “My costs last year came to $3,000, and they went straight onto my credit card.” (M1)",
       "Earnings: No broad earnings-linked signal cleared the current screen; treat company reports as name-specific risk rather than a market driver.",
-      "Retail attention: NVDA, MSTR, WOLF have the strongest filtered Reddit attention in the authenticated sample; use it as a crowding check, not verified news."
+      "Retail attention: The last successful Reddit sample (13.6 hours old) highlighted NVDA, MSTR, WOLF; treat this as stale sentiment context, not verified news."
     ]
   },
   "avoidList": {
@@ -55695,7 +55730,7 @@
           "url": "https://www.schwab.com/learn/story/fixed-income-outlook",
           "publishedAt": "2026-12-04T19:02:01.000Z",
           "summary": "Income is back in the spotlight for 2027 bonds. We favor short- and intermediate-term over longer-term bonds, though interest-rate risk remains.",
-          "excerpt": "2027 Outlook: Treasury and Fixed Income | Charles Schwab Search Insights & Education Fixed Income 2027 Outlook: Treasury and Fixed Income We currently expect two more Fed rate hikes, putting bond income in focus for 2027. We favor short- and intermediate-term over longer-term bonds, though interest-rate risk remains. December 4, 2026 • Collin Martin Key takeaways High starting yields give us a positive outlook for bonds in 2027. With the average yield of the Bloomberg Intermediate US Aggregate Bond Index back above 5%, income can help offset potential price declines if yields move higher. We currently expect two more Federal Reserve rate hikes, one in December 2026 and one in early 2027. Inflation is the main concern, but tighter financial conditions may keep the Fed from overtightening. We favor short- and intermediate-term maturities over long-term bonds until we get closer to the Fed's final rate hike, although interest rate risk remains if the Fed hikes more than expected. That doesn't mean hiding in cash. Treasury Inflation-Protected Securities (TIPS) might look attractive given their currently high real yields, although their prices could decline if their yields move higher. Corporate fundamentals are solid, but selectivity is key. Investment-grade corporate bonds and preferred securities are two of our more favored fixed income investments, and we're now neutral on high-yield bonds and bank loans. Risks remain, however, and economic growth concerns or disappointing corporate earnings in 2027 could pull prices lower. Bonds appear attractive as we enter 2027 There's a lot for investors to sort through heading into 2027. Artificial intelligence (AI) is reshaping the economy and the stock market, a more fragmented world is changing trade and supply chains, and inflat",
+          "excerpt": "2027 Outlook: Treasury and Fixed Income | Charles Schwab Search all articles, videos, and podcasts Fixed Income 2027 Outlook: Treasury and Fixed Income We currently expect two more Fed rate hikes, putting bond income in focus for 2027. We favor short- and intermediate-term over longer-term bonds, though interest-rate risk remains. December 4, 2026 • Collin Martin Key takeaways High starting yields give us a positive outlook for bonds in 2027. With the average yield of the Bloomberg Intermediate US Aggregate Bond Index back above 5%, income can help offset potential price declines if yields move higher. We currently expect two more Federal Reserve rate hikes, one in December 2026 and one in early 2027. Inflation is the main concern, but tighter financial conditions may keep the Fed from overtightening. We favor short- and intermediate-term maturities over long-term bonds until we get closer to the Fed's final rate hike, although interest rate risk remains if the Fed hikes more than expected. That doesn't mean hiding in cash. Treasury Inflation-Protected Securities (TIPS) might look attractive given their currently high real yields, although their prices could decline if their yields move higher. Corporate fundamentals are solid, but selectivity is key. Investment-grade corporate bonds and preferred securities are two of our more favored fixed income investments, and we're now neutral on high-yield bonds and bank loans. Risks remain, however, and economic growth concerns or disappointing corporate earnings in 2027 could pull prices lower. Bonds appear attractive as we enter 2027 There's a lot for investors to sort through heading into 2027. Artificial intelligence (AI) is reshaping the economy and the stock market, a more fragmented world is changing trade and supply chai",
           "discoveredFrom": "https://www.schwab.com/learn/story/weekly-market-outlook"
         },
         {
@@ -55704,7 +55739,7 @@
           "url": "https://www.schwab.com/learn/story/stock-sector-outlook",
           "publishedAt": "2026-12-04T18:10:29.000Z",
           "summary": "Our stock sector outlook is updated monthly and delivers expert insights into the 11 S&P equity sectors, for example Energy, Health Care and Industrials.",
-          "excerpt": "Monthly Stock Sector Outlook | Charles Schwab Search Learn Sectors Sector Views: Monthly Stock Sector Outlook Our outlook on the 11 S&P 500 equity sectors. December 4, 2026 • Schwab Center for Financial Research Schwab Sector Views is our six- to 12-month outlook for stock sectors, which represent broad sectors of the economy. The Schwab Center for Financial Research (SCFR) combines a factor-based approach with a market and economic assessment to determine the ratings. For the basics on sectors, please see Stock Sectors: What Are They? How Are They Used? There are two changes to the Schwab Sector Views from last month: We upgraded Health Care from More Favored to Most Favored, and downgraded Materials from More Favored to Neutral. We upgraded Health Care to Most Favored for three reasons. First, the sector is expected to grow earnings 22.4% in calendar year 2027, the second highest of any sector and above the S&P 500's expected growth of 16.4%, according to FactSet Research Systems. Second, if economic growth slows or inflation remains sticky in the coming months, that earnings growth could be even more valuable, especially if defensive sectors outperform. And third, innovation in the sector remains strong and may even increase with advancements in artificial intelligence (AI), yet the group is less tied to the overall AI trade, so it can help diversify portfolios away from it. However, regulatory uncertainties remain, including potential changes to Affordable Care Act subsidies, Medicaid cuts, tariffs, and pharmaceutical pricing. We downgraded Materials from More Favored to Neutral, which suggests maintaining target allocation to the group. While 2027 earnings per share (EPS) growth estimates remain positive at 12.8%, that's a significant drop from the sector's 2026 EP",
+          "excerpt": "Monthly Stock Sector Outlook | Charles Schwab Search Insights & Education Sectors Sector Views: Monthly Stock Sector Outlook Our outlook on the 11 S&P 500 equity sectors. December 4, 2026 • Schwab Center for Financial Research Schwab Sector Views is our six- to 12-month outlook for stock sectors, which represent broad sectors of the economy. The Schwab Center for Financial Research (SCFR) combines a factor-based approach with a market and economic assessment to determine the ratings. For the basics on sectors, please see Stock Sectors: What Are They? How Are They Used? There are two changes to the Schwab Sector Views from last month: We upgraded Health Care from More Favored to Most Favored, and downgraded Materials from More Favored to Neutral. We upgraded Health Care to Most Favored for three reasons. First, the sector is expected to grow earnings 22.4% in calendar year 2027, the second highest of any sector and above the S&P 500's expected growth of 16.4%, according to FactSet Research Systems. Second, if economic growth slows or inflation remains sticky in the coming months, that earnings growth could be even more valuable, especially if defensive sectors outperform. And third, innovation in the sector remains strong and may even increase with advancements in artificial intelligence (AI), yet the group is less tied to the overall AI trade, so it can help diversify portfolios away from it. However, regulatory uncertainties remain, including potential changes to Affordable Care Act subsidies, Medicaid cuts, tariffs, and pharmaceutical pricing. We downgraded Materials from More Favored to Neutral, which suggests maintaining target allocation to the group. While 2027 earnings per share (EPS) growth estimates remain positive at 12.8%, that's a significant drop from the s",
           "discoveredFrom": "https://www.schwab.com/learn/story/weekly-market-outlook"
         }
       ],
@@ -55915,15 +55950,6 @@
       "articles": [
         {
           "sourceName": "Axios Macro RSS",
-          "title": "New ECB leadership, old problems - Axios",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFB6Y3h2SHFtaXc5Sk1TZUZTMVZuU1VveWpaamM2dlZLQm9zaU1fLVNQX1JyZmxvdEppaEROYlFpcWhWWDE1MXR4Vmp2cHhsMFdkOEdlaHoyQ2dDRUtSVjlIa3VXcG1iUDZjZVVCaER3?oc=5",
-          "publishedAt": "2026-12-03T22:02:46.000Z",
-          "summary": "New ECB leadership, old problems Axios",
-          "excerpt": "New ECB leadership, old problems Axios",
-          "discoveredFrom": "https://news.google.com/rss/search?q=%22Axios%20Macro%22%20when:30d&hl=en-US&gl=US&ceid=US:en"
-        },
-        {
-          "sourceName": "Axios Macro RSS",
           "title": "Trump demands investigation into GDP data revisions - Axios",
           "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNWVlCaW5mTVRqakpXMHNGRVhybk5hTFZTSFVyRGlQbUJ4dU9yQ0Znam1ua3JGdVBubXhXanNtVVNzUExzeTZwTFpqMjdVZmVVbDZCQmNZbGlucFRHaE5zRTVkRkdBQk8ybkdaNjdKN1hKSVhWdXIyNlFCcGd5X3A0MA?oc=5",
           "publishedAt": "2026-11-26T16:31:13.000Z",
@@ -55938,6 +55964,15 @@
           "publishedAt": "2026-11-25T16:59:48.000Z",
           "summary": "Trump prepares new round of tariffs on China, other U.S. trading partners Axios",
           "excerpt": "Trump prepares new round of tariffs on China, other U.S. trading partners Axios",
+          "discoveredFrom": "https://news.google.com/rss/search?q=%22Axios%20Macro%22%20when:30d&hl=en-US&gl=US&ceid=US:en"
+        },
+        {
+          "sourceName": "Axios Macro RSS",
+          "title": "Fed faces tougher inflation fight as pressure builds for more rate hikes - Axios",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBDR2FBVnZjdTZUR1ZQSjRQLXBkamFfVVZiQjFxb016UE1oWS1qTl9Ha0ZPeEpaMGs3TXJMbV9sRGtickN1YkxzSTc0QVR2X2NnWGRMSXNrVG0wSWEyMktzVWRkWmhidzZMNXZzZkZNN3dXTms?oc=5",
+          "publishedAt": "2026-11-12T08:00:00.000Z",
+          "summary": "Fed faces tougher inflation fight as pressure builds for more rate hikes Axios",
+          "excerpt": "Fed faces tougher inflation fight as pressure builds for more rate hikes Axios",
           "discoveredFrom": "https://news.google.com/rss/search?q=%22Axios%20Macro%22%20when:30d&hl=en-US&gl=US&ceid=US:en"
         }
       ],
@@ -55956,11 +55991,11 @@
       "articles": [
         {
           "sourceName": "CNBC Markets",
-          "title": "AI jitters are giving this 'Victorian' market an edge over U.S. stocks this year",
-          "url": "https://www.cnbc.com/2026/12/04/ftse-100-ai-volatility-uk-stocks.html",
-          "publishedAt": "2026-12-04T09:07:43.000Z",
-          "summary": "London's FTSE 100 has outpaced the Nasdaq-100 as investors look for a defense against market volatility.",
-          "excerpt": "FTSE 100 hits record as investors seek shelter from AI volatility Skip Navigation Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Key Points The FTSE 100 closed at a record 10,926.52 on Thursday as investors sought steadier exposure amid volatility around the artificial intelligence trade. Its mix of banks, miners, consumer staples, utilities and healthcare stocks gives the index less exposure to the technology-heavy AI trade. Weak U.K. valuations are still encouraging takeovers and overseas listings, while investors say London needs deeper capital markets. In this article EWU APO Follow your favorite stocks CREATE FREE ACCOUNT View along Threadneedle Street towards the Bank of England in the City of London on 25th February 2026 in London, United Kingdom. The Bank of England is the central bank of the UK and is responsible for setting interest rates. Mike Kemp | In Pictures | Getty Images The FTSE 100 closed at a record high Thursday as investors sought insulation from volatility around the artificial intelligence trade. London's premier index closed at 10,926.52 points, adding another 0.06% from Wednesday's record close. The FTSE 100 added 0.26% in sterling terms at the open on Friday, while futures markets pointed to U.S. stocks opening sharply lower later in the session amid fresh concerns about the AI trade. The U.K. will \"probably outperform most other developed markets, and did last year as well... the value is there,\" George Godber, fund manager at Polar Capital UK Value Opportunities Fund, told CNBC's \"Squawk Box Europe\" on Monday. Godber said that the moniker sometimes associated with the FTSE 100 as a \"Victorian index\" — a reference to late 1800s Britain due to its high proportion of mining and banking stock",
+          "title": "U.S. stock exchanges begin 23/5 trading, moving ever closer to continuous equity market",
+          "url": "https://www.cnbc.com/2026/12/06/nasdaq-nyse-arca-23-5-trading.html",
+          "publishedAt": "2026-12-06T14:05:22.000Z",
+          "summary": "Nasdaq and NYSE Arca start 23/5 trading Sunday at 9 p.m. ET, adding overnight exchange sessions as competition for liquidity grows.",
+          "excerpt": "U.S. stock exchanges begin 23/5 trading, moving ever closer to continuous equity market Skip Navigation Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Key Points Nasdaq and NYSE Arca will begin 23/5 trading on Sunday at 9 p.m. ET. The move accelerates the shift from traditional daytime trading hours toward a globally accessible, nearly continuous market. The shift reflects pressure from the 24/7 cryptocurrency market and the longer-term potential of tokenized securities. In this article NDAQ ICE Follow your favorite stocks CREATE FREE ACCOUNT The Charging Bull statue in New York, US, on Tuesday, Nov. 24, 2026. John Lamparski | Bloomberg | Getty Images Sunday marks a milestone for U.S. equity markets, as Nasdaq and NYSE Arca transition to 23/5 trading, accelerating the shift from traditional daytime trading hours toward a globally accessible, nearly continuous market. Historically, U.S. stock exchanges have been built around the 9:30 a.m. ET to 4 p.m. ET trading session, with limited windows for premarket and after-hours trading. The move to 23/5 trading extends those windows significantly, adding an overnight session from 9 p.m. to 4 a.m. ET. Trading will pause from 8 p.m. to 9 p.m. ET for maintenance. Overnight trading will then begin at 9 p.m. ET this Sunday. \"Consumers increasingly expect access on demand,\" Morgan Stanley analyst Michael Cyprys said in a note this week. \"One can order something on Amazon at midnight, send money instantly, or access almost any other digital service when needed, yet financial markets still operate around more limited hours. U.S. equities are beginning to catch up.\" The shift reflects pressure from the 24/7 cryptocurrency market and the longer-term potential of tokenized securities. ",
           "discoveredFrom": "https://www.cnbc.com/markets/"
         }
       ],
@@ -55979,29 +56014,29 @@
       "articles": [
         {
           "sourceName": "CNBC Top News RSS",
-          "title": "AI is changing engineering’s grunt work. Could that help solve its skills shortage?",
-          "url": "https://www.cnbc.com/2026/12/06/ai-engineering-jobs-career-work.html",
-          "publishedAt": "2026-12-06T06:00:01.000Z",
-          "summary": "The increasing use of technologies like AI, drones and digital twins is changing the engineering profession.",
-          "excerpt": "The increasing use of technologies like AI, drones and digital twins is changing the engineering profession.",
+          "title": "Jensen Huang’s congressional testimony deepens the Nvidia quandary. This is my plan for the stock",
+          "url": "https://www.cnbc.com/investingclub/2026/12/06/jim-cramer-jensen-huang-trump.html",
+          "publishedAt": "2026-12-06T20:36:32.000Z",
+          "summary": "In his Sunday column, Jim Cramer writes about the fallout of Jensen Huang's congressional testimony and the path forward for investors.",
+          "excerpt": "In his Sunday column, Jim Cramer writes about the fallout of Jensen Huang's congressional testimony and the path forward for investors.",
           "discoveredFrom": "https://www.cnbc.com/id/100003114/device/rss/rss.html"
         },
         {
           "sourceName": "CNBC Top News RSS",
-          "title": "Cybersecurity stocks surge, Nvidia sinks, and Salesforce fails to impress",
-          "url": "https://www.cnbc.com/investingclub/2026/12/05/cybersecurity-stocks-surge-nvidia-sinks-and-salesforce-fails-to-impress.html",
-          "publishedAt": "2026-12-05T19:16:29.000Z",
-          "summary": "Cybersecurity stocks kept rolling, Nvidia took another round of hits, and Salesforce came up short.",
-          "excerpt": "Cybersecurity stocks kept rolling, Nvidia took another round of hits, and Salesforce came up short.",
+          "title": "AI is changing the labor market — even if it’s not killing jobs",
+          "url": "https://www.cnbc.com/2026/12/05/ai-job-market-hiring-workplace-changes.html",
+          "publishedAt": "2026-12-06T15:06:45.000Z",
+          "summary": "AI has not caused massive U.S. job losses, but data shows it is changing hiring, job hunting and how employees spend their time.",
+          "excerpt": "AI has not caused massive U.S. job losses, but data shows it is changing hiring, job hunting and how employees spend their time.",
           "discoveredFrom": "https://www.cnbc.com/id/100003114/device/rss/rss.html"
         },
         {
           "sourceName": "CNBC Top News RSS",
-          "title": "Trump just signed a law to speed up energy projects. What it means for consumers and businesses",
-          "url": "https://www.cnbc.com/2026/12/05/baaja-permitting-law-energy-data-centers.html",
-          "publishedAt": "2026-12-05T16:58:33.000Z",
-          "summary": "A new measure signed into law by President Donald Trump could speed up the federal permitting timeline. These groups are likely to benefit from it.",
-          "excerpt": "A new measure signed into law by President Donald Trump could speed up the federal permitting timeline. These groups are likely to benefit from it.",
+          "title": "U.S. stock exchanges begin 23/5 trading, moving ever closer to continuous equity market",
+          "url": "https://www.cnbc.com/2026/12/06/nasdaq-nyse-arca-23-5-trading.html",
+          "publishedAt": "2026-12-06T14:19:33.000Z",
+          "summary": "Nasdaq and NYSE Arca start 23/5 trading Sunday at 9 p.m. ET, adding overnight exchange sessions as competition for liquidity grows.",
+          "excerpt": "Nasdaq and NYSE Arca start 23/5 trading Sunday at 9 p.m. ET, adding overnight exchange sessions as competition for liquidity grows.",
           "discoveredFrom": "https://www.cnbc.com/id/100003114/device/rss/rss.html"
         }
       ],
@@ -56063,27 +56098,27 @@
           "sourceName": "MarketWatch Top Stories RSS",
           "title": "Jensen Huang’s Senate performance was revealing — but not because of his answers",
           "url": "https://www.marketwatch.com/story/jensen-huangs-senate-performance-was-revealing-but-not-because-of-his-answers-f7c74bd3?mod=mw_rss_topstories",
-          "publishedAt": "2026-12-05T22:00:00.000Z",
+          "publishedAt": "2026-12-06T19:15:00.000Z",
           "summary": "The man once regarded as an AI kingpin seemed gray, ordinary and humbled.",
           "excerpt": "The man once regarded as an AI kingpin seemed gray, ordinary and humbled.",
           "discoveredFrom": "https://feeds.content.dowjones.io/public/rss/mw_topstories"
         },
         {
           "sourceName": "MarketWatch Top Stories RSS",
-          "title": "‘We live on a pension and Social Security’: My wife and I are financially secure, but we’re afraid to touch our nest egg. What’s wrong with us?",
-          "url": "https://www.marketwatch.com/story/we-have-4-000-a-month-in-interest-we-dont-even-touch-im-66-and-financially-secure-why-is-it-so-hard-to-spend-money-af7e04f1?mod=mw_rss_topstories",
-          "publishedAt": "2026-12-05T16:01:00.000Z",
-          "summary": "“Combined, our accounts generate about $4,000 a month in bond and money-market interest.”",
-          "excerpt": "“Combined, our accounts generate about $4,000 a month in bond and money-market interest.”",
+          "title": "My wealthy brother and I split a $6,000 bill for our parents’ Christmas flights and hotel 50/50. Is that fair?",
+          "url": "https://www.marketwatch.com/story/my-wealthy-brother-and-i-split-a-6-000-bill-to-host-our-parents-for-christmas-50-50-is-that-fair-6064feca?mod=mw_rss_topstories",
+          "publishedAt": "2026-12-06T18:30:00.000Z",
+          "summary": "“My costs last year came to $3,000, and they went straight onto my credit card.”",
+          "excerpt": "“My costs last year came to $3,000, and they went straight onto my credit card.”",
           "discoveredFrom": "https://feeds.content.dowjones.io/public/rss/mw_topstories"
         },
         {
           "sourceName": "MarketWatch Top Stories RSS",
-          "title": "Tired of AI whiplash? Buy these 4 ‘chokepoint’ stocks instead, according to one fund manager.",
-          "url": "https://www.marketwatch.com/story/tired-of-ai-whiplash-buy-these-4-chokepoint-stocks-instead-according-to-one-fund-manager-49d48298?mod=mw_rss_topstories",
-          "publishedAt": "2026-12-05T13:31:00.000Z",
-          "summary": "From TSMC to two under-the-radar Japanese robotics companies, here is how one money manager is playing the physical AI buildout.",
-          "excerpt": "From TSMC to two under-the-radar Japanese robotics companies, here is how one money manager is playing the physical AI buildout.",
+          "title": "Don’t sleep on the stock market today. Trading will go on for 23 hours.",
+          "url": "https://www.marketwatch.com/story/dont-sleep-on-the-stock-market-today-trading-will-go-on-for-23-hours-635fd7a9?mod=mw_rss_topstories",
+          "publishedAt": "2026-12-06T17:32:00.000Z",
+          "summary": "MarketWatch looks behind the curtain for a peek at what overnight trading already looks like for individual investors.",
+          "excerpt": "MarketWatch looks behind the curtain for a peek at what overnight trading already looks like for individual investors.",
           "discoveredFrom": "https://feeds.content.dowjones.io/public/rss/mw_topstories"
         }
       ],
