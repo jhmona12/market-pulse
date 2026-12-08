@@ -35,7 +35,7 @@
     {
       "source": "Federal Reserve FOMC calendar",
       "status": "ready",
-      "eventCount": 6,
+      "eventCount": 4,
       "scraper": "federal-reserve-fomc-calendar"
     }
   ],
@@ -67,18 +67,6 @@
     },
     {
       "date": "2026-12-10",
-      "time": "2:00 PM ET",
-      "event": "FOMC Rate Decision",
-      "title": "FOMC meeting decision (December 9-10*, 2026)",
-      "source": "Federal Reserve",
-      "importance": "High",
-      "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-      "sourceName": "Federal Reserve FOMC calendar",
-      "scraper": "federal-reserve-fomc-calendar",
-      "projectionMaterialsExpected": true
-    },
-    {
-      "date": "2026-12-10",
       "time": "8:30 AM ET",
       "event": "Consumer Price Index",
       "title": "Consumer Price Index",
@@ -89,42 +77,6 @@
       "upstreamSource": "BLS",
       "scraper": "fred-release-calendar",
       "note": "FRED calendar for the BLS CPI release. Direct BLS schedule pages can block automated requests."
-    },
-    {
-      "date": "2026-12-13",
-      "time": "2:00 PM ET",
-      "event": "FOMC Rate Decision",
-      "title": "FOMC meeting decision (December 12-13*, 2026)",
-      "source": "Federal Reserve",
-      "importance": "High",
-      "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-      "sourceName": "Federal Reserve FOMC calendar",
-      "scraper": "federal-reserve-fomc-calendar",
-      "projectionMaterialsExpected": true
-    },
-    {
-      "date": "2026-12-14",
-      "time": "2:00 PM ET",
-      "event": "FOMC Rate Decision",
-      "title": "FOMC meeting decision (December 13-14*, 2026)",
-      "source": "Federal Reserve",
-      "importance": "High",
-      "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-      "sourceName": "Federal Reserve FOMC calendar",
-      "scraper": "federal-reserve-fomc-calendar",
-      "projectionMaterialsExpected": true
-    },
-    {
-      "date": "2026-12-15",
-      "time": "2:00 PM ET",
-      "event": "FOMC Rate Decision",
-      "title": "FOMC meeting decision (December 14-15*, 2026)",
-      "source": "Federal Reserve",
-      "importance": "High",
-      "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-      "sourceName": "Federal Reserve FOMC calendar",
-      "scraper": "federal-reserve-fomc-calendar",
-      "projectionMaterialsExpected": true
     },
     {
       "date": "2026-12-15",
@@ -138,18 +90,6 @@
       "upstreamSource": "BLS",
       "scraper": "fred-release-calendar",
       "note": "FRED calendar for the BLS PPI release. Direct BLS schedule pages can block automated requests."
-    },
-    {
-      "date": "2026-12-18",
-      "time": "2:00 PM ET",
-      "event": "FOMC Rate Decision",
-      "title": "FOMC meeting decision (December 17-18*, 2026)",
-      "source": "Federal Reserve",
-      "importance": "High",
-      "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-      "sourceName": "Federal Reserve FOMC calendar",
-      "scraper": "federal-reserve-fomc-calendar",
-      "projectionMaterialsExpected": true
     },
     {
       "date": "2026-12-23",
@@ -172,6 +112,42 @@
       "sourceUrl": "https://www.bea.gov/news/schedule",
       "sourceName": "BEA release schedule",
       "scraper": "bea-release-schedule"
+    },
+    {
+      "date": "2027-01-27",
+      "time": "2:00 PM ET",
+      "event": "FOMC Rate Decision",
+      "title": "FOMC meeting decision (January 26-27, 2027)",
+      "source": "Federal Reserve",
+      "importance": "High",
+      "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "sourceName": "Federal Reserve FOMC calendar",
+      "scraper": "federal-reserve-fomc-calendar",
+      "projectionMaterialsExpected": false
+    },
+    {
+      "date": "2027-03-17",
+      "time": "2:00 PM ET",
+      "event": "FOMC Rate Decision",
+      "title": "FOMC meeting decision (March 16-17, 2027)",
+      "source": "Federal Reserve",
+      "importance": "High",
+      "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "sourceName": "Federal Reserve FOMC calendar",
+      "scraper": "federal-reserve-fomc-calendar",
+      "projectionMaterialsExpected": false
+    },
+    {
+      "date": "2027-04-28",
+      "time": "2:00 PM ET",
+      "event": "FOMC Rate Decision",
+      "title": "FOMC meeting decision (April 27-28, 2027)",
+      "source": "Federal Reserve",
+      "importance": "High",
+      "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "sourceName": "Federal Reserve FOMC calendar",
+      "scraper": "federal-reserve-fomc-calendar",
+      "projectionMaterialsExpected": false
     }
   ]
 }
