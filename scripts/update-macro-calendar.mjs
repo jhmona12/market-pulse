@@ -223,44 +223,56 @@ async function scrapeBeaCalendar(windowStartKey, windowEndKey) {
   return events;
 }
 
-function endDayFromRange(value) {
-  const clean = String(value || "").replace(/\*/g, "").trim();
-  const match = clean.match(/(\d{1,2})(?:\s*-\s*(\d{1,2}))?/);
-  return match ? Number.parseInt(match[2] || match[1], 10) : null;
-}
+const fedFomcUrl = "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm";
 
-async function scrapeFedFomcCalendar(windowStartKey, windowEndKey) {
-  const url = "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm";
-  const html = await fetchText(url);
+export function parseFedFomcCalendar(html, windowStartKey, windowEndKey) {
+  // Bind each meeting to the nearest year heading, not the formatting of its panel.
+  const headings = [...html.matchAll(/<h4\b[^>]*>([\s\S]*?)<\/h4>/gi)]
+    .map((match) => ({ match, year: /^(\d{4})\s+FOMC Meetings$/i.exec(stripTags(match[1]))?.[1] }))
+    .filter(({ year }) => year);
+  if (!headings.length) throw new Error("No FOMC year headings found");
+
   const events = [];
-  const panelPattern = /<h4><a[^>]*>\s*(\d{4})\s+FOMC Meetings\s*<\/a><\/h4><\/div>([\s\S]*?)(?=<div class="panel panel-default"><div class="panel-heading"><h4>|$)/gi;
-
-  for (const panel of html.matchAll(panelPattern)) {
-    const year = Number.parseInt(panel[1], 10);
-    const panelHtml = panel[2];
-    const rowPattern = /fomc-meeting__month[\s\S]*?<strong>([^<]+)<\/strong>[\s\S]*?fomc-meeting__date[^>]*>([^<]+)<\/div>/gi;
-    for (const row of panelHtml.matchAll(rowPattern)) {
-      const month = monthIndex.get(stripTags(row[1]).toLowerCase());
-      const day = endDayFromRange(row[2]);
+  let validRows = 0;
+  for (const [index, { match, year }] of headings.entries()) {
+    const next = headings[index + 1];
+    const section = html.slice(match.index + match[0].length, next?.match.index);
+    const rows = [...section.matchAll(/<div\b[^>]*\bclass=["'][^"']*\bfomc-meeting__month\b[^"']*["'][^>]*>/gi)];
+    for (const [i, row] of rows.entries()) {
+      const meeting = section.slice(row.index + row[0].length, rows[i + 1]?.index);
+      // The strategy-only meeting is not a rate decision.
+      if (/<p\b[^>]*>\s*Monetary Policy Strategy Meeting\s*<\/p>/i.test(meeting)) continue;
+      const monthLabel = stripTags(meeting.match(/<strong\b[^>]*>([\s\S]*?)<\/strong>/i)?.[1] ?? "");
+      const dateLabel = stripTags(meeting.match(/<div\b[^>]*\bclass=["'][^"']*\bfomc-meeting__date\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i)?.[1] ?? "");
+      const monthName = monthLabel.toLowerCase().split("/").at(-1).trim();
+      const month = monthIndex.get(monthName) ?? [...monthIndex].find(([name]) => name.slice(0, 3) === monthName)?.[1];
+      const day = Number(dateLabel.match(/^(?:\d{1,2}\s*[-–]\s*)?(\d{1,2})\s*\*?$/)?.[1]);
       if (month == null || !day) continue;
-      const date = toDateKey(new Date(Date.UTC(year, month, day)));
+      const meetingDate = new Date(Date.UTC(Number(year), month, day));
+      if (meetingDate.getUTCMonth() !== month) continue;
+      validRows++;
+      const date = toDateKey(meetingDate);
       if (!dateWithinWindow(date, windowStartKey, windowEndKey)) continue;
       events.push({
         date,
         time: "2:00 PM ET",
         event: "FOMC Rate Decision",
-        title: `FOMC meeting decision (${stripTags(row[1])} ${stripTags(row[2])}, ${year})`,
+        title: "FOMC meeting decision (" + monthLabel + " " + dateLabel + ", " + year + ")",
         source: "Federal Reserve",
         importance: "High",
-        sourceUrl: url,
+        sourceUrl: fedFomcUrl,
         sourceName: "Federal Reserve FOMC calendar",
         scraper: "federal-reserve-fomc-calendar",
-        projectionMaterialsExpected: /\*/.test(row[2])
+        projectionMaterialsExpected: dateLabel.includes("*")
       });
     }
   }
+  if (!validRows) throw new Error("No FOMC meeting dates found");
+  return dedupeAndSort(events);
+}
 
-  return events;
+async function scrapeFedFomcCalendar(windowStartKey, windowEndKey) {
+  return parseFedFomcCalendar(await fetchText(fedFomcUrl), windowStartKey, windowEndKey);
 }
 
 async function main() {
