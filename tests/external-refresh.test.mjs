@@ -7,6 +7,7 @@ import { spawnSync } from "node:child_process";
 import { externalRefreshSlot, checkExternalRefresh } from "../scripts/refresh/external-schedule.mjs";
 import { dispatchScheduledRefresh } from "../infra/refresh-scheduler/worker.mjs";
 
+const primaryCron = "17 0,12,13,23 * * *";
 const winter = "2026-12-10T13:17:00.000Z";
 const cases = [
   [winter, "2026-12-10-morning"],
@@ -84,7 +85,7 @@ test("worker authenticates one fixed dispatch, defaulting to a probe, and captur
     return new Response('{"workflow_run_id":123}', {status:200});
   };
   const result = await dispatchScheduledRefresh(instant, {GITHUB_DISPATCH_TOKEN:"fake-test-token"},
-    {fetchImpl, now: () => instant + 1000, log: (s) => logs.push(s)});
+    {cron: primaryCron, fetchImpl, now: () => instant + 1000, log: (s) => logs.push(s)});
   assert.equal(result.runId, 123);
   assert.equal(result.mode, "probe");
   assert.ok(!logs.join(" ").includes("fake-test-token"));
@@ -93,7 +94,7 @@ test("worker authenticates one fixed dispatch, defaulting to a probe, and captur
 test("worker skips inactive or expired events and does not blindly retry an unsuccessful POST", async () => {
   const instant = Date.parse(winter);
   let count = 0;
-  const opts = {fetchImpl: async () => {
+  const opts = {cron: primaryCron, fetchImpl: async () => {
     count++; return new Response("do not log upstream bodies", {status:403});
   }, log: () => {}, now: () => instant + 1000};
   const env = {GITHUB_DISPATCH_TOKEN:"fake-test-token", SCHEDULER_MODE:"live"};
@@ -114,12 +115,12 @@ test("ad-hoc slots are valid only for an isolated probe and never receive a refr
   assert.throws(() => checkExternalRefresh({timestamp:at,expectedKey:"on-demand",mode:"live",now:new Date(at)}));
 });
 
-test("one-off Worker time matches only that exact UTC minute in probe mode", async () => {
+test("one-off Worker accepts its dedicated cron only in the configured UTC minute and probe mode", async () => {
   const at = "2026-12-10T04:40:00.000Z";
   const instant = Date.parse(at);
   const fake = {SCHEDULER_MODE:"probe", ON_DEMAND_PROBE_UTC:at, GITHUB_DISPATCH_TOKEN:"fake"};
   let calls = 0;
-  const opts = {now:() => instant + 1000,log:()=>{},fetchImpl:async (_url, request)=>{
+  const opts = {cron: "40 4 10 12 *", now:() => instant + 1000,log:()=>{},fetchImpl:async (_url, request)=>{
     calls++;
     assert.deepEqual(JSON.parse(request.body).inputs,{scheduler_mode:"probe",scheduled_utc:at,target_key:"on-demand"});
     return new Response(null,{status:204});
@@ -127,6 +128,39 @@ test("one-off Worker time matches only that exact UTC minute in probe mode", asy
   await dispatchScheduledRefresh(instant-60000,fake,opts);
   await dispatchScheduledRefresh(instant,{...fake,SCHEDULER_MODE:"live"},opts);
   assert.equal(calls,0);
-  await dispatchScheduledRefresh(instant,fake,opts);
+  await dispatchScheduledRefresh(instant, fake, {...opts, cron: primaryCron});
+  await dispatchScheduledRefresh(instant + 60_000, fake, opts);
+  await dispatchScheduledRefresh(instant + 999, fake, opts);
   assert.equal(calls,1);
+});
+
+
+test("ordinary cron dispatches its canonical scheduled minute despite provider timestamp jitter", async () => {
+  const instant = Date.parse(winter);
+  const events = [];
+  const token = "secret-for-test";
+  const opts = {cron: primaryCron, now: () => instant + 60_500,
+    log: (line) => events.push(JSON.parse(line)), fetchImpl: async (_url, req) => {
+      assert.equal(JSON.parse(req.body).inputs.scheduled_utc, winter);
+      return new Response('{"workflow_run_id":987}', {status: 200});
+    }};
+  const out = await dispatchScheduledRefresh(instant + 999, {GITHUB_DISPATCH_TOKEN: token}, opts);
+  assert.equal(out.runId, 987);
+  assert.deepEqual(events.map(x => x.event), ["cron_enter", "dispatch_start", "dispatch_accepted"]);
+  assert.equal(events[0].rawScheduledMs, instant + 999);
+  assert.equal(events[1].scheduledUtc, winter);
+  assert.ok(!JSON.stringify(events).includes(token));
+});
+
+test("worker reports deliberate skips, missing secrets, and transport errors distinctly", async () => {
+  const instant = Date.parse(winter);
+  const events = [];
+  const opts = {cron: primaryCron, now: () => instant + 1000,
+    log: (line) => events.push(JSON.parse(line)), fetchImpl: async () => { throw new Error("test timeout"); }};
+  await dispatchScheduledRefresh(instant - 3600000, {}, opts);
+  assert.equal(events.at(-1).event, "dispatch_skipped");
+  await assert.rejects(dispatchScheduledRefresh(instant, {}, opts), /Missing/);
+  assert.equal(events.at(-1).event, "missing_github_secret");
+  await assert.rejects(dispatchScheduledRefresh(instant, {GITHUB_DISPATCH_TOKEN:"fake"}, opts), /timeout/);
+  assert.equal(events.at(-1).event, "dispatch_transport_error");
 });
