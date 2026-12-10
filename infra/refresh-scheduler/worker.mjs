@@ -66,7 +66,9 @@ export async function dispatchScheduledRefresh(scheduledTime, env, {
   try {
     response = await fetchImpl(endpoint, {
       method: "POST",
-      redirect: "error",
+      // Cloudflare supports manual on older compatibility dates, too.
+      // Reject the 3xx below without forwarding the authorization header.
+      redirect: "manual",
       signal: AbortSignal.timeout(8000),
       headers: {
         "Authorization": `Bearer ${env.GITHUB_DISPATCH_TOKEN}`,
