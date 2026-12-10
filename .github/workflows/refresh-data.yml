@@ -1,4 +1,5 @@
 name: Refresh Market Data
+run-name: ${{ inputs.target_key && format('Refresh {0} ({1})', inputs.target_key, inputs.scheduler_mode) || 'Refresh Market Data' }}
 
 on:
   push:
@@ -18,6 +19,19 @@ on:
     - cron: "47 16 * * *"
       timezone: "America/Los_Angeles"
   workflow_dispatch:
+    inputs:
+      scheduler_mode:
+        description: External scheduler mode (leave blank for a regular manual refresh)
+        type: string
+        required: false
+      scheduled_utc:
+        description: Original UTC cron instant (external scheduler only)
+        type: string
+        required: false
+      target_key:
+        description: Intended Pacific date and window (external scheduler only)
+        type: string
+        required: false
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -29,11 +43,32 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  # Probes and disabled primary attempts must not displace a pending Pages run.
+  group: >-
+    ${{ (
+      (github.event_name == 'workflow_dispatch' && inputs.scheduler_mode == 'probe') ||
+      (github.event_name == 'workflow_dispatch' && inputs.scheduler_mode == 'live' && vars.EXTERNAL_REFRESH_PRIMARY != 'true') ||
+      (github.event_name == 'schedule' && startsWith(github.event.schedule, '17 ') && vars.EXTERNAL_REFRESH_PRIMARY == 'true')
+    ) && format('refresh-scheduler-nonpublish-{0}', github.run_id) || 'pages' }}
   cancel-in-progress: false
 
 jobs:
+  scheduler_probe:
+    if: github.event_name == 'workflow_dispatch' && inputs.scheduler_mode == 'probe'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and record scheduler timing without publishing
+        env:
+          EXTERNAL_REFRESH_MODE: ${{ inputs.scheduler_mode }}
+          EXTERNAL_SCHEDULED_UTC: ${{ inputs.scheduled_utc }}
+          EXTERNAL_TARGET_KEY: ${{ inputs.target_key }}
+        shell: bash
+        run: node scripts/check-refresh-window.mjs | tee -a "$GITHUB_STEP_SUMMARY"
   refresh:
+    if: github.event_name != 'workflow_dispatch' || inputs.scheduler_mode != 'probe'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url || steps.failure_deployment.outputs.page_url }}
@@ -49,6 +84,10 @@ jobs:
         id: pacific_time
         env:
           SCHEDULE: ${{ github.event.schedule }}
+          EXTERNAL_REFRESH_PRIMARY: ${{ vars.EXTERNAL_REFRESH_PRIMARY }}
+          EXTERNAL_REFRESH_MODE: ${{ inputs.scheduler_mode }}
+          EXTERNAL_SCHEDULED_UTC: ${{ inputs.scheduled_utc }}
+          EXTERNAL_TARGET_KEY: ${{ inputs.target_key }}
         run: node scripts/check-refresh-window.mjs
 
       - name: Write skipped refresh summary

@@ -1,0 +1,105 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { spawnSync } from "node:child_process";
+import { externalRefreshSlot, checkExternalRefresh } from "../scripts/refresh/external-schedule.mjs";
+import { dispatchScheduledRefresh } from "../infra/refresh-scheduler/worker.mjs";
+
+const winter = "2026-12-10T13:17:00.000Z";
+const cases = [
+  [winter, "2026-12-10-morning"],
+  ["2026-12-11T00:17:00.000Z", "2026-12-10-evening"],
+  ["2027-03-13T13:17:00.000Z", "2027-03-13-morning"],
+  ["2027-03-14T12:17:00.000Z", "2027-03-14-morning"],
+  ["2027-03-14T23:17:00.000Z", "2027-03-14-evening"],
+  ["2027-11-07T13:17:00.000Z", "2027-11-07-morning"]
+];
+
+test("each real worker event maps to the original Pacific slot across DST and UTC midnight", () => {
+  for (const [instant, key] of cases) assert.equal(externalRefreshSlot(instant).targetKey, key);
+  for (const instant of ["2026-12-10T12:17:00.000Z", "2027-03-14T13:17:00.000Z",
+    "2027-02-30T13:17:00.000Z", "2027-03-14T12:47:00.000Z", "broken"]) {
+    assert.equal(externalRefreshSlot(instant), null);
+  }
+});
+
+test("rejects mismatched keys, future dispatches, and replays beyond three hours", () => {
+  const args = {timestamp: winter, expectedKey: cases[0][1], now: new Date("2026-12-10T13:19:00Z")};
+  assert.equal(checkExternalRefresh(args).window, "morning");
+  assert.throws(() => checkExternalRefresh({...args, expectedKey: "2026-12-09-morning"}), /Invalid/);
+  assert.throws(() => checkExternalRefresh({...args, now: new Date("2026-12-10T13:10:00Z")}), /acceptance window/);
+  assert.throws(() => checkExternalRefresh({...args, now: new Date("2026-12-10T16:18:00Z")}), /acceptance window/);
+});
+
+function gate(env, ledger) {
+  const dir = mkdtempSync(join(tmpdir(), "market-pulse-gate-"));
+  try {
+    mkdirSync(join(dir, "scripts", "refresh"), {recursive:true});
+    mkdirSync(join(dir, "data"));
+    cpSync("scripts/check-refresh-window.mjs", join(dir, "scripts", "check-refresh-window.mjs"));
+    cpSync("scripts/refresh/external-schedule.mjs", join(dir, "scripts", "refresh", "external-schedule.mjs"));
+    if (ledger) writeFileSync(join(dir, "data", "refresh-ledger.json"), JSON.stringify(ledger));
+    return spawnSync(process.execPath, ["scripts/check-refresh-window.mjs"], {
+      cwd: dir, encoding: "utf8", env: {PATH: process.env.PATH,
+        ACTUAL_START_UTC_OVERRIDE: "2026-12-10T13:50:00.000Z", ...env}
+    });
+  } finally { rmSync(dir, {recursive: true, force: true}); }
+}
+
+test("pilot flag hands off only primary slots; existing fallback and ordinary manual runs remain", () => {
+  assert.match(gate({GITHUB_EVENT_NAME: "schedule", SCHEDULE: "17 5 * * *"}).stdout, /run_refresh=true/);
+  const enabled = {GITHUB_EVENT_NAME: "schedule", EXTERNAL_REFRESH_PRIMARY: "true"};
+  assert.match(gate({...enabled, SCHEDULE: "17 5 * * *"}).stdout, /run_refresh=false/);
+  assert.match(gate({...enabled, SCHEDULE: "47 5 * * *"}).stdout, /run_refresh=true/);
+  assert.match(gate({...enabled, GITHUB_EVENT_NAME: "workflow_dispatch"}).stdout, /refresh_target_key=manual/);
+});
+
+test("probe and disabled live never publish; enabled live credits exactly the scheduled ledger key", () => {
+  const args = {GITHUB_EVENT_NAME: "workflow_dispatch", EXTERNAL_REFRESH_PRIMARY: "true",
+    EXTERNAL_SCHEDULED_UTC: winter, EXTERNAL_TARGET_KEY: cases[0][1]};
+  assert.match(gate({...args, EXTERNAL_REFRESH_MODE:"probe"}).stdout, /run_refresh=false/);
+  assert.match(gate({...args, EXTERNAL_REFRESH_MODE:"live", EXTERNAL_REFRESH_PRIMARY:"false"}).stdout, /disabled/);
+  const live = {...args, EXTERNAL_REFRESH_MODE:"live"};
+  const output = gate(live);
+  assert.equal(output.status, 0);
+  assert.match(output.stdout, /run_refresh=true/);
+  assert.match(output.stdout, /refresh_target_key=2026-12-10-morning/);
+  const ledger = {successfulTargets: [{targetKey: cases[0][1], publishStatus: "published"}]};
+  assert.match(gate(live, ledger).stdout, /already published/);
+  assert.match(gate({GITHUB_EVENT_NAME:"schedule", SCHEDULE:"47 5 * * *"}, ledger).stdout, /run_refresh=false/);
+  assert.notEqual(gate({...live, EXTERNAL_TARGET_KEY:"manual"}).status, 0);
+});
+
+test("worker authenticates one fixed dispatch, defaulting to a probe, and captures the run ID", async () => {
+  const instant = Date.parse(winter);
+  const logs = [];
+  const fetchImpl = async (url, request) => {
+    assert.match(url, /api\.github\.com\/repos\/jhmona12\/market-pulse\/actions\/workflows\/refresh-data\.yml\/dispatches$/);
+    assert.equal(request.headers.Authorization, "Bearer fake-test-token");
+    assert.equal(request.redirect, "error");
+    assert.deepEqual(JSON.parse(request.body), {ref:"main", inputs:{
+      scheduler_mode:"probe", scheduled_utc:winter, target_key:cases[0][1]}});
+    return new Response('{"workflow_run_id":123}', {status:200});
+  };
+  const result = await dispatchScheduledRefresh(instant, {GITHUB_DISPATCH_TOKEN:"fake-test-token"},
+    {fetchImpl, now: () => instant + 1000, log: (s) => logs.push(s)});
+  assert.equal(result.runId, 123);
+  assert.equal(result.mode, "probe");
+  assert.ok(!logs.join(" ").includes("fake-test-token"));
+});
+
+test("worker skips inactive or expired events and does not blindly retry an unsuccessful POST", async () => {
+  const instant = Date.parse(winter);
+  let count = 0;
+  const opts = {fetchImpl: async () => {
+    count++; return new Response("do not log upstream bodies", {status:403});
+  }, log: () => {}, now: () => instant + 1000};
+  const env = {GITHUB_DISPATCH_TOKEN:"fake-test-token", SCHEDULER_MODE:"live"};
+  assert.equal((await dispatchScheduledRefresh(instant - 3600000, env, opts)).skipped, "outside Pacific primary slots");
+  assert.match((await dispatchScheduledRefresh(instant, env, {...opts, now: () => instant + 1800000})).skipped, /fallback/);
+  assert.equal(count, 0);
+  await assert.rejects(dispatchScheduledRefresh(instant, env, opts), /HTTP 403/);
+  assert.equal(count, 1);
+});
