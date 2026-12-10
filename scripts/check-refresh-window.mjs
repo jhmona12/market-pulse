@@ -131,7 +131,7 @@ if (eventName === "workflow_dispatch" && (externalMode || externalUtc || externa
   if (externalMode !== "live" && externalMode !== "probe") {
     throw new Error("Invalid external refresh mode");
   }
-  const slot = checkExternalRefresh({timestamp: externalUtc, expectedKey: externalKey, now: actualStart});
+  const slot = checkExternalRefresh({timestamp: externalUtc, expectedKey: externalKey, mode: externalMode, now: actualStart});
   const reason = externalMode === "probe"
     ? "external scheduler probe; no data fetched or published"
     : !externalPrimary
