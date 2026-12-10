@@ -79,7 +79,7 @@ test("worker authenticates one fixed dispatch, defaulting to a probe, and captur
   const fetchImpl = async (url, request) => {
     assert.match(url, /api\.github\.com\/repos\/jhmona12\/market-pulse\/actions\/workflows\/refresh-data\.yml\/dispatches$/);
     assert.equal(request.headers.Authorization, "Bearer fake-test-token");
-    assert.equal(request.redirect, "error");
+    assert.equal(request.redirect, "manual");
     assert.deepEqual(JSON.parse(request.body), {ref:"main", inputs:{
       scheduler_mode:"probe", scheduled_utc:winter, target_key:cases[0][1]}});
     return new Response('{"workflow_run_id":123}', {status:200});
@@ -163,4 +163,25 @@ test("worker reports deliberate skips, missing secrets, and transport errors dis
   assert.equal(events.at(-1).event, "missing_github_secret");
   await assert.rejects(dispatchScheduledRefresh(instant, {GITHUB_DISPATCH_TOKEN:"fake"}, opts), /timeout/);
   assert.equal(events.at(-1).event, "dispatch_transport_error");
+});
+
+test("worker fails closed on redirects without following or retrying", async () => {
+  const instant = Date.parse(winter);
+  for (const status of [301, 302, 303, 307, 308]) {
+    let sends = 0;
+    const events = [];
+    await assert.rejects(dispatchScheduledRefresh(instant, {GITHUB_DISPATCH_TOKEN: "fake"}, {
+      cron: primaryCron, now: () => instant + 1000,
+      log: (line) => events.push(JSON.parse(line)),
+      fetchImpl: async (url, init) => {
+        assert.equal(new URL(url).origin, "https://api.github.com");
+        assert.equal(init.redirect, "manual");
+        sends++;
+        return new Response(null, {status, headers: {Location: "https://example.invalid/not-github"}});
+      }
+    }), new RegExp("HTTP " + status));
+    assert.equal(sends, 1);
+    assert.equal(events.at(-1).event, "dispatch_rejected");
+    assert.equal(events.at(-1).status, status);
+  }
 });
