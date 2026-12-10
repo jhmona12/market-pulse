@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-10T04:07:50.866Z",
+  "generatedAt": "2026-12-10T14:31:56.458Z",
   "window": {
-    "today": "2026-12-09",
+    "today": "2026-12-10",
     "lookbackDays": 7,
     "monthsAhead": 6,
-    "startDate": "2026-12-02",
-    "endDate": "2027-06-09"
+    "startDate": "2026-12-03",
+    "endDate": "2027-06-10"
   },
   "sources": [
     {
@@ -129,13 +129,13 @@
       "date": "2027-03-17",
       "time": "2:00 PM ET",
       "event": "FOMC Rate Decision",
-      "title": "FOMC meeting decision (March 16-17, 2027)",
+      "title": "FOMC meeting decision (March 16-17*, 2027)",
       "source": "Federal Reserve",
       "importance": "High",
       "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
       "sourceName": "Federal Reserve FOMC calendar",
       "scraper": "federal-reserve-fomc-calendar",
-      "projectionMaterialsExpected": false
+      "projectionMaterialsExpected": true
     },
     {
       "date": "2027-04-28",
@@ -153,13 +153,13 @@
       "date": "2027-06-09",
       "time": "2:00 PM ET",
       "event": "FOMC Rate Decision",
-      "title": "FOMC meeting decision (June 8-9, 2027)",
+      "title": "FOMC meeting decision (June 8-9*, 2027)",
       "source": "Federal Reserve",
       "importance": "High",
       "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
       "sourceName": "Federal Reserve FOMC calendar",
       "scraper": "federal-reserve-fomc-calendar",
-      "projectionMaterialsExpected": false
+      "projectionMaterialsExpected": true
     }
   ]
 }
