@@ -2,47 +2,89 @@ import { externalRefreshSlot, onDemandProbeSlot } from "../../scripts/refresh/ex
 
 const endpoint = "https://api.github.com/repos/jhmona12/market-pulse/actions/workflows/refresh-data.yml/dispatches";
 
+const BUILD = "cron-diagnostics-v1";
+const PRIMARY_CRON = "17 0,12,13,23 * * *";
+const MINUTE_MS = 60_000;
+
+function expectedProbeCron(slot) {
+  const d = new Date(slot.scheduledUtc);
+  return [d.getUTCMinutes(), d.getUTCHours(), d.getUTCDate(), d.getUTCMonth() + 1, "*"].join(" ");
+}
+
 export async function dispatchScheduledRefresh(scheduledTime, env, {
-  fetchImpl = fetch, now = Date.now, log = console.log
+  cron, fetchImpl = fetch, now = Date.now, log = console.log
 } = {}) {
+  const mode = env.SCHEDULER_MODE ?? "probe";
+  const validMode = mode === "probe" || mode === "live";
+  const probeConfigured = onDemandProbeSlot(env.ON_DEMAND_PROBE_UTC);
+  const cronText = typeof cron === "string" ? cron.trim().replace(/ +/g, " ") : null;
+  const context = {build: BUILD, cron: cronText, mode: validMode ? mode : "invalid",
+    rawScheduledMs: Number.isFinite(scheduledTime) ? scheduledTime : null,
+    observedMs: now(), probeConfigured: Boolean(probeConfigured)};
+  const write = (event, fields = {}) => log(JSON.stringify({event, ...context, ...fields}));
+  function skip(reason, fields) {
+    write("dispatch_skipped", {reason, ...fields});
+    return {skipped: reason};
+  }
+  write("cron_enter");
   if (!Number.isSafeInteger(scheduledTime) || Math.abs(scheduledTime) > 8.64e15) {
+    write("invalid_scheduled_time");
     throw new Error("Invalid scheduler event time");
   }
-  const scheduledUtc = new Date(scheduledTime).toISOString();
-  const mode = env.SCHEDULER_MODE ?? "probe";
-  // An optional, exact UTC minute permits a one-off probe only, never live.
-  const slot = mode === "probe" && env.ON_DEMAND_PROBE_UTC === scheduledUtc
-    ? onDemandProbeSlot(scheduledUtc) : externalRefreshSlot(scheduledUtc);
-  // Both DST offsets are scheduled in UTC; exactly one per local window matches.
-  if (!slot) return {skipped: "outside Pacific primary slots"};
-  const sentAt = now();
-  if (sentAt < scheduledTime || sentAt - scheduledTime > 29 * 60 * 1000) {
-    log(JSON.stringify({event: "expired", targetKey: slot.targetKey, scheduledUtc}));
-    return {skipped: "outside dispatch window; native fallback retained"};
+  if (!validMode) {
+    write("invalid_mode");
+    throw new Error("Invalid SCHEDULER_MODE");
   }
-  if (mode !== "probe" && mode !== "live") throw new Error("Invalid SCHEDULER_MODE");
-  if (!env.GITHUB_DISPATCH_TOKEN) throw new Error("Missing Cloudflare GitHub dispatch secret");
-  const timing = { targetKey: slot.targetKey, mode, scheduledUtc, dispatchUtc: new Date(sentAt).toISOString() };
-  log(JSON.stringify({event: "dispatch_start", ...timing}));
+  // Use the provider's scheduled minute, not the execution time. A little
+  // provider timestamp jitter must not change the intended GitHub slot.
+  const slotMs = Math.floor(scheduledTime / MINUTE_MS) * MINUTE_MS;
+  if (Math.abs(slotMs) > 8.64e15) return skip("invalid canonical minute");
+  const scheduledUtc = new Date(slotMs).toISOString();
+  let slot;
+  if (cronText === PRIMARY_CRON) {
+    slot = externalRefreshSlot(scheduledUtc);
+    if (!slot) return skip("outside Pacific primary slots", {scheduledUtc});
+  } else if (mode === "probe" && probeConfigured &&
+      cronText === expectedProbeCron(probeConfigured) && probeConfigured.scheduledUtc === scheduledUtc) {
+    slot = probeConfigured;
+  } else {
+    return skip("unmatched cron or probe minute", {scheduledUtc});
+  }
+  const sentAt = now();
+  if (sentAt < slotMs || sentAt - slotMs > 29 * MINUTE_MS) {
+    return skip("outside dispatch window; native fallback retained", {targetKey: slot.targetKey, scheduledUtc});
+  }
+  if (!env.GITHUB_DISPATCH_TOKEN) {
+    write("missing_github_secret", {targetKey: slot.targetKey, scheduledUtc});
+    throw new Error("Missing Cloudflare GitHub dispatch secret");
+  }
+  const timing = {targetKey: slot.targetKey, scheduledUtc, dispatchUtc: new Date(sentAt).toISOString()};
+  write("dispatch_start", timing);
   // A timeout does not prove GitHub rejected the dispatch. Don't blindly resend.
   // The existing :47 native safety net is the recovery path.
-  const response = await fetchImpl(endpoint, {
-    method: "POST",
-    redirect: "error",
-    signal: AbortSignal.timeout(8000),
-    headers: {
-      "Authorization": `Bearer ${env.GITHUB_DISPATCH_TOKEN}`,
-      "Accept": "application/vnd.github+json",
-      "Content-Type": "application/json",
-      "User-Agent": "market-pulse-refresh-scheduler",
-      "X-GitHub-Api-Version": "2026-03-10"
-    },
-    body: JSON.stringify({ref: "main", inputs: {
-      scheduler_mode: mode, scheduled_utc: scheduledUtc, target_key: slot.targetKey
-    }})
-  });
+  let response;
+  try {
+    response = await fetchImpl(endpoint, {
+      method: "POST",
+      redirect: "error",
+      signal: AbortSignal.timeout(8000),
+      headers: {
+        "Authorization": `Bearer ${env.GITHUB_DISPATCH_TOKEN}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json",
+        "User-Agent": "market-pulse-refresh-scheduler",
+        "X-GitHub-Api-Version": "2026-03-10"
+      },
+      body: JSON.stringify({ref: "main", inputs: {
+        scheduler_mode: mode, scheduled_utc: scheduledUtc, target_key: slot.targetKey
+      }})
+    });
+  } catch (error) {
+    write("dispatch_transport_error", timing);
+    throw error;
+  }
   if (!response.ok) {
-    log(JSON.stringify({event: "dispatch_rejected", ...timing, status: response.status}));
+    write("dispatch_rejected", {...timing, status: response.status});
     throw new Error(`GitHub rejected scheduler dispatch (HTTP ${response.status})`);
   }
   let runId = null;
@@ -52,13 +94,13 @@ export async function dispatchScheduledRefresh(scheduledTime, env, {
       if (Number.isSafeInteger(body.workflow_run_id)) runId = body.workflow_run_id;
     } catch { /* Acceptance is still known; correlate by target and timestamp. */ }
   }
-  const result = {event: "dispatch_accepted", ...timing, acceptedUtc: new Date(now()).toISOString(), runId};
-  log(JSON.stringify(result));
+  const result = {event: "dispatch_accepted", mode, ...timing, acceptedUtc: new Date(now()).toISOString(), runId};
+  write("dispatch_accepted", result);
   return result;
 }
 
 export default {
   async scheduled(controller, env) {
-    await dispatchScheduledRefresh(controller.scheduledTime, env);
+    await dispatchScheduledRefresh(controller.scheduledTime, env, {cron: controller.cron});
   }
 };
