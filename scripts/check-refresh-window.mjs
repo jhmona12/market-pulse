@@ -1,6 +1,7 @@
 import { appendFileSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { checkExternalRefresh } from "./refresh/external-schedule.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const schedule = process.env.SCHEDULE || "";
@@ -121,6 +122,36 @@ function writeOutputs(values) {
   }
 }
 
+const externalMode = process.env.EXTERNAL_REFRESH_MODE || "";
+const externalUtc = process.env.EXTERNAL_SCHEDULED_UTC || "";
+const externalKey = process.env.EXTERNAL_TARGET_KEY || "";
+const externalPrimary = process.env.EXTERNAL_REFRESH_PRIMARY === "true";
+
+if (eventName === "workflow_dispatch" && (externalMode || externalUtc || externalKey)) {
+  if (externalMode !== "live" && externalMode !== "probe") {
+    throw new Error("Invalid external refresh mode");
+  }
+  const slot = checkExternalRefresh({timestamp: externalUtc, expectedKey: externalKey, now: actualStart});
+  const reason = externalMode === "probe"
+    ? "external scheduler probe; no data fetched or published"
+    : !externalPrimary
+      ? "external primary is disabled"
+      : ledgerHasTarget(slot.targetKey)
+        ? `${slot.targetKey} already published`
+        : "";
+  writeOutputs({
+    run_refresh: String(!reason),
+    scheduled_utc: slot.scheduledUtc,
+    scheduled_pacific: slot.scheduledPacific,
+    actual_start_utc: actualStart.toISOString(),
+    schedule_delay_minutes: Math.round((actualStart.getTime() - Date.parse(slot.scheduledUtc)) / 60000),
+    refresh_target_key: slot.targetKey,
+    refresh_target_window: slot.window,
+    skip_reason: reason
+  });
+  process.exit(0);
+}
+
 // Push events are limited by the workflow to model-release manifests, not snapshots.
 if (eventName === "workflow_dispatch" || eventName === "push") {
   writeOutputs({
@@ -172,14 +203,17 @@ if (scheduledUtc.getTime() - actualStart.getTime() > 60 * 60 * 1000) {
 const targetWindow = targetWindowForHour(scheduledHour);
 const targetKey = targetWindow === "off_window" ? "" : `${localDateKey(scheduledLocal)}-${targetWindow}`;
 const alreadyRefreshed = targetKey ? ledgerHasTarget(targetKey) : false;
-const shouldRun = targetWindow !== "off_window" && !alreadyRefreshed;
+const replacedPrimary = externalPrimary && scheduledMinute === 17;
+const shouldRun = targetWindow !== "off_window" && !alreadyRefreshed && !replacedPrimary;
 const delayMinutes = Math.round((actualStart.getTime() - scheduledUtc.getTime()) / 60000);
 const scheduledPacific = `${localDateKey(scheduledLocal)}T${two(scheduledHour)}:${two(scheduledMinute)}:00[${timezone}]`;
 const skipReason = targetWindow === "off_window"
   ? "scheduled slot is outside the Pacific refresh windows"
-  : alreadyRefreshed
-    ? `${targetWindow} refresh already succeeded for ${localDateKey(scheduledLocal)}`
-    : "";
+  : replacedPrimary
+    ? "external scheduler owns this primary slot; native :47 fallback retained"
+    : alreadyRefreshed
+      ? `${targetWindow} refresh already succeeded for ${localDateKey(scheduledLocal)}`
+      : "";
 
 writeOutputs({
   run_refresh: shouldRun ? "true" : "false",
