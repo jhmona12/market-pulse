@@ -42,16 +42,6 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  # Probes and disabled primary attempts must not displace a pending Pages run.
-  group: >-
-    ${{ (
-      (github.event_name == 'workflow_dispatch' && inputs.scheduler_mode == 'probe') ||
-      (github.event_name == 'workflow_dispatch' && inputs.scheduler_mode == 'live' && vars.EXTERNAL_REFRESH_PRIMARY != 'true') ||
-      (github.event_name == 'schedule' && startsWith(github.event.schedule, '17 ') && vars.EXTERNAL_REFRESH_PRIMARY == 'true')
-    ) && format('refresh-scheduler-nonpublish-{0}', github.run_id) || 'pages' }}
-  cancel-in-progress: false
-
 jobs:
   scheduler_probe:
     if: github.event_name == 'workflow_dispatch' && inputs.scheduler_mode == 'probe'
@@ -68,7 +58,16 @@ jobs:
         shell: bash
         run: node scripts/check-refresh-window.mjs | tee -a "$GITHUB_STEP_SUMMARY"
   refresh:
-    if: github.event_name != 'workflow_dispatch' || inputs.scheduler_mode != 'probe'
+    # Only publication-capable jobs may enter the shared Pages queue.
+    if: >-
+      ${{ !(
+        (github.event_name == 'workflow_dispatch' && inputs.scheduler_mode == 'probe') ||
+        (github.event_name == 'workflow_dispatch' && inputs.scheduler_mode == 'live' && vars.EXTERNAL_REFRESH_PRIMARY != 'true') ||
+        (github.event_name == 'schedule' && startsWith(github.event.schedule, '17 ') && vars.EXTERNAL_REFRESH_PRIMARY == 'true')
+      ) }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url || steps.failure_deployment.outputs.page_url }}
