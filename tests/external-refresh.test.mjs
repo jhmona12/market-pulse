@@ -103,3 +103,30 @@ test("worker skips inactive or expired events and does not blindly retry an unsu
   await assert.rejects(dispatchScheduledRefresh(instant, env, opts), /HTTP 403/);
   assert.equal(count, 1);
 });
+
+test("ad-hoc slots are valid only for an isolated probe and never receive a refresh key", () => {
+  const at = "2026-12-10T04:40:00.000Z";
+  const result = gate({GITHUB_EVENT_NAME:"workflow_dispatch", EXTERNAL_REFRESH_PRIMARY:"true",
+    EXTERNAL_REFRESH_MODE:"probe", EXTERNAL_SCHEDULED_UTC:at, EXTERNAL_TARGET_KEY:"on-demand",
+    ACTUAL_START_UTC_OVERRIDE:"2026-12-10T04:40:03.000Z"});
+  assert.equal(result.status, 0);
+  assert.match(result.stdout, /run_refresh=false/);
+  assert.throws(() => checkExternalRefresh({timestamp:at,expectedKey:"on-demand",mode:"live",now:new Date(at)}));
+});
+
+test("one-off Worker time matches only that exact UTC minute in probe mode", async () => {
+  const at = "2026-12-10T04:40:00.000Z";
+  const instant = Date.parse(at);
+  const fake = {SCHEDULER_MODE:"probe", ON_DEMAND_PROBE_UTC:at, GITHUB_DISPATCH_TOKEN:"fake"};
+  let calls = 0;
+  const opts = {now:() => instant + 1000,log:()=>{},fetchImpl:async (_url, request)=>{
+    calls++;
+    assert.deepEqual(JSON.parse(request.body).inputs,{scheduler_mode:"probe",scheduled_utc:at,target_key:"on-demand"});
+    return new Response(null,{status:204});
+  }};
+  await dispatchScheduledRefresh(instant-60000,fake,opts);
+  await dispatchScheduledRefresh(instant,{...fake,SCHEDULER_MODE:"live"},opts);
+  assert.equal(calls,0);
+  await dispatchScheduledRefresh(instant,fake,opts);
+  assert.equal(calls,1);
+});

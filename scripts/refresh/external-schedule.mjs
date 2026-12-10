@@ -6,11 +6,16 @@ const pacific = new Intl.DateTimeFormat("en-US", {
   day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
 });
 
-export function externalRefreshSlot(timestamp) {
+function readUtcMinute(timestamp) {
   if (typeof timestamp !== "string" ||
       !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:00\.000Z$/.test(timestamp)) return null;
   const date = new Date(timestamp);
-  if (!Number.isFinite(date.getTime()) || date.toISOString() !== timestamp) return null;
+  return Number.isFinite(date.getTime()) && date.toISOString() === timestamp ? date : null;
+}
+
+export function externalRefreshSlot(timestamp) {
+  const date = readUtcMinute(timestamp);
+  if (!date) return null;
   const {year, month, day, hour, minute} = Object.fromEntries(
     pacific.formatToParts(date).map(({type, value}) => [type, value]));
   const window = {"05": "morning", "16": "evening"}[hour];
@@ -24,8 +29,18 @@ export function externalRefreshSlot(timestamp) {
   };
 }
 
-export function checkExternalRefresh({timestamp, expectedKey, now = new Date()}) {
-  const slot = externalRefreshSlot(timestamp);
+export function onDemandProbeSlot(timestamp) {
+  return readUtcMinute(timestamp) ? {
+    scheduledUtc: timestamp,
+    scheduledPacific: "",
+    targetKey: "on-demand",
+    window: "probe"
+  } : null;
+}
+
+export function checkExternalRefresh({timestamp, expectedKey, mode, now = new Date()}) {
+  const slot = mode === "probe" && expectedKey === "on-demand"
+    ? onDemandProbeSlot(timestamp) : externalRefreshSlot(timestamp);
   const age = slot ? now.getTime() - Date.parse(slot.scheduledUtc) : NaN;
   if (!slot || slot.targetKey !== expectedKey) throw new Error("Invalid external refresh slot or target key");
   // Do not replay a stale dispatch long after the cutoff, or accept a future slot.

@@ -1,4 +1,4 @@
-import { externalRefreshSlot } from "../../scripts/refresh/external-schedule.mjs";
+import { externalRefreshSlot, onDemandProbeSlot } from "../../scripts/refresh/external-schedule.mjs";
 
 const endpoint = "https://api.github.com/repos/jhmona12/market-pulse/actions/workflows/refresh-data.yml/dispatches";
 
@@ -9,7 +9,10 @@ export async function dispatchScheduledRefresh(scheduledTime, env, {
     throw new Error("Invalid scheduler event time");
   }
   const scheduledUtc = new Date(scheduledTime).toISOString();
-  const slot = externalRefreshSlot(scheduledUtc);
+  const mode = env.SCHEDULER_MODE ?? "probe";
+  // An optional, exact UTC minute permits a one-off probe only, never live.
+  const slot = mode === "probe" && env.ON_DEMAND_PROBE_UTC === scheduledUtc
+    ? onDemandProbeSlot(scheduledUtc) : externalRefreshSlot(scheduledUtc);
   // Both DST offsets are scheduled in UTC; exactly one per local window matches.
   if (!slot) return {skipped: "outside Pacific primary slots"};
   const sentAt = now();
@@ -17,7 +20,6 @@ export async function dispatchScheduledRefresh(scheduledTime, env, {
     log(JSON.stringify({event: "expired", targetKey: slot.targetKey, scheduledUtc}));
     return {skipped: "outside dispatch window; native fallback retained"};
   }
-  const mode = env.SCHEDULER_MODE ?? "probe";
   if (mode !== "probe" && mode !== "live") throw new Error("Invalid SCHEDULER_MODE");
   if (!env.GITHUB_DISPATCH_TOKEN) throw new Error("Missing Cloudflare GitHub dispatch secret");
   const timing = { targetKey: slot.targetKey, mode, scheduledUtc, dispatchUtc: new Date(sentAt).toISOString() };
