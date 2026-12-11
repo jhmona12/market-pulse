@@ -125,7 +125,7 @@ function writeOutputs(values) {
 const externalMode = process.env.EXTERNAL_REFRESH_MODE || "";
 const externalUtc = process.env.EXTERNAL_SCHEDULED_UTC || "";
 const externalKey = process.env.EXTERNAL_TARGET_KEY || "";
-const externalPrimary = process.env.EXTERNAL_REFRESH_PRIMARY === "true";
+const pilotTarget = process.env.EXTERNAL_REFRESH_PILOT_TARGET || "";
 
 if (eventName === "workflow_dispatch" && (externalMode || externalUtc || externalKey)) {
   if (externalMode !== "live" && externalMode !== "probe") {
@@ -134,13 +134,14 @@ if (eventName === "workflow_dispatch" && (externalMode || externalUtc || externa
   const slot = checkExternalRefresh({timestamp: externalUtc, expectedKey: externalKey, mode: externalMode, now: actualStart});
   const reason = externalMode === "probe"
     ? "external scheduler probe; no data fetched or published"
-    : !externalPrimary
-      ? "external primary is disabled"
+    : slot.targetKey !== pilotTarget
+      ? "external live refresh is disabled for this target"
       : ledgerHasTarget(slot.targetKey)
         ? `${slot.targetKey} already published`
         : "";
   writeOutputs({
     run_refresh: String(!reason),
+    pilot_slot: String(externalMode === "live" && slot.targetKey === pilotTarget),
     scheduled_utc: slot.scheduledUtc,
     scheduled_pacific: slot.scheduledPacific,
     actual_start_utc: actualStart.toISOString(),
@@ -203,7 +204,8 @@ if (scheduledUtc.getTime() - actualStart.getTime() > 60 * 60 * 1000) {
 const targetWindow = targetWindowForHour(scheduledHour);
 const targetKey = targetWindow === "off_window" ? "" : `${localDateKey(scheduledLocal)}-${targetWindow}`;
 const alreadyRefreshed = targetKey ? ledgerHasTarget(targetKey) : false;
-const replacedPrimary = externalPrimary && scheduledMinute === 17;
+const pilotSlot = Boolean(targetKey && targetKey === pilotTarget);
+const replacedPrimary = pilotSlot && scheduledMinute === 17;
 const shouldRun = targetWindow !== "off_window" && !alreadyRefreshed && !replacedPrimary;
 const delayMinutes = Math.round((actualStart.getTime() - scheduledUtc.getTime()) / 60000);
 const scheduledPacific = `${localDateKey(scheduledLocal)}T${two(scheduledHour)}:${two(scheduledMinute)}:00[${timezone}]`;
@@ -217,6 +219,7 @@ const skipReason = targetWindow === "off_window"
 
 writeOutputs({
   run_refresh: shouldRun ? "true" : "false",
+  pilot_slot: String(pilotSlot),
   scheduled_utc: scheduledUtc.toISOString(),
   scheduled_pacific: scheduledPacific,
   actual_start_utc: actualStart.toISOString(),

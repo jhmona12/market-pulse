@@ -58,12 +58,11 @@ jobs:
         shell: bash
         run: node scripts/check-refresh-window.mjs | tee -a "$GITHUB_STEP_SUMMARY"
   refresh:
-    # Only publication-capable jobs may enter the shared Pages queue.
+    # Branch/test dispatches may never take the live publishing path.
     if: >-
-      ${{ !(
+      ${{ github.ref == 'refs/heads/main' && !(
         (github.event_name == 'workflow_dispatch' && inputs.scheduler_mode == 'probe') ||
-        (github.event_name == 'workflow_dispatch' && inputs.scheduler_mode == 'live' && vars.EXTERNAL_REFRESH_PRIMARY != 'true') ||
-        (github.event_name == 'schedule' && startsWith(github.event.schedule, '17 ') && vars.EXTERNAL_REFRESH_PRIMARY == 'true')
+        (github.event_name == 'workflow_dispatch' && inputs.scheduler_mode == 'live' && inputs.target_key != vars.EXTERNAL_REFRESH_PILOT_TARGET)
       ) }}
     concurrency:
       group: pages
@@ -83,7 +82,7 @@ jobs:
         id: pacific_time
         env:
           SCHEDULE: ${{ github.event.schedule }}
-          EXTERNAL_REFRESH_PRIMARY: ${{ vars.EXTERNAL_REFRESH_PRIMARY }}
+          EXTERNAL_REFRESH_PILOT_TARGET: ${{ vars.EXTERNAL_REFRESH_PILOT_TARGET }}
           EXTERNAL_REFRESH_MODE: ${{ inputs.scheduler_mode }}
           EXTERNAL_SCHEDULED_UTC: ${{ inputs.scheduled_utc }}
           EXTERNAL_TARGET_KEY: ${{ inputs.target_key }}
@@ -101,30 +100,37 @@ jobs:
             echo "- Reason: \`${{ steps.pacific_time.outputs.skip_reason || 'not in active refresh window' }}\`"
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Reconcile prior pilot publish intent
+        id: pilot_guard
+        if: steps.pacific_time.outputs.run_refresh == 'true' && steps.pacific_time.outputs.pilot_slot == 'true'
+        env:
+          PILOT_TARGET_KEY: ${{ steps.pacific_time.outputs.refresh_target_key }}
+        run: node scripts/refresh/pilot-publish-intent.mjs check
+
       - name: Set up Node
-        if: steps.pacific_time.outputs.run_refresh == 'true'
+        if: steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true'
         uses: actions/setup-node@v4
         with:
           node-version: "24"
 
       - name: Set up Python
-        if: steps.pacific_time.outputs.run_refresh == 'true'
+        if: steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
       - name: Install model scoring dependencies
-        if: steps.pacific_time.outputs.run_refresh == 'true'
+        if: steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true'
         run: python -m pip install -r scripts/modeling/requirements.txt
 
       - name: Run unit tests before refresh
-        if: steps.pacific_time.outputs.run_refresh == 'true'
+        if: steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true'
         run: |
           node --test tests/*.test.mjs
           python -m unittest discover -s tests -p 'test_*.py'
 
       - name: Restore runtime cache
-        if: steps.pacific_time.outputs.run_refresh == 'true'
+        if: steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true'
         uses: actions/cache/restore@v4
         with:
           path: data/cache
@@ -133,16 +139,16 @@ jobs:
             market-pulse-runtime-cache-${{ github.ref_name }}-
 
       - name: Prepare runtime cache directory
-        if: steps.pacific_time.outputs.run_refresh == 'true'
+        if: steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true'
         run: mkdir -p data/cache
 
       - name: Update macro calendar
-        if: steps.pacific_time.outputs.run_refresh == 'true'
+        if: steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true'
         run: npm run refresh:calendar
 
       - name: Score tactical and long-horizon models
         id: score_models
-        if: steps.pacific_time.outputs.run_refresh == 'true'
+        if: steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true'
         continue-on-error: true
         timeout-minutes: 35
         env:
@@ -155,7 +161,7 @@ jobs:
         run: node scripts/refresh/run-model-scoring.mjs
 
       - name: Retain price readiness diagnostics
-        if: always() && steps.pacific_time.outputs.run_refresh == 'true'
+        if: always() && steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true'
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
@@ -165,7 +171,7 @@ jobs:
           retention-days: 14
 
       - name: Stop if model scoring failed
-        if: steps.pacific_time.outputs.run_refresh == 'true' && steps.score_models.outcome != 'success'
+        if: steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true' && steps.score_models.outcome != 'success'
         run: |
           echo "Model scoring failed; preserving the last good dashboard snapshot."
           echo "14D scorer outcome: ${{ steps.score_models.outputs.tactical_outcome || 'failure' }}"
@@ -175,7 +181,7 @@ jobs:
           exit 1
 
       - name: Refresh and verify snapshot
-        if: steps.pacific_time.outputs.run_refresh == 'true'
+        if: steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true'
         timeout-minutes: 45
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -190,7 +196,7 @@ jobs:
         run: node scripts/refresh/run-snapshot-refresh.mjs
 
       - name: Write successful refresh status
-        if: success() && steps.pacific_time.outputs.run_refresh == 'true'
+        if: success() && steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true'
         env:
           MODEL_SCORING_OUTCOME: ${{ steps.score_models.outputs.tactical_outcome }}
           LONG_HORIZON_SCORING_OUTCOME: ${{ steps.score_models.outputs.strategic_outcome }}
@@ -199,7 +205,7 @@ jobs:
 
       - name: Check remote branch before publish
         id: publish_guard
-        if: success() && steps.pacific_time.outputs.run_refresh == 'true'
+        if: success() && steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true'
         run: |
           git fetch origin "$GITHUB_REF_NAME"
           remote_sha="$(git rev-parse "origin/$GITHUB_REF_NAME")"
@@ -212,7 +218,7 @@ jobs:
           echo "remote_changed=false" >> "$GITHUB_OUTPUT"
 
       - name: Save runtime cache
-        if: always() && steps.pacific_time.outputs.run_refresh == 'true' && steps.score_models.outcome == 'success'
+        if: always() && steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true' && steps.score_models.outcome == 'success'
         continue-on-error: true
         uses: actions/cache/save@v4
         with:
@@ -220,7 +226,7 @@ jobs:
           key: market-pulse-runtime-cache-${{ github.ref_name }}-${{ github.run_id }}
 
       - name: Prepare static site
-        if: success() && steps.pacific_time.outputs.run_refresh == 'true' && steps.publish_guard.outputs.remote_changed != 'true'
+        if: success() && steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true' && steps.publish_guard.outputs.remote_changed != 'true'
         run: |
           mkdir -p public/data public/config public/src
           cp index.html styles.css app.js public/
@@ -237,38 +243,44 @@ jobs:
           cp config/runtime.json public/config/runtime.json
 
       - name: Configure Pages
-        if: success() && steps.pacific_time.outputs.run_refresh == 'true' && steps.publish_guard.outputs.remote_changed != 'true'
+        if: success() && steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true' && steps.publish_guard.outputs.remote_changed != 'true'
         uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
-        if: success() && steps.pacific_time.outputs.run_refresh == 'true' && steps.publish_guard.outputs.remote_changed != 'true'
+        if: success() && steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true' && steps.publish_guard.outputs.remote_changed != 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: public
 
+      - name: Reserve the pilot target before deploying
+        if: success() && steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true' && steps.pacific_time.outputs.pilot_slot == 'true' && steps.publish_guard.outputs.remote_changed != 'true'
+        env:
+          PILOT_TARGET_KEY: ${{ steps.pacific_time.outputs.refresh_target_key }}
+        run: node scripts/refresh/pilot-publish-intent.mjs claim
+
       - name: Deploy Pages
-        if: success() && steps.pacific_time.outputs.run_refresh == 'true' && steps.publish_guard.outputs.remote_changed != 'true'
+        if: success() && steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true' && steps.publish_guard.outputs.remote_changed != 'true'
         id: deployment
         continue-on-error: true
         uses: actions/deploy-pages@v4
 
       - name: Pause before deploy retry
-        if: success() && steps.pacific_time.outputs.run_refresh == 'true' && steps.publish_guard.outputs.remote_changed != 'true' && steps.deployment.outcome != 'success'
+        if: success() && steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true' && steps.publish_guard.outputs.remote_changed != 'true' && steps.deployment.outcome != 'success' && steps.pacific_time.outputs.pilot_slot != 'true'
         run: sleep 30
 
       - name: Retry Deploy Pages
-        if: success() && steps.pacific_time.outputs.run_refresh == 'true' && steps.publish_guard.outputs.remote_changed != 'true' && steps.deployment.outcome != 'success'
+        if: success() && steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true' && steps.publish_guard.outputs.remote_changed != 'true' && steps.deployment.outcome != 'success' && steps.pacific_time.outputs.pilot_slot != 'true'
         id: deployment_retry
         uses: actions/deploy-pages@v4
 
       - name: Stop if Pages deploy failed
-        if: steps.pacific_time.outputs.run_refresh == 'true' && steps.publish_guard.outputs.remote_changed != 'true' && steps.deployment.outcome != 'success' && steps.deployment_retry.outcome != 'success'
+        if: steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true' && steps.publish_guard.outputs.remote_changed != 'true' && steps.deployment.outcome != 'success' && steps.deployment_retry.outcome != 'success'
         run: |
           echo "GitHub Pages deployment failed after retry."
           exit 1
 
       - name: Probe live Pages status
-        if: success() && steps.pacific_time.outputs.run_refresh == 'true' && steps.publish_guard.outputs.remote_changed != 'true' && (steps.deployment.outcome == 'success' || steps.deployment_retry.outcome == 'success')
+        if: success() && steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true' && steps.publish_guard.outputs.remote_changed != 'true' && (steps.deployment.outcome == 'success' || steps.deployment_retry.outcome == 'success')
         id: live_pages
         timeout-minutes: 15
         env:
@@ -280,7 +292,7 @@ jobs:
         run: node scripts/refresh/confirm-live-pages.mjs
 
       - name: Record confirmed publish in refresh ledger
-        if: success() && steps.live_pages.outputs.live_confirmed == 'true' && steps.pacific_time.outputs.run_refresh == 'true' && steps.publish_guard.outputs.remote_changed != 'true' && (steps.deployment.outcome == 'success' || steps.deployment_retry.outcome == 'success')
+        if: success() && steps.live_pages.outputs.live_confirmed == 'true' && steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true' && steps.publish_guard.outputs.remote_changed != 'true' && (steps.deployment.outcome == 'success' || steps.deployment_retry.outcome == 'success')
         env:
           MODEL_SCORING_OUTCOME: ${{ steps.score_models.outputs.tactical_outcome }}
           LONG_HORIZON_SCORING_OUTCOME: ${{ steps.score_models.outputs.strategic_outcome }}
@@ -290,7 +302,7 @@ jobs:
 
       - name: Commit published refresh outputs
         id: commit_success_outputs
-        if: success() && steps.pacific_time.outputs.run_refresh == 'true' && steps.publish_guard.outputs.remote_changed != 'true' && (steps.deployment.outcome == 'success' || steps.deployment_retry.outcome == 'success')
+        if: success() && steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true' && steps.publish_guard.outputs.remote_changed != 'true' && (steps.deployment.outcome == 'success' || steps.deployment_retry.outcome == 'success')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -313,7 +325,7 @@ jobs:
 
       - name: Restore last verified dashboard artifacts after failure
         id: failure_recovery
-        if: failure() && steps.pacific_time.outputs.run_refresh == 'true'
+        if: failure() && steps.pacific_time.outputs.run_refresh == 'true' && steps.pacific_time.outputs.pilot_slot != 'true'
         env:
           LIVE_PAGES_CONFIRMED: ${{ steps.live_pages.outputs.live_confirmed }}
         run: node scripts/refresh/recover-dashboard.mjs

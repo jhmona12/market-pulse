@@ -7,6 +7,7 @@ import { spawnSync } from "node:child_process";
 import { externalRefreshSlot, checkExternalRefresh } from "../scripts/refresh/external-schedule.mjs";
 import { dispatchScheduledRefresh } from "../infra/refresh-scheduler/worker.mjs";
 
+const primaryCron = "17 0,12,13,23 * * *";
 const winter = "2026-12-10T13:17:00.000Z";
 const cases = [
   [winter, "2026-12-10-morning"],
@@ -50,17 +51,19 @@ function gate(env, ledger) {
 
 test("pilot flag hands off only primary slots; existing fallback and ordinary manual runs remain", () => {
   assert.match(gate({GITHUB_EVENT_NAME: "schedule", SCHEDULE: "17 5 * * *"}).stdout, /run_refresh=true/);
-  const enabled = {GITHUB_EVENT_NAME: "schedule", EXTERNAL_REFRESH_PRIMARY: "true"};
+  const enabled = {GITHUB_EVENT_NAME: "schedule", EXTERNAL_REFRESH_PILOT_TARGET: cases[0][1]};
   assert.match(gate({...enabled, SCHEDULE: "17 5 * * *"}).stdout, /run_refresh=false/);
   assert.match(gate({...enabled, SCHEDULE: "47 5 * * *"}).stdout, /run_refresh=true/);
+  assert.match(gate({...enabled, SCHEDULE: "17 5 * * *", ACTUAL_START_UTC_OVERRIDE:"2026-12-11T13:50:00Z"}).stdout, /run_refresh=true/);
+  assert.match(gate({...enabled, SCHEDULE: "47 5 * * *"}).stdout, /pilot_slot=true/);
   assert.match(gate({...enabled, GITHUB_EVENT_NAME: "workflow_dispatch"}).stdout, /refresh_target_key=manual/);
 });
 
 test("probe and disabled live never publish; enabled live credits exactly the scheduled ledger key", () => {
-  const args = {GITHUB_EVENT_NAME: "workflow_dispatch", EXTERNAL_REFRESH_PRIMARY: "true",
+  const args = {GITHUB_EVENT_NAME: "workflow_dispatch", EXTERNAL_REFRESH_PILOT_TARGET: cases[0][1],
     EXTERNAL_SCHEDULED_UTC: winter, EXTERNAL_TARGET_KEY: cases[0][1]};
   assert.match(gate({...args, EXTERNAL_REFRESH_MODE:"probe"}).stdout, /run_refresh=false/);
-  assert.match(gate({...args, EXTERNAL_REFRESH_MODE:"live", EXTERNAL_REFRESH_PRIMARY:"false"}).stdout, /disabled/);
+  assert.match(gate({...args, EXTERNAL_REFRESH_MODE:"live", EXTERNAL_REFRESH_PILOT_TARGET:""}).stdout, /disabled/);
   const live = {...args, EXTERNAL_REFRESH_MODE:"live"};
   const output = gate(live);
   assert.equal(output.status, 0);
@@ -78,13 +81,13 @@ test("worker authenticates one fixed dispatch, defaulting to a probe, and captur
   const fetchImpl = async (url, request) => {
     assert.match(url, /api\.github\.com\/repos\/jhmona12\/market-pulse\/actions\/workflows\/refresh-data\.yml\/dispatches$/);
     assert.equal(request.headers.Authorization, "Bearer fake-test-token");
-    assert.equal(request.redirect, "error");
+    assert.equal(request.redirect, "manual");
     assert.deepEqual(JSON.parse(request.body), {ref:"main", inputs:{
       scheduler_mode:"probe", scheduled_utc:winter, target_key:cases[0][1]}});
     return new Response('{"workflow_run_id":123}', {status:200});
   };
   const result = await dispatchScheduledRefresh(instant, {GITHUB_DISPATCH_TOKEN:"fake-test-token"},
-    {fetchImpl, now: () => instant + 1000, log: (s) => logs.push(s)});
+    {cron: primaryCron, fetchImpl, now: () => instant + 1000, log: (s) => logs.push(s)});
   assert.equal(result.runId, 123);
   assert.equal(result.mode, "probe");
   assert.ok(!logs.join(" ").includes("fake-test-token"));
@@ -93,10 +96,10 @@ test("worker authenticates one fixed dispatch, defaulting to a probe, and captur
 test("worker skips inactive or expired events and does not blindly retry an unsuccessful POST", async () => {
   const instant = Date.parse(winter);
   let count = 0;
-  const opts = {fetchImpl: async () => {
+  const opts = {cron: primaryCron, fetchImpl: async () => {
     count++; return new Response("do not log upstream bodies", {status:403});
   }, log: () => {}, now: () => instant + 1000};
-  const env = {GITHUB_DISPATCH_TOKEN:"fake-test-token", SCHEDULER_MODE:"live"};
+  const env = {GITHUB_DISPATCH_TOKEN:"fake-test-token", SCHEDULER_MODE:"live", LIVE_PILOT_TARGET:cases[0][1]};
   assert.equal((await dispatchScheduledRefresh(instant - 3600000, env, opts)).skipped, "outside Pacific primary slots");
   assert.match((await dispatchScheduledRefresh(instant, env, {...opts, now: () => instant + 1800000})).skipped, /fallback/);
   assert.equal(count, 0);
@@ -106,7 +109,7 @@ test("worker skips inactive or expired events and does not blindly retry an unsu
 
 test("ad-hoc slots are valid only for an isolated probe and never receive a refresh key", () => {
   const at = "2026-12-10T04:40:00.000Z";
-  const result = gate({GITHUB_EVENT_NAME:"workflow_dispatch", EXTERNAL_REFRESH_PRIMARY:"true",
+  const result = gate({GITHUB_EVENT_NAME:"workflow_dispatch", EXTERNAL_REFRESH_PILOT_TARGET:cases[0][1],
     EXTERNAL_REFRESH_MODE:"probe", EXTERNAL_SCHEDULED_UTC:at, EXTERNAL_TARGET_KEY:"on-demand",
     ACTUAL_START_UTC_OVERRIDE:"2026-12-10T04:40:03.000Z"});
   assert.equal(result.status, 0);
@@ -114,12 +117,12 @@ test("ad-hoc slots are valid only for an isolated probe and never receive a refr
   assert.throws(() => checkExternalRefresh({timestamp:at,expectedKey:"on-demand",mode:"live",now:new Date(at)}));
 });
 
-test("one-off Worker time matches only that exact UTC minute in probe mode", async () => {
+test("one-off Worker accepts its dedicated cron only in the configured UTC minute and probe mode", async () => {
   const at = "2026-12-10T04:40:00.000Z";
   const instant = Date.parse(at);
   const fake = {SCHEDULER_MODE:"probe", ON_DEMAND_PROBE_UTC:at, GITHUB_DISPATCH_TOKEN:"fake"};
   let calls = 0;
-  const opts = {now:() => instant + 1000,log:()=>{},fetchImpl:async (_url, request)=>{
+  const opts = {cron: "40 4 10 12 *", now:() => instant + 1000,log:()=>{},fetchImpl:async (_url, request)=>{
     calls++;
     assert.deepEqual(JSON.parse(request.body).inputs,{scheduler_mode:"probe",scheduled_utc:at,target_key:"on-demand"});
     return new Response(null,{status:204});
@@ -127,6 +130,77 @@ test("one-off Worker time matches only that exact UTC minute in probe mode", asy
   await dispatchScheduledRefresh(instant-60000,fake,opts);
   await dispatchScheduledRefresh(instant,{...fake,SCHEDULER_MODE:"live"},opts);
   assert.equal(calls,0);
-  await dispatchScheduledRefresh(instant,fake,opts);
+  await dispatchScheduledRefresh(instant, fake, {...opts, cron: primaryCron});
+  await dispatchScheduledRefresh(instant + 60_000, fake, opts);
+  await dispatchScheduledRefresh(instant + 999, fake, opts);
   assert.equal(calls,1);
+});
+
+
+test("ordinary cron dispatches its canonical scheduled minute despite provider timestamp jitter", async () => {
+  const instant = Date.parse(winter);
+  const events = [];
+  const token = "secret-for-test";
+  const opts = {cron: primaryCron, now: () => instant + 60_500,
+    log: (line) => events.push(JSON.parse(line)), fetchImpl: async (_url, req) => {
+      assert.equal(JSON.parse(req.body).inputs.scheduled_utc, winter);
+      return new Response('{"workflow_run_id":987}', {status: 200});
+    }};
+  const out = await dispatchScheduledRefresh(instant + 999, {GITHUB_DISPATCH_TOKEN: token}, opts);
+  assert.equal(out.runId, 987);
+  assert.deepEqual(events.map(x => x.event), ["cron_enter", "dispatch_start", "dispatch_accepted"]);
+  assert.equal(events[0].rawScheduledMs, instant + 999);
+  assert.equal(events[1].scheduledUtc, winter);
+  assert.ok(!JSON.stringify(events).includes(token));
+});
+
+test("worker reports deliberate skips, missing secrets, and transport errors distinctly", async () => {
+  const instant = Date.parse(winter);
+  const events = [];
+  const opts = {cron: primaryCron, now: () => instant + 1000,
+    log: (line) => events.push(JSON.parse(line)), fetchImpl: async () => { throw new Error("test timeout"); }};
+  await dispatchScheduledRefresh(instant - 3600000, {}, opts);
+  assert.equal(events.at(-1).event, "dispatch_skipped");
+  await assert.rejects(dispatchScheduledRefresh(instant, {}, opts), /Missing/);
+  assert.equal(events.at(-1).event, "missing_github_secret");
+  await assert.rejects(dispatchScheduledRefresh(instant, {GITHUB_DISPATCH_TOKEN:"fake"}, opts), /timeout/);
+  assert.equal(events.at(-1).event, "dispatch_transport_error");
+});
+
+test("worker fails closed on redirects without following or retrying", async () => {
+  const instant = Date.parse(winter);
+  for (const status of [301, 302, 303, 307, 308]) {
+    let sends = 0;
+    const events = [];
+    await assert.rejects(dispatchScheduledRefresh(instant, {GITHUB_DISPATCH_TOKEN: "fake"}, {
+      cron: primaryCron, now: () => instant + 1000,
+      log: (line) => events.push(JSON.parse(line)),
+      fetchImpl: async (url, init) => {
+        assert.equal(new URL(url).origin, "https://api.github.com");
+        assert.equal(init.redirect, "manual");
+        sends++;
+        return new Response(null, {status, headers: {Location: "https://example.invalid/not-github"}});
+      }
+    }), new RegExp("HTTP " + status));
+    assert.equal(sends, 1);
+    assert.equal(events.at(-1).event, "dispatch_rejected");
+    assert.equal(events.at(-1).status, status);
+  }
+});
+
+test("a forgotten live Worker setting cannot publish a second date or window", async () => {
+  const sent = [];
+  for (const [utc] of cases) {
+    const at = Date.parse(utc);
+    await dispatchScheduledRefresh(at, {
+      GITHUB_DISPATCH_TOKEN: "fake", SCHEDULER_MODE: "live", LIVE_PILOT_TARGET: cases[0][1]
+    }, {cron: primaryCron, now: () => at + 1000, log: () => {}, fetchImpl: async (_url, request) => {
+      sent.push(JSON.parse(request.body).inputs);
+      return new Response(null, {status: 204});
+    }});
+  }
+  assert.deepEqual(sent.filter(input => input.scheduler_mode === "live"), [
+    {scheduler_mode: "live", scheduled_utc: winter, target_key: cases[0][1]}
+  ]);
+  assert.equal(sent.filter(input => input.scheduler_mode === "probe").length, cases.length - 1);
 });
