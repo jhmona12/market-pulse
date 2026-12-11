@@ -57,3 +57,17 @@ test("workflow checks and records intent inside shared Pages queue before deploy
   assert.match(workflow.split("name: Restore last verified dashboard artifacts after failure\n")[1].split("\n      - name:")[0], /pilot_guard\.outcome != 'failure'/);
   assert.match(workflow.split("name: Deploy Pages\n")[1].split("\n")[0], /already_live != 'true'/);
 });
+
+test("suppressed native primary is filtered before joining shared Pages concurrency", () => {
+  const workflow = readFileSync(new URL("../.github/workflows/refresh-data.yml", import.meta.url), "utf8");
+  const [preflight, refresh] = workflow.split("  native_primary_preflight:\n")[1].split("\n  refresh:\n");
+  assert.match(preflight, /github\.event_name == 'schedule' && startsWith\(github\.event\.schedule, '17 '\)/);
+  assert.match(preflight, /contents: read/);
+  assert.doesNotMatch(preflight, /^    concurrency:/m);
+  const condition = refresh.split("    concurrency:")[0];
+  assert.match(condition, /needs: native_primary_preflight/);
+  assert.match(condition, /!cancelled\(\)/);
+  assert.match(condition, /needs\.native_primary_preflight\.result == 'skipped'/);
+  assert.match(condition, /needs\.native_primary_preflight\.outputs\.replaced_native_primary == 'false'/);
+  assert.match(refresh, /group: pages[\s\S]*Sync latest default branch[\s\S]*Reconcile prior pilot publish intent/);
+});

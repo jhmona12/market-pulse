@@ -57,10 +57,38 @@ jobs:
           EXTERNAL_TARGET_KEY: ${{ inputs.target_key }}
         shell: bash
         run: node scripts/check-refresh-window.mjs | tee -a "$GITHUB_STEP_SUMMARY"
-  refresh:
-    # Branch/test dispatches may never take the live publishing path.
+  native_primary_preflight:
+    # A native :17 job that will skip must never enter the Pages queue,
+    # where even a no-op can displace an already pending Cloudflare refresh.
     if: >-
-      ${{ github.ref == 'refs/heads/main' && !(
+      ${{ github.event_name == 'schedule' && startsWith(github.event.schedule, '17 ') &&
+          (vars.EXTERNAL_REFRESH_PILOT_TARGET != '' || vars.EXTERNAL_REFRESH_RECURRING == 'true') }}
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    outputs:
+      replaced_native_primary: ${{ steps.ownership.outputs.replaced_native_primary }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decide native primary ownership before entering Pages concurrency
+        id: ownership
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          EXTERNAL_REFRESH_PILOT_TARGET: ${{ vars.EXTERNAL_REFRESH_PILOT_TARGET }}
+          EXTERNAL_REFRESH_RECURRING: ${{ vars.EXTERNAL_REFRESH_RECURRING }}
+          EXTERNAL_REFRESH_RECURRING_FROM: ${{ vars.EXTERNAL_REFRESH_RECURRING_FROM }}
+        shell: bash
+        run: node scripts/check-refresh-window.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+
+  refresh:
+    needs: native_primary_preflight
+    # Cloudflare, :47, and manual events bypass preflight. If the native :17
+    # ownership check fails, reserve the queue for Cloudflare and the :47 fallback.
+    if: >-
+      ${{ !cancelled() && github.ref == 'refs/heads/main' &&
+          (needs.native_primary_preflight.result == 'skipped' ||
+            (needs.native_primary_preflight.result == 'success' &&
+              needs.native_primary_preflight.outputs.replaced_native_primary == 'false')) && !(
         (github.event_name == 'workflow_dispatch' && inputs.scheduler_mode == 'probe') ||
         (github.event_name == 'workflow_dispatch' && inputs.scheduler_mode == 'live' && inputs.target_key != vars.EXTERNAL_REFRESH_PILOT_TARGET && vars.EXTERNAL_REFRESH_RECURRING != 'true')
       ) }}

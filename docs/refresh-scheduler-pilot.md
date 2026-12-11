@@ -63,7 +63,10 @@ because the dispatch was accepted.
    still skip. Leave one-off probe settings untouched.
 3. After confirming the Worker deployment and dates, set GitHub Actions variable
    `EXTERNAL_REFRESH_RECURRING=true`. At or after the date, Cloudflare owns the
-   :17 primary and GitHub :47 is still the fallback. Keep the existing workflow,
+   :17 primary and GitHub :47 is still the fallback. The native :17 ownership
+   preflight is read-only and outside Pages concurrency, so its no-op cannot
+   displace a pending Cloudflare job. A failed preflight leaves :47 available.
+   Ledger and reservation checks still run inside Pages concurrency. Keep the existing workflow,
    scoring, Pages, and cutoff monitor. Record the first morning and evening
    public run IDs and timing; do not silently interpret delayed/absent data as success.
 4. To pause, set GitHub's recurring switch to false first, then return the

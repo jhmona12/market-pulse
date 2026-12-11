@@ -207,10 +207,11 @@ test("a forgotten live Worker setting cannot publish a second date or window", a
 
 test("recurring primary starts on the configured Pacific date and leaves fallback enabled", () => {
   const env = {GITHUB_EVENT_NAME:"schedule", EXTERNAL_REFRESH_RECURRING:"true", EXTERNAL_REFRESH_RECURRING_FROM:"2026-12-11"};
-  assert.match(gate({...env,SCHEDULE:"17 5 * * *"}).stdout, /run_refresh=true/);
+  assert.match(gate({...env,SCHEDULE:"17 5 * * *"}).stdout, /replaced_native_primary=false/);
   const next = {...env,ACTUAL_START_UTC_OVERRIDE:"2026-12-11T13:50:00Z"};
-  assert.match(gate({...next,SCHEDULE:"17 5 * * *"}).stdout, /run_refresh=false/);
+  assert.match(gate({...next,SCHEDULE:"17 5 * * *"}).stdout, /replaced_native_primary=true/);
   assert.match(gate({...next,SCHEDULE:"47 5 * * *"}).stdout, /run_refresh=true/);
+  assert.match(gate({...next,SCHEDULE:"47 5 * * *"}).stdout, /replaced_native_primary=false/);
   const rollback = gate({...next,SCHEDULE:"17 5 * * *",EXTERNAL_REFRESH_RECURRING:"false"}).stdout;
   assert.match(rollback,/run_refresh=true/);
   assert.match(rollback,/protected_slot=false/);

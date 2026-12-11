@@ -231,6 +231,7 @@ const skipReason = targetWindow === "off_window"
 writeOutputs({
   run_refresh: shouldRun ? "true" : "false",
   protected_slot: String(protectedSlot),
+  replaced_native_primary: String(replacedPrimary),
   check_publish_intent: String(checkReservation(targetKey)),
   scheduled_utc: scheduledUtc.toISOString(),
   scheduled_pacific: scheduledPacific,
