@@ -1,4 +1,4 @@
-import { externalRefreshSlot, onDemandProbeSlot } from "../../scripts/refresh/external-schedule.mjs";
+import { externalRefreshSlot, onDemandProbeSlot, recurringTargetEligible } from "../../scripts/refresh/external-schedule.mjs";
 
 const endpoint = "https://api.github.com/repos/jhmona12/market-pulse/actions/workflows/refresh-data.yml/dispatches";
 
@@ -15,7 +15,7 @@ export async function dispatchScheduledRefresh(scheduledTime, env, {
   cron, fetchImpl = fetch, now = Date.now, log = console.log
 } = {}) {
   const configuredMode = env.SCHEDULER_MODE ?? "probe";
-  const validMode = configuredMode === "probe" || configuredMode === "live";
+  const validMode = configuredMode === "probe" || configuredMode === "live" || configuredMode === "recurring";
   const probeConfigured = onDemandProbeSlot(env.ON_DEMAND_PROBE_UTC);
   const cronText = typeof cron === "string" ? cron.trim().replace(/ +/g, " ") : null;
   const context = {build: BUILD, cron: cronText, mode: validMode ? configuredMode : "invalid",
@@ -50,9 +50,11 @@ export async function dispatchScheduledRefresh(scheduledTime, env, {
   } else {
     return skip("unmatched cron or probe minute", {scheduledUtc});
   }
-  // A live setting cannot affect a later target. All other regular slots stay in probe mode.
-  const mode = configuredMode === "live" && env.LIVE_PILOT_TARGET === slot.targetKey
-    ? "live" : "probe";
+  // The exact pilot and the subsequently authorized recurring rollout are separate.
+  const pilotLive = configuredMode === "live" && env.LIVE_PILOT_TARGET === slot.targetKey;
+  const recurringLive = configuredMode === "recurring" &&
+    recurringTargetEligible(slot.targetKey, env.LIVE_RECURRING_FROM);
+  const mode = pilotLive || recurringLive ? "live" : "probe";
   const sentAt = now();
   if (sentAt < slotMs || sentAt - slotMs > 29 * MINUTE_MS) {
     return skip("outside dispatch window; native fallback retained", {targetKey: slot.targetKey, scheduledUtc});

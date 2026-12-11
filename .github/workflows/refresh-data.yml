@@ -62,7 +62,7 @@ jobs:
     if: >-
       ${{ github.ref == 'refs/heads/main' && !(
         (github.event_name == 'workflow_dispatch' && inputs.scheduler_mode == 'probe') ||
-        (github.event_name == 'workflow_dispatch' && inputs.scheduler_mode == 'live' && inputs.target_key != vars.EXTERNAL_REFRESH_PILOT_TARGET)
+        (github.event_name == 'workflow_dispatch' && inputs.scheduler_mode == 'live' && inputs.target_key != vars.EXTERNAL_REFRESH_PILOT_TARGET && vars.EXTERNAL_REFRESH_RECURRING != 'true')
       ) }}
     concurrency:
       group: pages
@@ -83,6 +83,8 @@ jobs:
         env:
           SCHEDULE: ${{ github.event.schedule }}
           EXTERNAL_REFRESH_PILOT_TARGET: ${{ vars.EXTERNAL_REFRESH_PILOT_TARGET }}
+          EXTERNAL_REFRESH_RECURRING: ${{ vars.EXTERNAL_REFRESH_RECURRING }}
+          EXTERNAL_REFRESH_RECURRING_FROM: ${{ vars.EXTERNAL_REFRESH_RECURRING_FROM }}
           EXTERNAL_REFRESH_MODE: ${{ inputs.scheduler_mode }}
           EXTERNAL_SCHEDULED_UTC: ${{ inputs.scheduled_utc }}
           EXTERNAL_TARGET_KEY: ${{ inputs.target_key }}
@@ -102,7 +104,7 @@ jobs:
 
       - name: Reconcile prior pilot publish intent
         id: pilot_guard
-        if: steps.pacific_time.outputs.run_refresh == 'true' && steps.pacific_time.outputs.pilot_slot == 'true'
+        if: steps.pacific_time.outputs.run_refresh == 'true' && steps.pacific_time.outputs.check_publish_intent == 'true'
         env:
           PILOT_TARGET_KEY: ${{ steps.pacific_time.outputs.refresh_target_key }}
         run: node scripts/refresh/pilot-publish-intent.mjs check
@@ -253,7 +255,7 @@ jobs:
           path: public
 
       - name: Reserve the pilot target before deploying
-        if: success() && steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true' && steps.pacific_time.outputs.pilot_slot == 'true' && steps.publish_guard.outputs.remote_changed != 'true'
+        if: success() && steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true' && steps.pacific_time.outputs.protected_slot == 'true' && steps.publish_guard.outputs.remote_changed != 'true'
         env:
           PILOT_TARGET_KEY: ${{ steps.pacific_time.outputs.refresh_target_key }}
         run: node scripts/refresh/pilot-publish-intent.mjs claim
@@ -265,11 +267,11 @@ jobs:
         uses: actions/deploy-pages@v4
 
       - name: Pause before deploy retry
-        if: success() && steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true' && steps.publish_guard.outputs.remote_changed != 'true' && steps.deployment.outcome != 'success' && steps.pacific_time.outputs.pilot_slot != 'true'
+        if: success() && steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true' && steps.publish_guard.outputs.remote_changed != 'true' && steps.deployment.outcome != 'success' && steps.pacific_time.outputs.protected_slot != 'true'
         run: sleep 30
 
       - name: Retry Deploy Pages
-        if: success() && steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true' && steps.publish_guard.outputs.remote_changed != 'true' && steps.deployment.outcome != 'success' && steps.pacific_time.outputs.pilot_slot != 'true'
+        if: success() && steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true' && steps.publish_guard.outputs.remote_changed != 'true' && steps.deployment.outcome != 'success' && steps.pacific_time.outputs.protected_slot != 'true'
         id: deployment_retry
         uses: actions/deploy-pages@v4
 
@@ -325,7 +327,7 @@ jobs:
 
       - name: Restore last verified dashboard artifacts after failure
         id: failure_recovery
-        if: failure() && steps.pacific_time.outputs.run_refresh == 'true' && steps.pacific_time.outputs.pilot_slot != 'true'
+        if: failure() && steps.pacific_time.outputs.run_refresh == 'true' && steps.pacific_time.outputs.protected_slot != 'true' && steps.pilot_guard.outcome != 'failure'
         env:
           LIVE_PAGES_CONFIRMED: ${{ steps.live_pages.outputs.live_confirmed }}
         run: node scripts/refresh/recover-dashboard.mjs

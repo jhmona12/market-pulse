@@ -50,3 +50,26 @@ because the dispatch was accepted.
 4. To disarm, unset the GitHub key first and return the Worker to probe.
    This does not stop a job already in progress. Revoke the pilot token when
    retired; never log credentials or upstream response bodies.
+
+## Roll recurring scheduling forward after a verified pilot
+
+1. Review the pilot's real dispatch, refresh, and public dashboard, including
+   its fallback outcome. Do not enable recurring while pilot evidence is unresolved.
+2. Pick a **future Pacific date**. Keep GitHub's recurring enable switch off
+   while deploying the Worker. Configure Worker `LIVE_RECURRING_FROM` and GitHub
+   `EXTERNAL_REFRESH_RECURRING_FROM` with that same date. Verify the dispatch
+   credential will remain valid through rollout. Use `SCHEDULER_MODE=recurring`
+   only when deploying the new Worker code. Other UTC clock-offset invocations
+   still skip. Leave one-off probe settings untouched.
+3. After confirming the Worker deployment and dates, set GitHub Actions variable
+   `EXTERNAL_REFRESH_RECURRING=true`. At or after the date, Cloudflare owns the
+   :17 primary and GitHub :47 is still the fallback. Keep the existing workflow,
+   scoring, Pages, and cutoff monitor. Record the first morning and evening
+   public run IDs and timing; do not silently interpret delayed/absent data as success.
+4. To pause, set GitHub's recurring switch to false first, then return the
+   Worker to probe. **Leave the start date**: it keeps the check for existing
+   publish reservations in effect while native primaries resume. No new
+   reservation is written by a rolled-back native refresh. Never remove or
+   overwrite an unresolved reservation. Alert if a deployment was attempted
+   but live Pages cannot identify its outcome. GitHub can replace pending work
+   in a shared concurrency group, so avoid unrelated deployments near cutover.

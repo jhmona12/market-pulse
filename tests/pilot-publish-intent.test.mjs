@@ -52,7 +52,8 @@ test("workflow checks and records intent inside shared Pages queue before deploy
   assert.match(workflow, /github\.ref == 'refs\/heads\/main'/);
   for (const step of ["Retry Deploy Pages", "Restore last verified dashboard artifacts after failure"]) {
     const text = workflow.split(`name: ${step}\n`)[1].split("\n      - name:")[0];
-    assert.match(text, /outputs\.pilot_slot != 'true'/);
+    assert.match(text, /outputs\.protected_slot != 'true'/);
   }
+  assert.match(workflow.split("name: Restore last verified dashboard artifacts after failure\n")[1].split("\n      - name:")[0], /pilot_guard\.outcome != 'failure'/);
   assert.match(workflow.split("name: Deploy Pages\n")[1].split("\n")[0], /already_live != 'true'/);
 });

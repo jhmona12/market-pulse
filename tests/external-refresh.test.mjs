@@ -55,7 +55,7 @@ test("pilot flag hands off only primary slots; existing fallback and ordinary ma
   assert.match(gate({...enabled, SCHEDULE: "17 5 * * *"}).stdout, /run_refresh=false/);
   assert.match(gate({...enabled, SCHEDULE: "47 5 * * *"}).stdout, /run_refresh=true/);
   assert.match(gate({...enabled, SCHEDULE: "17 5 * * *", ACTUAL_START_UTC_OVERRIDE:"2026-12-11T13:50:00Z"}).stdout, /run_refresh=true/);
-  assert.match(gate({...enabled, SCHEDULE: "47 5 * * *"}).stdout, /pilot_slot=true/);
+  assert.match(gate({...enabled, SCHEDULE: "47 5 * * *"}).stdout, /protected_slot=true/);
   assert.match(gate({...enabled, GITHUB_EVENT_NAME: "workflow_dispatch"}).stdout, /refresh_target_key=manual/);
 });
 
@@ -203,4 +203,30 @@ test("a forgotten live Worker setting cannot publish a second date or window", a
     {scheduler_mode: "live", scheduled_utc: winter, target_key: cases[0][1]}
   ]);
   assert.equal(sent.filter(input => input.scheduler_mode === "probe").length, cases.length - 1);
+});
+
+test("recurring primary starts on the configured Pacific date and leaves fallback enabled", () => {
+  const env = {GITHUB_EVENT_NAME:"schedule", EXTERNAL_REFRESH_RECURRING:"true", EXTERNAL_REFRESH_RECURRING_FROM:"2026-12-11"};
+  assert.match(gate({...env,SCHEDULE:"17 5 * * *"}).stdout, /run_refresh=true/);
+  const next = {...env,ACTUAL_START_UTC_OVERRIDE:"2026-12-11T13:50:00Z"};
+  assert.match(gate({...next,SCHEDULE:"17 5 * * *"}).stdout, /run_refresh=false/);
+  assert.match(gate({...next,SCHEDULE:"47 5 * * *"}).stdout, /run_refresh=true/);
+  const rollback = gate({...next,SCHEDULE:"17 5 * * *",EXTERNAL_REFRESH_RECURRING:"false"}).stdout;
+  assert.match(rollback,/run_refresh=true/);
+  assert.match(rollback,/protected_slot=false/);
+  assert.match(rollback,/check_publish_intent=true/);
+});
+
+test("recurring Worker requires its own valid start date and ignores off-window cron", async () => {
+  const at = Date.parse("2026-12-11T13:17:00.000Z");
+  const modes = [];
+  const opts = {cron:primaryCron,now:()=>at+1000,log:()=>{},fetchImpl:async (_url, req)=>{
+    modes.push(JSON.parse(req.body).inputs.scheduler_mode);
+    return new Response(null,{status:204});
+  }};
+  const env = {SCHEDULER_MODE:"recurring",GITHUB_DISPATCH_TOKEN:"fake"};
+  for (const from of [undefined, "2026-12-12", "2026-02-30", "2026-12-11"]) {
+    await dispatchScheduledRefresh(at,{...env,LIVE_RECURRING_FROM:from},opts);
+  }
+  assert.deepEqual(modes,["probe","probe","probe","live"]);
 });
