@@ -8,6 +8,17 @@ const monthsAhead = Number.parseInt(process.env.MACRO_CALENDAR_MONTHS || "6", 10
 const lookbackDays = Number.parseInt(process.env.MACRO_CALENDAR_LOOKBACK_DAYS || "7", 10);
 const userAgent = "MarketPulseMacroCalendar/0.1 personal research dashboard";
 
+const blsEmploymentUrl = "https://www.bls.gov/schedule/news_release/empsit.htm";
+// Published BLS schedule, checked December 12, 2026. Do not guess later dates.
+// If live BLS access fails, reverify this copy before reusing it after March 12.
+const blsEmploymentSnapshotExpires = "2027-03-12";
+const blsEmploymentSnapshot = [
+  ["2026-11-01", "2026-12-04"], ["2026-12-01", "2027-01-08"],
+  ["2027-01-01", "2027-02-05"], ["2027-02-01", "2027-03-05"],
+  ["2027-03-01", "2027-04-02"], ["2027-04-01", "2027-05-07"],
+  ["2027-05-01", "2027-06-04"]
+];
+
 const monthIndex = new Map([
   ["january", 0],
   ["february", 1],
@@ -127,8 +138,9 @@ function dateWithinWindow(dateKey, windowStartKey, windowEndKey) {
   return dateKey >= windowStartKey && dateKey <= windowEndKey;
 }
 
-async function fetchText(url) {
+async function fetchText(url, timeoutMs) {
   const response = await fetch(url, {
+    ...(timeoutMs ? { signal: AbortSignal.timeout(timeoutMs) } : {}),
     headers: {
       "user-agent": userAgent,
       accept: "text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.8"
@@ -184,6 +196,60 @@ async function scrapeFredBlsCalendar(release, windowStartKey, windowEndKey) {
   }
 
   return events;
+}
+
+function employmentEvent(referenceMonth, date, time, scraper) {
+  return {
+    date, time, event: "Employment Situation", title: "Employment Situation",
+    referenceMonth: referenceMonth.slice(0, 7), source: "BLS", importance: "High",
+    sourceUrl: blsEmploymentUrl, sourceName: "BLS release schedule", scraper,
+    ...(scraper === "bls-schedule-snapshot" ? {
+      note: "Stored BLS schedule checked December 12, 2026; live sources unavailable."
+    } : {})
+  };
+}
+
+export function parseBlsEmploymentCalendar(html, start, end) {
+  const events = [];
+  const months = [...monthIndex.keys()];
+  for (const [, row] of html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
+    const cells = [...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(m => stripTags(m[1]));
+    if (cells.length !== 3) continue;
+    const ref = cells[0].match(/^([a-z]+) (\d{4})$/i);
+    const release = cells[1].match(/^([a-z]+)\.? (\d{1,2}), (\d{4})$/i);
+    const time = cells[2].match(/^(0?[1-9]|1[0-2]):([0-5]\d) ([AP]M)$/);
+    if (!ref || !release || !time || !monthIndex.has(ref[1].toLowerCase())) continue;
+    const monthText = release[1].toLowerCase();
+    const month = months.find(x => x === monthText || (monthText.length === 3 && x.startsWith(monthText)));
+    if (!month) continue;
+    const date = parseMonthDayYear(`${month} ${release[2]}, ${release[3]}`);
+    if (Number(date?.slice(8, 10)) !== Number(release[2]) || !dateWithinWindow(date, start, end)) continue;
+    const referenceMonth = `${ref[2]}-${String(monthIndex.get(ref[1].toLowerCase()) + 1).padStart(2, "0")}`;
+    events.push(employmentEvent(referenceMonth, date, `${Number(time[1])}:${time[2]} ${time[3]} ET`, "bls-release-schedule"));
+  }
+  return dedupeAndSort(events);
+}
+
+export async function employmentFallback(fredEvents, start, end, today, loadBls = fetchText) {
+  const hasUpcoming = events => events.some(event => event.date >= today);
+  if (hasUpcoming(fredEvents)) return null;
+  let official = [];
+  try {
+    official = parseBlsEmploymentCalendar(await loadBls(blsEmploymentUrl, 8000), start, end);
+  } catch {
+    // BLS may block some runner IPs. Use the bounded, verified copy below.
+  }
+  const useLive = hasUpcoming(official);
+  const fallback = useLive ? official : today <= blsEmploymentSnapshotExpires
+    ? blsEmploymentSnapshot.filter(([, date]) => dateWithinWindow(date, start, end))
+      .map(([month, date]) => employmentEvent(month, date, "8:30 AM ET", "bls-schedule-snapshot"))
+    : [];
+  if (!hasUpcoming(fallback)) return null;
+  const dates = new Set(fallback.map(event => event.date));
+  return {
+    events: dedupeAndSort([...fredEvents.filter(event => !dates.has(event.date)), ...fallback]),
+    scraper: useLive ? "bls-release-schedule" : "bls-schedule-snapshot"
+  };
 }
 
 function normalizeBeaEvent(title) {
@@ -287,13 +353,24 @@ async function main() {
   const allEvents = [];
 
   for (const release of fredBlsReleases) {
+    let events = [];
+    let error;
+    let scraper = "fred-release-calendar";
     try {
-      const events = await scrapeFredBlsCalendar(release, windowStartKey, windowEndKey);
-      allEvents.push(...events);
-      sourceResults.push({ source: `${release.source} ${release.event}`, status: "ready", eventCount: events.length, scraper: "fred-release-calendar" });
-    } catch (error) {
-      sourceResults.push({ source: `${release.source} ${release.event}`, status: "error", error: error.message, scraper: "fred-release-calendar" });
+      events = await scrapeFredBlsCalendar(release, windowStartKey, windowEndKey);
+    } catch (err) {
+      error = err.message;
     }
+    const fallback = release.rid === 50
+      ? await employmentFallback(events, windowStartKey, windowEndKey, todayKey)
+      : null;
+    if (fallback) ({events, scraper} = fallback);
+    allEvents.push(...events);
+    const status = fallback ? "fallback" : error ? "error" : events.length ? "ready" : "empty";
+    sourceResults.push({
+      source: `${release.source} ${release.event}`, status, eventCount: events.length, scraper,
+      ...(error ? { error } : {})
+    });
   }
 
   try {
@@ -334,7 +411,7 @@ async function main() {
   await writeFile(join(root, outputPath), `${JSON.stringify(payload, null, 2)}\n`);
   console.log(`Wrote ${outputPath} with ${events.length} macro release dates through ${windowEndKey}.`);
   sourceResults.forEach((source) => {
-    const detail = source.status === "ready" ? `${source.eventCount} events` : source.error;
+    const detail = source.status === "error" ? source.error : `${source.eventCount} events`;
     console.log(`${source.status.toUpperCase()}: ${source.source} (${detail})`);
   });
 }
