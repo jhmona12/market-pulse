@@ -36,6 +36,7 @@ const publicStaticFiles = new Set([
   "styles.css",
   "config/runtime.json",
   "data/snapshot.json",
+  "data/market-breadth.json",
   "data/model-scorebook.json",
   "data/model-monitoring.json",
   "data/long-horizon-research.json",
