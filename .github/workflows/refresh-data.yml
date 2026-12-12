@@ -181,11 +181,11 @@ jobs:
           exit 1
 
       - name: Refresh and verify snapshot
+        id: snapshot_refresh
         if: steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true'
         timeout-minutes: 45
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          OPENAI_MODEL: gpt-5-nano
           REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
           REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
           REDDIT_USER_AGENT: ${{ secrets.REDDIT_USER_AGENT }}
@@ -336,7 +336,14 @@ jobs:
           MODEL_SCORING_OUTCOME: ${{ steps.score_models.outputs.tactical_outcome || 'failure' }}
           LONG_HORIZON_SCORING_OUTCOME: ${{ steps.score_models.outputs.strategic_outcome || 'skipped' }}
           PAGES_PUBLISH_STATUS: not_published
-        run: node scripts/write-refresh-status.mjs failure "Refresh or live publication confirmation failed; retained the checked-in snapshot. Inspect the linked GitHub Actions run."
+          SNAPSHOT_FAILURE_PHASE: ${{ steps.snapshot_refresh.outputs.failure_phase }}
+        run: |
+          case "$SNAPSHOT_FAILURE_PHASE" in
+            verify) reason="New snapshot failed validation." ;;
+            refresh) reason="New snapshot could not be generated." ;;
+            *) reason="Refresh or live publication confirmation failed." ;;
+          esac
+          node scripts/write-refresh-status.mjs failure "$reason Kept the last verified snapshot. See the linked run for details."
 
       - name: Prepare last-good site with failure status
         if: failure() && steps.failure_recovery.outputs.recovered == 'true' && steps.deployment.outcome != 'success' && steps.deployment_retry.outcome != 'success'

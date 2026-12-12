@@ -1,3 +1,4 @@
+import { appendFileSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
@@ -68,7 +69,17 @@ async function main() {
     attempts: positiveInteger(process.env.SNAPSHOT_REFRESH_ATTEMPTS, 2),
     retryDelayMs: positiveInteger(process.env.SNAPSHOT_REFRESH_RETRY_DELAY_MS, 5000)
   });
-  if (!result.ok) process.exit(result.lastStatus || 1);
+  if (!result.ok) {
+    if (process.env.GITHUB_OUTPUT) {
+      appendFileSync(process.env.GITHUB_OUTPUT, `failure_phase=${result.lastPhase}\n`);
+    }
+    if (process.env.GITHUB_STEP_SUMMARY) {
+      const phase = result.lastPhase === "verify" ? "Snapshot validation" : "Snapshot generation";
+      appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+        `### Refresh blocked\n${phase} failed after ${result.attemptsUsed} attempts. The new snapshot was not published.\n`);
+    }
+    process.exitCode = result.lastStatus || 1;
+  }
 }
 
 export { runSnapshotRefresh };

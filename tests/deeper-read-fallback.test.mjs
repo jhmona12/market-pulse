@@ -30,17 +30,23 @@ test("no candidates returns an explicit thin section rather than invented analys
 test("accepted AI analysis is preserved with source-owned attribution", async () => {
   const thesis = "Debt maturities, rather than aggregate earnings, identify refinancing exposure.";
   const result = await buildAiDeeperRead({
-    apiKey: "fixture-not-a-real-key", aiModel: "gpt-5-nano", candidates,
+    apiKey: "fixture-not-a-real-key", aiModel: "gpt-6.2-sol", candidates,
     sourceTape: candidates.map((candidate) => ({ ...candidate, id: candidate.sourceRef })),
     sourceRefIds: ["S1"], recordUsage: async () => {},
-    fetchImpl: async () => ({ ok: true, json: async () => ({ output_text: JSON.stringify({
+    fetchImpl: async (_url, options) => {
+      const request = JSON.parse(options.body);
+      assert.equal(request.model, "gpt-6.2-sol");
+      assert.equal(request.reasoning.effort, "low");
+      assert.equal(request.text.format.type, "json_schema");
+      return { ok: true, json: async () => ({ output_text: JSON.stringify({
       status: "ready", cards: [{
         sourceRef: "S1", title: "AI cannot override the source title", thesis,
         whyItMatters: "Cash reserves and fixed-rate borrowing reduce immediate exposure.",
         marketReadThrough: "Monitor: interest coverage and maturity schedules.",
         variantAngle: "Inference: refinancing costs could weigh on investment.", confidence: "Medium"
       }]
-    }) }) })
+    }) }) };
+    }
   });
   assert.equal(result.status, "ready");
   assert.equal(result.cards.length, 1);
@@ -61,7 +67,7 @@ for (const [name, fetchImpl, expectedReason] of [
     const clear = t.mock.method(globalThis, "clearTimeout", originalClearTimeout);
     const usage = [];
     const result = await buildAiDeeperRead({
-      apiKey: "fixture-not-a-real-key", aiModel: "gpt-5-nano", candidates,
+      apiKey: "fixture-not-a-real-key", aiModel: "gpt-6.2-sol", candidates,
       sourceTape: candidates.map((candidate) => ({ ...candidate, id: candidate.sourceRef })),
       sourceRefIds: ["S1"], fetchImpl, recordUsage: async (row) => usage.push(row)
     });

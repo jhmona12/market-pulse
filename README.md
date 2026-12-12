@@ -281,10 +281,10 @@ Create a local `.env` file:
 
 ```bash
 OPENAI_API_KEY=your_api_key_here
-OPENAI_MODEL=gpt-5-nano
+OPENAI_MODEL=gpt-6.2-sol
 ```
 
-The default model is `gpt-5-nano`, chosen for low-cost summarization and synthesis. The prompt can be edited in:
+The default model is `gpt-6.2-sol`. If narrative synthesis fails, the refresh can still publish verified market data and deterministic research. The prompt can be edited in:
 
 ```text
 config/ai-recommendation-prompt.md
