@@ -2362,7 +2362,8 @@ function firstSentences(text, sentenceLimit = 2, maxLength = 620) {
   const clean = String(text || "").replace(/\s+/g, " ").trim();
   if (!clean) return "";
   const protectedText = protectSentenceAbbreviations(clean);
-  const parts = protectedText.match(/[^.!?]+(?:[.!?]+|$)/g) || [protectedText];
+  // Only end a sentence at whitespace or end-of-input, not inside $74.17, 1.21%, or BRK.B.
+  const parts = protectedText.split(/(?<=[.!?])\s+|(?<=[.!?]["'”’])\s+/);
   let result = restoreSentenceAbbreviations(parts.slice(0, sentenceLimit).join(" ").trim());
   if (result.length > maxLength) {
     const truncated = result.slice(0, maxLength - 3).replace(/\s+\S*$/, "").trim();
@@ -2588,6 +2589,9 @@ function isSingleNameActionHeadline(article = {}) {
 function isLowSignalMarketDriver(article = {}) {
   const text = `${article.title || ""} ${article.summary || ""} ${article.excerpt || ""}`;
   if (isMediaMetaArticle(article)) return true;
+  // A first-person insurance rate lock is household advice, not monetary policy.
+  if (/\b(?:car|auto|homeowners?|home)[ -]insurance\b/i.test(text)
+    && /\b(?:my|our|i|we|what can i do|is it worth it)\b/i.test(article.title || "")) return true;
   if (/\b(social security|medicare|401\(k\)|401k|ira|retirement|estate plan|mortgage|payroll taxes|my husband|my wife|i claimed|i'm working|i am working|should i|personal finance)\b/i.test(text)) return true;
   if (/\b(Dulux maker|takeover bid from major rival|stock soars 20% after takeover bid)\b/i.test(text)) return true;
   if (isSingleNameActionHeadline(article) && !hasBroadMarketChannel(article)) return true;
@@ -3138,6 +3142,11 @@ function cleanDailyRead(dailyRead) {
     2,
     330
   );
+  const completeItem = (value) => {
+    const item = cleanItem(value);
+    // Don't publish a clipped clause or an already malformed dollar amount.
+    return /(?:\.{3}|…)\s*$|\$\d[\d,]*\.\s+\d/.test(item) ? "" : item;
+  };
   const rawHeadline = cleanItem(dailyRead.headline);
   const headline = /\bmega-?cap momentum\b|\bmarket drivers frame\b|\brisk appetite is constructive but selective\b|\btop[- ]decile\b|\bmodel[- ]led\b/i.test(rawHeadline)
     ? ""
@@ -3145,8 +3154,8 @@ function cleanDailyRead(dailyRead) {
   return {
     headline,
     body: firstSentences(dedupeTickerLists(removeAiStopMetricText(cleanMemoText(dailyRead.body))), 2, 620),
-    keyTakeaways: (dailyRead.keyTakeaways || []).map(cleanItem).filter(Boolean).filter(usableDailyReadItem).filter(isUsefulTakeaway),
-    watchItems: (dailyRead.watchItems || []).map(cleanItem).filter(Boolean).filter(usableDailyReadItem).filter(isUsefulTakeaway)
+    keyTakeaways: (dailyRead.keyTakeaways || []).map(completeItem).filter(Boolean).filter(usableDailyReadItem).filter(isUsefulTakeaway),
+    watchItems: (dailyRead.watchItems || []).map(completeItem).filter(Boolean).filter(usableDailyReadItem).filter(isUsefulTakeaway)
   };
 }
 
@@ -3281,10 +3290,17 @@ function buildNote({ opportunities, calendar, model, sectorPerformance, deskReco
   const cleanedAiDailyRead = aiRecommendations?.status === "ready" ? cleanDailyRead(aiRecommendations.dailyRead) : null;
   const aiDailyRead = dailyReadPassesFactGuardrails(cleanedAiDailyRead) ? cleanedAiDailyRead : null;
 
+  const aiTakeaways = [...new Set(aiDailyRead?.keyTakeaways || [])]
+    .filter((item) => !fallbackChanged.includes(item))
+    .slice(0, 2);
+  const essentialChanged = fallbackChanged.filter((item) => /^(?:Macro release|Breadth|Data freshness):/.test(item));
+  const changed = aiTakeaways.length
+    ? [...essentialChanged, ...aiTakeaways, ...fallbackChanged.filter((item) => !essentialChanged.includes(item))]
+    : fallbackChanged;
   return {
     headline: aiDailyRead?.headline || intelligenceHeadline,
     body: aiDailyRead?.body || fallbackBody,
-    changed: boundedList([...fallbackChanged, ...(aiDailyRead?.keyTakeaways || []).slice(0, 2)], fallbackChanged, 6),
+    changed: boundedList(changed, fallbackChanged, 6),
     watch: boundedList([...fallbackWatch, ...(aiDailyRead?.watchItems || []).slice(0, 2)], fallbackWatch, 5),
     generatedBy: aiDailyRead ? "ai_with_fact_guardrails" : cleanedAiDailyRead ? "deterministic_ai_daily_read_rejected" : "deterministic"
   };
@@ -4795,6 +4811,8 @@ async function main() {
 export {
   buildAiDeeperRead,
   buildLongHorizonResearch,
+  buildMarketDriverSummary,
+  buildNote,
   buildLongHorizonRows,
   buildModelScorebook,
   buildModelMonitoring,
