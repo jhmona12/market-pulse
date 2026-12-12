@@ -231,3 +231,32 @@ test("recurring Worker requires its own valid start date and ignores off-window 
   }
   assert.deepEqual(modes,["probe","probe","probe","live"]);
 });
+
+test("pilot diagnostics separate configured mode from the actual dispatch", async () => {
+  const time = Date.parse("2026-12-12T00:17:00Z");
+  const token = "do-not-log-this-token";
+  for (const [target, effectiveMode, modeReason] of [
+    ["2026-12-11-evening", "live", "pilot_target_matches"],
+    ["2026-12-12-evening", "probe", "pilot_target_not_matched"],
+    [undefined, "probe", "pilot_target_not_matched"]
+  ]) {
+    const events = [];
+    await dispatchScheduledRefresh(time, {
+      SCHEDULER_MODE: "live", LIVE_PILOT_TARGET: target, GITHUB_DISPATCH_TOKEN: token
+    }, {
+      cron: primaryCron, now: () => time + 15_000,
+      log: line => events.push(JSON.parse(line)),
+      fetchImpl: async (_url, req) => {
+        assert.equal(JSON.parse(req.body).inputs.scheduler_mode, effectiveMode);
+        return new Response(null, {status: 204});
+      }
+    });
+    assert.equal(events[0].configuredMode, "live");
+    for (const event of events.slice(1)) {
+      assert.equal(event.configuredMode, "live");
+      assert.equal(event.effectiveMode, effectiveMode);
+      assert.equal(event.modeReason, modeReason);
+    }
+    assert.ok(!JSON.stringify(events).includes(token));
+  }
+});
