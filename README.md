@@ -1086,3 +1086,11 @@ render.yaml                        Render-style backend service blueprint
 ## Disclaimer
 
 Market Pulse is a research tool. It does not provide financial, investment, tax, or legal advice. Any trading or investment decision should be independently verified against reliable data and your own risk framework.
+
+### Market breadth history
+
+**Research → Market Breadth** shows one point per observed market session. It measures the share of screened stocks whose closing price is strictly above the 50-session simple moving average, the 200-session simple moving average, or both. The three series share a denominator: distinct stocks with a current-session close and both moving-average flags. ETFs and unknowns are excluded; a close exactly at its average is not above it.
+
+`data/market-breadth.json` retains raw counts, exclusions, membership fingerprints, and snapshot/run provenance. To backfill, run `node scripts/refresh/breadth-history.mjs --backfill` in a full Git checkout. It uses archived snapshots with a matching successful refresh record, never today's constituents. Archived flags retain the scorer's methodology as recorded at the time. Hollow markers denote fewer than 450 eligible stocks; the chart does not fill dates without observations.
+
+Production records only after snapshot verification and retains the first qualifying observation per session so retries do not overwrite history. The ledger travels with the dashboard bundle through Pages upload, live hash confirmation, and failure recovery. Historic entries include the archived snapshot commit. New entries include the source run and snapshot timestamp, which identify the generated snapshot and its published-data commit. Any historical correction should be reviewed explicitly.

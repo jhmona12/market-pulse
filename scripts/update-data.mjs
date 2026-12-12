@@ -2207,6 +2207,7 @@ function modelOnlyOpportunities(modelRankings, stockMetadata = new Map()) {
       stopSellRule: item.stopSellRule || null,
       stopSellBasis: item.stopSellBasis || null,
       stopSellComponents: item.stopSellComponents || null,
+      priceDataDate: item.priceDataDate || null,
       modelAsOfDate: item.asOfDate || modelRankings.asOfDate,
       return120: finiteNumber(item.return120),
       relativeReturn60VsSpy: finiteNumber(item.relativeReturn60VsSpy),

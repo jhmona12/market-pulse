@@ -133,7 +133,7 @@ async function main() {
       expectedRunId: process.env.EXPECTED_RUN_ID,
       expectedArtifacts: Object.fromEntries([
         "data/snapshot.json", "data/model-scorebook.json",
-        "data/long-horizon-research.json", "data/model-monitoring.json"
+        "data/long-horizon-research.json", "data/model-monitoring.json", "data/market-breadth.json"
       ].map((path) => [path, createHash("sha256").update(readFileSync(path)).digest("hex")])),
       attempts: positiveInteger(process.env.LIVE_CONFIRM_ATTEMPTS, 12),
       delayMs: positiveInteger(process.env.LIVE_CONFIRM_DELAY_MS, 10000),

@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 const dashboardArtifacts = [
   "data/snapshot.json", "data/model-scorebook.json", "data/model-monitoring.json",
   "data/long-horizon-research.json", "data/macro-calendar.json",
-  "data/refresh-status.json", "data/refresh-ledger.json"
+  "data/refresh-status.json", "data/refresh-ledger.json", "data/market-breadth.json"
 ];
 
 function recoverDashboard({ cwd = process.cwd(), branch = process.env.GITHUB_REF_NAME, liveConfirmed = false } = {}) {

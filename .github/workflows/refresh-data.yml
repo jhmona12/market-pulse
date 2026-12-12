@@ -195,6 +195,10 @@ jobs:
           SNAPSHOT_REFRESH_RETRY_DELAY_MS: 5000
         run: node scripts/refresh/run-snapshot-refresh.mjs
 
+      - name: Record verified market breadth
+        if: success() && steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true'
+        run: node scripts/refresh/breadth-history.mjs --record
+
       - name: Write successful refresh status
         if: success() && steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true'
         env:
@@ -232,6 +236,7 @@ jobs:
           cp index.html styles.css app.js public/
           cp -R src/. public/src/
           cp data/snapshot.json public/data/snapshot.json
+          cp data/market-breadth.json public/data/market-breadth.json
           cp data/model-scorebook.json public/data/model-scorebook.json
           cp data/model-monitoring.json public/data/model-monitoring.json
           if [ -f data/long-horizon-research.json ]; then
@@ -315,7 +320,7 @@ jobs:
             exit 0
           fi
           echo "remote_changed=false" >> "$GITHUB_OUTPUT"
-          git add data/snapshot.json data/model-scorebook.json data/model-monitoring.json data/long-horizon-research.json data/refresh-status.json data/refresh-ledger.json data/macro-calendar.json
+          git add data/snapshot.json data/market-breadth.json data/model-scorebook.json data/model-monitoring.json data/long-horizon-research.json data/refresh-status.json data/refresh-ledger.json data/macro-calendar.json
           if git diff --cached --quiet; then
             echo "No refresh output changes to commit."
           else
@@ -352,6 +357,7 @@ jobs:
           cp index.html styles.css app.js public/
           cp -R src/. public/src/
           cp data/snapshot.json public/data/snapshot.json
+          cp data/market-breadth.json public/data/market-breadth.json
           cp data/model-scorebook.json public/data/model-scorebook.json
           cp data/model-monitoring.json public/data/model-monitoring.json
           cp data/long-horizon-research.json public/data/long-horizon-research.json

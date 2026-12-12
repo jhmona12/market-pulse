@@ -320,6 +320,37 @@
             <div class="deeper-read-grid" id="deeperReadList"></div>
           </article>
 
+          <article class="panel market-breadth-panel" id="market-breadth" aria-labelledby="breadth-title">
+            <div class="panel-title">
+              <span id="breadth-title">Market Breadth</span>
+              <span>Screened stocks · daily close</span>
+            </div>
+            <div class="breadth-controls">
+              <p data-breadth-summary aria-live="polite">Loading verified breadth history…</p>
+              <label>History
+                <select data-breadth-range>
+                  <option value="30">30 days</option>
+                  <option value="90" selected>90 days</option>
+                  <option value="180">180 days</option>
+                  <option value="all">All history</option>
+                </select>
+              </label>
+            </div>
+            <div class="breadth-legend" data-breadth-legend></div>
+            <div data-breadth-plot></div>
+            <p class="breadth-method">All lines share the same denominator: stocks with a current close and both simple moving averages. ETFs are excluded. Hollow points mark fewer than 450 eligible stocks and are not connected; gaps are not filled.</p>
+            <details class="breadth-details">
+              <summary>Daily counts and percentages</summary>
+              <div class="breadth-table-wrap" tabindex="0" aria-label="Scrollable daily breadth table">
+                <table>
+                  <thead><tr><th scope="col">Session</th><th scope="col">Eligible / screened</th><th scope="col">Above 50-day</th><th scope="col">Above 200-day</th><th scope="col">Above both</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <p><a href="data/market-breadth.json" download>Download the full history (JSON)</a></p>
+            </details>
+          </article>
+
           <article class="panel sector-panel" id="sector-performance">
             <div class="panel-title">
               <span>Sector Performance</span>

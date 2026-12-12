@@ -1,3 +1,4 @@
+import { renderMarketBreadth } from "./src/dashboard/market-breadth.js";
 import { $, on } from "./src/dashboard/dom.js";
 import { fetchJson } from "./src/dashboard/fetch-json.js";
 import {
@@ -2317,8 +2318,22 @@ async function loadLongHorizonResearch() {
   renderCommandCenter();
 }
 
+async function loadMarketBreadth() {
+  const panel = $("#market-breadth");
+  if (!panel) return;
+  try {
+    const history = await fetchJson("data/market-breadth.json", "Market breadth");
+    if (history?.version !== 1 || !Array.isArray(history.sessions)) throw new Error("Unsupported breadth history");
+    renderMarketBreadth(panel, history.sessions);
+  } catch (error) {
+    console.warn(error);
+    panel.querySelector("[data-breadth-summary]").textContent = "Verified breadth history is temporarily unavailable.";
+  }
+}
+
 wireControls();
 loadSnapshot();
+loadMarketBreadth();
 loadRefreshStatus();
 loadScorebook();
 loadModelMonitoring();
