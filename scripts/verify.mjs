@@ -5,6 +5,8 @@ import { tmpdir } from "node:os";
 import { validateDashboardSchemas } from "./snapshot/schemas.mjs";
 import { sortedSourceArticles } from "../src/dashboard/source-refs.js";
 
+import { memoGroundingFailures } from "./snapshot/ai-memo.mjs";
+
 const root = process.cwd();
 const node = process.execPath;
 
@@ -250,19 +252,11 @@ if (/\bResearch tape:\s*[^.]+(?:\||;)[^.]+/i.test(dailyReadText)) {
 if (/\b\d+\/\d+\s+(?:sources?|pages?)\s+live\b/i.test(dailyReadText)) {
   fail("Daily Read contains source-health telemetry that belongs in diagnostics");
 }
-const unsupportedCompanyNews = (snapshot.aiRecommendations?.recommendations || []).filter((item) => {
-  const text = String(item.recentNews || "");
-  return text && !/^Recent company-specific headline to investigate:|^No clear recent company-specific catalyst was found/i.test(text);
-});
-if (unsupportedCompanyNews.length) {
-  fail(`AI Strategy Memo contains ungrounded company-news prose for: ${unsupportedCompanyNews.map((item) => item.symbol).join(", ")}`);
-}
-const ungroundedMacroRecommendations = (snapshot.aiRecommendations?.recommendations || []).filter((item) => {
-  const text = String(item.macroLink || "");
-  return text && !/^Portfolio backdrop|^No fresh macro or market-driver conclusion/i.test(text);
-});
-if (ungroundedMacroRecommendations.length) {
-  fail(`AI Strategy Memo contains ungrounded recommendation macro prose for: ${ungroundedMacroRecommendations.map((item) => item.symbol).join(", ")}`);
+for (const {field, symbols} of memoGroundingFailures(snapshot.aiRecommendations?.recommendations)) {
+  fail(`AI Strategy Memo contains ungrounded ${field} prose for: ${symbols.join(", ")}`);
+  if (process.env.GITHUB_ACTIONS === "true") {
+    console.error(`::error title=Snapshot verification failed::Strategy memo failed the ${field} evidence check. See validation logs for details.`);
+  }
 }
 const aiDailyRead = snapshot.aiRecommendations?.dailyRead;
 if (aiDailyRead && ((aiDailyRead.body || "").length > 500 || /\b(?:top[- ]decile|model[- ]led|model leadership|momentum leads?)\b/i.test(aiDailyRead.headline || ""))) {

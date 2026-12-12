@@ -256,3 +256,18 @@ function buildAiRecommendationResponseSchema({ validSymbols = [], validAvoidSymb
 }
 
 export { buildAiMemoInputPayload, buildAiRecommendationResponseSchema };
+
+export function memoGroundingFailures(recommendations = []) {
+  const unsupportedCompanyNews = recommendations.filter((item) => {
+    const text = String(item.recentNews || "");
+    return text && !/^Recent company-specific headline to investigate:|^No clear recent company-specific catalyst was found/i.test(text);
+  });
+  const ungroundedMacroRecommendations = recommendations.filter((item) => {
+    const text = String(item.macroLink || "");
+    return text && !/^Portfolio backdrop|^No fresh macro or market-driver conclusion/i.test(text);
+  });
+  return [
+    { field: "company-news", symbols: unsupportedCompanyNews.map(({symbol}) => symbol) },
+    { field: "recommendation macro", symbols: ungroundedMacroRecommendations.map(({symbol}) => symbol) }
+  ].filter(({symbols}) => symbols.length > 0);
+}

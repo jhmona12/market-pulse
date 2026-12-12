@@ -61,8 +61,9 @@ const today = new Date();
 const startDate = new Date(today);
 startDate.setDate(startDate.getDate() - 430);
 const defaultAiPrompt = `Write a concise hedge-fund-style morning strategy memo. Use only the supplied macro indicators, source summaries, current-event drivers, upcoming events, XGBoost model rankings, deterministic desk calls, momentum metrics, and lowest-ranked avoid candidates. Treat every output as a research recommendation, not financial advice.`;
-const defaultOpenAiModel = "gpt-5-nano";
+const defaultOpenAiModel = "gpt-6.2-sol";
 const modelPricingPerMillion = {
+  "gpt-6.2-sol": { input: 2, cachedInput: 0.1, output: 10 },
   "gpt-5": { input: 1.25, cachedInput: 0.125, output: 10 },
   "gpt-5-mini": { input: 0.25, cachedInput: 0.025, output: 2 },
   "gpt-5-nano": { input: 0.05, cachedInput: 0.005, output: 0.4 },
@@ -3484,9 +3485,10 @@ function fallbackAiRecommendations(reason) {
   };
 }
 
-function deterministicRecommendationFallback(modelCandidates = [], deskRecommendations = [], marketIntelligence = null) {
+function deterministicRecommendationFallback(modelCandidates = [], deskRecommendations = [], marketIntelligence = {}, sourceTape = []) {
   const deskCallBySymbol = new Map((deskRecommendations || []).map((item) => [item.symbol, item]));
   const driver = (marketIntelligence?.briefingBullets || [])[0] || (marketIntelligence?.professionalDrivers || [])[0]?.summary || "Current macro and source context is available in the Daily Read.";
+  const macro = groundedMacroContext(marketIntelligence ?? {}, sourceTape);
   const candidates = modelCandidates.length
     ? modelCandidates.slice(0, 4)
     : (deskRecommendations || []).slice(0, 4).map((item) => ({ symbol: item.symbol, name: item.symbol, score: null, modelRank: null, modelPercentile: null, modelReasons: [], riskFlags: [], setupTags: [] }));
@@ -3503,15 +3505,15 @@ function deterministicRecommendationFallback(modelCandidates = [], deskRecommend
       companyOverview: "",
       marketCap: candidate.marketCap || "",
       earningsContext: "",
-      recentNews: "No AI company-news synthesis was available during this refresh.",
-      macroLink: firstSentence(driver, 220),
-      macroEvidence: firstSentence(driver, 220),
+      recentNews: "",
+      macroLink: macro.link,
+      macroEvidence: macro.evidence,
       modelEvidence: `Rank ${candidate.modelRank || "n/a"} of ${candidate.modelUniverseCount || "the scored universe"}; percentile ${formatNumber(candidate.modelPercentile)}; reasons: ${(candidate.modelReasons || []).join("; ") || "model score and technical inputs"}.`,
       technicalEvidence: `Close ${formatNumber(candidate.close, 2)}; 7D ${formatPercent(candidate.return7)}; 30D ${formatPercent(candidate.return30)}; 60D vs SPY ${formatPercent(candidate.relativeReturn60VsSpy)}; RSI ${formatNumber(candidate.rsi14, 0)}.`,
       momentumEvidence: `${setupTags.length ? setupTags.join("; ") : "Review trend confirmation"}; risk flags: ${(candidate.riskFlags || []).join("; ") || "none supplied"}.`,
       risk: (candidate.riskFlags || []).join("; ") || "Requires confirmation from source tape and risk controls.",
       invalidation: "Downgrade if the name loses trend confirmation, the model rank falls materially, or the macro/source backdrop turns against the setup.",
-      sourceRefs: []
+      sourceRefs: macro.sourceRef ? [macro.sourceRef] : []
     };
   });
 }
@@ -4282,7 +4284,7 @@ async function buildAiDeeperRead({ apiKey, aiModel, candidates, sourceTape = [],
         }
       }
     },
-    reasoning: { effort: "minimal" },
+    reasoning: { effort: "low" },
     max_output_tokens: 2500
   };
 
@@ -4482,7 +4484,7 @@ async function buildAiRecommendations({ opportunities, macro, calendar, sources,
         schema: buildAiRecommendationResponseSchema({ validSymbols, validAvoidSymbols, sourceRefIds })
       }
     },
-    reasoning: { effort: "minimal" },
+    reasoning: { effort: "low" },
     max_output_tokens: 7600
   };
 
@@ -4541,6 +4543,9 @@ async function buildAiRecommendations({ opportunities, macro, calendar, sources,
     }
   } catch (error) {
     console.warn(`AI strategy memo unavailable: ${error.message}`);
+    if (process.env.GITHUB_ACTIONS === "true") {
+      console.warn("::warning title=AI memo degraded::Strategy synthesis failed. Using deterministic research. See the strategy memo log for the API error.");
+    }
     await appendUsageLog({
       generatedAt: new Date().toISOString(),
       status: "ai_error",
@@ -4551,9 +4556,9 @@ async function buildAiRecommendations({ opportunities, macro, calendar, sources,
       ...fallbackAiRecommendations("ai_error"),
       model: aiModel,
       headline: "Deterministic strategy fallback is showing because AI synthesis failed.",
-      macroView: `The deterministic dashboard refreshed with current model, macro, source, earnings, and Reddit inputs. The AI call failed: ${error.message}`,
-      recommendations: deterministicRecommendationFallback(modelCandidates, deskRecommendations, marketIntelligence),
-      deeperRead: deterministicDeeperRead(deeperReadCandidates, `Strategy memo AI call failed: ${error.message}`),
+      macroView: "The strategy memo is unavailable. The research below uses deterministic model rankings and sourced market context.",
+      recommendations: deterministicRecommendationFallback(modelCandidates, deskRecommendations, marketIntelligence, sourceTape),
+      deeperRead: deterministicDeeperRead(deeperReadCandidates, "Strategy memo AI call failed."),
       portfolioNotes: [
         "Use the Daily Read, Desk Calls, Momentum Book, and Model Scoreboard as the primary refreshed outputs for this run.",
         "AI narrative synthesis failed, so company-specific recommendations are deterministic summaries of model-ranked candidates."
@@ -4799,6 +4804,7 @@ export {
   dailyReadPassesFactGuardrails,
   deeperReadCardPassesGuardrails,
   deterministicDeeperRead,
+  deterministicRecommendationFallback,
   extractArticleCandidates,
   extractRedditTickerSignals,
   fetchOfficialMacroReleases,

@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
-import { buildAiMemoInputPayload, buildAiRecommendationResponseSchema } from "../scripts/snapshot/ai-memo.mjs";
+import { buildAiMemoInputPayload, buildAiRecommendationResponseSchema, memoGroundingFailures } from "../scripts/snapshot/ai-memo.mjs";
+import { deterministicRecommendationFallback } from "../scripts/update-data.mjs";
 
 const fixture = (name) => new URL(`./fixtures/${name}`, import.meta.url);
 
@@ -45,4 +46,27 @@ test("builds dynamic AI response schema enums for symbols and source refs", asyn
   assert.deepEqual(schema.properties.recommendations.items.properties.symbol.enum, ["ABC"]);
   assert.deepEqual(schema.properties.avoidList.properties.companies.items.properties.symbol.enum, ["XYZ"]);
   assert.deepEqual(schema.properties.sourceRefs.items.enum, ["S1", "M4", "C1-IR"]);
+});
+
+test("the API-error memo fallback passes the same evidence checks as the publish gate", () => {
+  const candidates = ["SNDK", "FLEX", "INTC", "LRCX"].map((symbol) => ({symbol}));
+  const macro = { officialMacro: { releases: [
+    { id: "M4", status: "ready", sourceName: "BLS", marketRead: "Yields rose after payroll data." }
+  ] } };
+  const fallback = deterministicRecommendationFallback(candidates, [], macro);
+  assert.equal(fallback.length, 4);
+  for (const item of fallback) {
+    assert.equal(item.recentNews, "");
+    assert.match(item.macroLink, /^Portfolio backdrop:/);
+    assert.deepEqual(item.sourceRefs, ["M4"]);
+  }
+  assert.deepEqual(memoGroundingFailures(fallback), []);
+  assert.deepEqual(memoGroundingFailures(deterministicRecommendationFallback(candidates)), []);
+  assert.deepEqual(memoGroundingFailures([{
+    symbol: "SNDK", recentNews: "No AI company-news synthesis was available during this refresh.",
+    macroLink: "Yields rose after payroll data."
+  }]), [
+    { field: "company-news", symbols: ["SNDK"] },
+    { field: "recommendation macro", symbols: ["SNDK"] }
+  ]);
 });
