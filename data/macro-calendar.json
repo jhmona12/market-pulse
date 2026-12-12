@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-11T15:14:45.047Z",
+  "generatedAt": "2026-12-12T13:45:16.052Z",
   "window": {
-    "today": "2026-12-11",
+    "today": "2026-12-12",
     "lookbackDays": 7,
     "monthsAhead": 6,
-    "startDate": "2026-12-04",
-    "endDate": "2027-06-11"
+    "startDate": "2026-12-05",
+    "endDate": "2027-06-12"
   },
   "sources": [
     {
       "source": "BLS Employment Situation",
-      "status": "ready",
-      "eventCount": 1,
-      "scraper": "fred-release-calendar"
+      "status": "fallback",
+      "eventCount": 6,
+      "scraper": "bls-release-schedule"
     },
     {
       "source": "BLS Consumer Price Index",
@@ -40,19 +40,6 @@
     }
   ],
   "events": [
-    {
-      "date": "2026-12-04",
-      "time": "8:30 AM ET",
-      "event": "Employment Situation",
-      "title": "Employment Situation",
-      "source": "BLS",
-      "importance": "High",
-      "sourceUrl": "https://fred.stlouisfed.org/releases/calendar?od=asc&rid=50&ve=2026-12-31&view=year&vs=2026-01-01",
-      "sourceName": "FRED release calendar",
-      "upstreamSource": "BLS",
-      "scraper": "fred-release-calendar",
-      "note": "FRED calendar for the BLS Employment Situation release. Direct BLS schedule pages can block automated requests."
-    },
     {
       "date": "2026-12-09",
       "time": "2:00 PM ET",
@@ -114,6 +101,18 @@
       "scraper": "bea-release-schedule"
     },
     {
+      "date": "2027-01-08",
+      "time": "8:30 AM ET",
+      "event": "Employment Situation",
+      "title": "Employment Situation",
+      "referenceMonth": "2026-12",
+      "source": "BLS",
+      "importance": "High",
+      "sourceUrl": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "sourceName": "BLS release schedule",
+      "scraper": "bls-release-schedule"
+    },
+    {
       "date": "2027-01-27",
       "time": "2:00 PM ET",
       "event": "FOMC Rate Decision",
@@ -124,6 +123,30 @@
       "sourceName": "Federal Reserve FOMC calendar",
       "scraper": "federal-reserve-fomc-calendar",
       "projectionMaterialsExpected": false
+    },
+    {
+      "date": "2027-02-05",
+      "time": "8:30 AM ET",
+      "event": "Employment Situation",
+      "title": "Employment Situation",
+      "referenceMonth": "2027-01",
+      "source": "BLS",
+      "importance": "High",
+      "sourceUrl": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "sourceName": "BLS release schedule",
+      "scraper": "bls-release-schedule"
+    },
+    {
+      "date": "2027-03-05",
+      "time": "8:30 AM ET",
+      "event": "Employment Situation",
+      "title": "Employment Situation",
+      "referenceMonth": "2027-02",
+      "source": "BLS",
+      "importance": "High",
+      "sourceUrl": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "sourceName": "BLS release schedule",
+      "scraper": "bls-release-schedule"
     },
     {
       "date": "2027-03-17",
@@ -138,6 +161,18 @@
       "projectionMaterialsExpected": true
     },
     {
+      "date": "2027-04-02",
+      "time": "8:30 AM ET",
+      "event": "Employment Situation",
+      "title": "Employment Situation",
+      "referenceMonth": "2027-03",
+      "source": "BLS",
+      "importance": "High",
+      "sourceUrl": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "sourceName": "BLS release schedule",
+      "scraper": "bls-release-schedule"
+    },
+    {
       "date": "2027-04-28",
       "time": "2:00 PM ET",
       "event": "FOMC Rate Decision",
@@ -148,6 +183,30 @@
       "sourceName": "Federal Reserve FOMC calendar",
       "scraper": "federal-reserve-fomc-calendar",
       "projectionMaterialsExpected": false
+    },
+    {
+      "date": "2027-05-07",
+      "time": "8:30 AM ET",
+      "event": "Employment Situation",
+      "title": "Employment Situation",
+      "referenceMonth": "2027-04",
+      "source": "BLS",
+      "importance": "High",
+      "sourceUrl": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "sourceName": "BLS release schedule",
+      "scraper": "bls-release-schedule"
+    },
+    {
+      "date": "2027-06-04",
+      "time": "8:30 AM ET",
+      "event": "Employment Situation",
+      "title": "Employment Situation",
+      "referenceMonth": "2027-05",
+      "source": "BLS",
+      "importance": "High",
+      "sourceUrl": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "sourceName": "BLS release schedule",
+      "scraper": "bls-release-schedule"
     },
     {
       "date": "2027-06-09",
