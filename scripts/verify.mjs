@@ -7,6 +7,8 @@ import { sortedSourceArticles } from "../src/dashboard/source-refs.js";
 
 import { memoGroundingFailures } from "./snapshot/ai-memo.mjs";
 
+import { breadthFile, verifyBreadth } from "./refresh/breadth-history.mjs";
+
 const root = process.cwd();
 const node = process.execPath;
 
@@ -123,6 +125,12 @@ const requiredJsonFiles = [
 ];
 
 for (const file of requiredJsonFiles) readJson(file);
+
+try {
+  verifyBreadth(readJson(breadthFile));
+} catch (error) {
+  fail(error.message);
+}
 
 const snapshot = readJson("data/snapshot.json");
 const scorebook = readJson("data/model-scorebook.json");
