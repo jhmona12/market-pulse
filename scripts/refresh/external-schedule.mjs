@@ -49,3 +49,12 @@ export function checkExternalRefresh({timestamp, expectedKey, mode, now = new Da
   }
   return slot;
 }
+
+// A cutover starts after an explicit Pacific date, never from a missing or
+// malformed setting. Both systems independently verify this same boundary.
+export function recurringTargetEligible(targetKey, fromDate) {
+  if (typeof targetKey !== "string" || !/^\d{4}-\d{2}-\d{2}-(morning|evening)$/.test(targetKey)) return false;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fromDate || "")) return false;
+  const start = readUtcMinute(`${fromDate}T00:00:00.000Z`);
+  return Boolean(start && targetKey.slice(0, 10) >= fromDate);
+}

@@ -55,7 +55,7 @@ test("pilot flag hands off only primary slots; existing fallback and ordinary ma
   assert.match(gate({...enabled, SCHEDULE: "17 5 * * *"}).stdout, /run_refresh=false/);
   assert.match(gate({...enabled, SCHEDULE: "47 5 * * *"}).stdout, /run_refresh=true/);
   assert.match(gate({...enabled, SCHEDULE: "17 5 * * *", ACTUAL_START_UTC_OVERRIDE:"2026-12-11T13:50:00Z"}).stdout, /run_refresh=true/);
-  assert.match(gate({...enabled, SCHEDULE: "47 5 * * *"}).stdout, /pilot_slot=true/);
+  assert.match(gate({...enabled, SCHEDULE: "47 5 * * *"}).stdout, /protected_slot=true/);
   assert.match(gate({...enabled, GITHUB_EVENT_NAME: "workflow_dispatch"}).stdout, /refresh_target_key=manual/);
 });
 
@@ -203,4 +203,60 @@ test("a forgotten live Worker setting cannot publish a second date or window", a
     {scheduler_mode: "live", scheduled_utc: winter, target_key: cases[0][1]}
   ]);
   assert.equal(sent.filter(input => input.scheduler_mode === "probe").length, cases.length - 1);
+});
+
+test("recurring primary starts on the configured Pacific date and leaves fallback enabled", () => {
+  const env = {GITHUB_EVENT_NAME:"schedule", EXTERNAL_REFRESH_RECURRING:"true", EXTERNAL_REFRESH_RECURRING_FROM:"2026-12-11"};
+  assert.match(gate({...env,SCHEDULE:"17 5 * * *"}).stdout, /replaced_native_primary=false/);
+  const next = {...env,ACTUAL_START_UTC_OVERRIDE:"2026-12-11T13:50:00Z"};
+  assert.match(gate({...next,SCHEDULE:"17 5 * * *"}).stdout, /replaced_native_primary=true/);
+  assert.match(gate({...next,SCHEDULE:"47 5 * * *"}).stdout, /run_refresh=true/);
+  assert.match(gate({...next,SCHEDULE:"47 5 * * *"}).stdout, /replaced_native_primary=false/);
+  const rollback = gate({...next,SCHEDULE:"17 5 * * *",EXTERNAL_REFRESH_RECURRING:"false"}).stdout;
+  assert.match(rollback,/run_refresh=true/);
+  assert.match(rollback,/protected_slot=false/);
+  assert.match(rollback,/check_publish_intent=true/);
+});
+
+test("recurring Worker requires its own valid start date and ignores off-window cron", async () => {
+  const at = Date.parse("2026-12-11T13:17:00.000Z");
+  const modes = [];
+  const opts = {cron:primaryCron,now:()=>at+1000,log:()=>{},fetchImpl:async (_url, req)=>{
+    modes.push(JSON.parse(req.body).inputs.scheduler_mode);
+    return new Response(null,{status:204});
+  }};
+  const env = {SCHEDULER_MODE:"recurring",GITHUB_DISPATCH_TOKEN:"fake"};
+  for (const from of [undefined, "2026-12-12", "2026-02-30", "2026-12-11"]) {
+    await dispatchScheduledRefresh(at,{...env,LIVE_RECURRING_FROM:from},opts);
+  }
+  assert.deepEqual(modes,["probe","probe","probe","live"]);
+});
+
+test("pilot diagnostics separate configured mode from the actual dispatch", async () => {
+  const time = Date.parse("2026-12-12T00:17:00Z");
+  const token = "do-not-log-this-token";
+  for (const [target, effectiveMode, modeReason] of [
+    ["2026-12-11-evening", "live", "pilot_target_matches"],
+    ["2026-12-12-evening", "probe", "pilot_target_not_matched"],
+    [undefined, "probe", "pilot_target_not_matched"]
+  ]) {
+    const events = [];
+    await dispatchScheduledRefresh(time, {
+      SCHEDULER_MODE: "live", LIVE_PILOT_TARGET: target, GITHUB_DISPATCH_TOKEN: token
+    }, {
+      cron: primaryCron, now: () => time + 15_000,
+      log: line => events.push(JSON.parse(line)),
+      fetchImpl: async (_url, req) => {
+        assert.equal(JSON.parse(req.body).inputs.scheduler_mode, effectiveMode);
+        return new Response(null, {status: 204});
+      }
+    });
+    assert.equal(events[0].configuredMode, "live");
+    for (const event of events.slice(1)) {
+      assert.equal(event.configuredMode, "live");
+      assert.equal(event.effectiveMode, effectiveMode);
+      assert.equal(event.modeReason, modeReason);
+    }
+    assert.ok(!JSON.stringify(events).includes(token));
+  }
 });
