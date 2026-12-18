@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { appendFileSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -90,6 +90,7 @@ async function liveCompletedTargets() {
   if (!ledgerUrl || !statusUrl) return { targets, checked: false, errors: [] };
 
   const errors = [];
+  let priceDate = null;
   try {
     const ledger = await fetchJson(ledgerUrl);
     (Array.isArray(ledger?.successfulTargets) ? ledger.successfulTargets : []).forEach((entry) => {
@@ -103,6 +104,7 @@ async function liveCompletedTargets() {
 
   try {
     const status = await fetchJson(statusUrl);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(status?.marketDataAsOfDate || "")) priceDate = status.marketDataAsOfDate;
     if (status?.status === "success" && status?.publishStatus === "published" && status?.refreshTargetKey) {
       targets.add(status.refreshTargetKey);
     }
@@ -110,7 +112,7 @@ async function liveCompletedTargets() {
     errors.push(`live status unavailable: ${error.message}`);
   }
 
-  return { targets, checked: true, errors };
+  return { targets, checked: true, errors, priceDate };
 }
 
 function expectedTargetsForNow(date = now) {
@@ -146,11 +148,26 @@ async function monitorRefreshes() {
     missingLive,
     liveDashboardBaseUrl: liveDashboardBaseUrl || null,
     liveCheckErrors: liveCompleted.errors,
+    livePriceDate: liveCompleted.priceDate ?? null,
     latestCompletedTargets: [...completed].sort().slice(-8),
     latestLiveCompletedTargets: [...liveCompleted.targets].sort().slice(-8)
   };
 
   console.log(JSON.stringify(summary, null, 2));
+  if (process.env.GITHUB_STEP_SUMMARY && (missing.length || missingLive.length || liveCompleted.errors.length)) {
+    const details = [
+      "### Market Pulse refresh health check",
+      "",
+      ...(missing.length ? [`- No confirmed repository publication: ${missing.join(", ")}.`] : []),
+      ...(missingLive.length ? [`- Not confirmed on the live dashboard: ${missingLive.join(", ")}.`] : []),
+      ...(liveCompleted.errors.length ? ["- Some live files could not be read; a missing receipt may reflect a failed check."] : []),
+      `- Last reported live price date: ${liveCompleted.priceDate || "unknown"}.`,
+      "- This check detects missing publication, not the cause. Check the refresh run for the slot, or Cloudflare dispatch logs if no run exists.",
+      ""
+    ];
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, details.join("\n"));
+  }
+
   if (missing.length) {
     console.error(`Missing completed refresh target(s): ${missing.join(", ")}`);
     process.exitCode = 1;
