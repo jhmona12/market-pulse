@@ -19,6 +19,22 @@ const blsEmploymentSnapshot = [
   ["2027-05-01", "2027-06-04"]
 ];
 
+const blsCpiSchedule = {
+  event: "Consumer Price Index",
+  url: "https://www.bls.gov/schedule/news_release/cpi.htm",
+  checked: "December 18, 2026",
+  expires: "2027-03-12",
+  snapshot: [
+    ["2026-12-01", "2027-01-13"], ["2027-01-01", "2027-02-11"],
+    ["2027-02-01", "2027-03-10"], ["2027-03-01", "2027-04-13"],
+    ["2027-04-01", "2027-05-12"], ["2027-05-01", "2027-06-10"]
+  ]
+};
+const blsEmploymentSchedule = {
+  event: "Employment Situation", url: blsEmploymentUrl,
+  checked: "December 12, 2026", expires: blsEmploymentSnapshotExpires, snapshot: blsEmploymentSnapshot
+};
+
 const monthIndex = new Map([
   ["january", 0],
   ["february", 1],
@@ -198,18 +214,18 @@ async function scrapeFredBlsCalendar(release, windowStartKey, windowEndKey) {
   return events;
 }
 
-function employmentEvent(referenceMonth, date, time, scraper) {
+function blsScheduleEvent(schedule, referenceMonth, date, time, scraper) {
   return {
-    date, time, event: "Employment Situation", title: "Employment Situation",
+    date, time, event: schedule.event, title: schedule.event,
     referenceMonth: referenceMonth.slice(0, 7), source: "BLS", importance: "High",
-    sourceUrl: blsEmploymentUrl, sourceName: "BLS release schedule", scraper,
+    sourceUrl: schedule.url, sourceName: "BLS release schedule", scraper,
     ...(scraper === "bls-schedule-snapshot" ? {
-      note: "Stored BLS schedule checked December 12, 2026; live sources unavailable."
+      note: `Stored BLS schedule checked ${schedule.checked}; live sources unavailable.`
     } : {})
   };
 }
 
-export function parseBlsEmploymentCalendar(html, start, end) {
+function parseBlsCalendar(schedule, html, start, end) {
   const events = [];
   const months = [...monthIndex.keys()];
   for (const [, row] of html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
@@ -225,24 +241,34 @@ export function parseBlsEmploymentCalendar(html, start, end) {
     const date = parseMonthDayYear(`${month} ${release[2]}, ${release[3]}`);
     if (Number(date?.slice(8, 10)) !== Number(release[2]) || !dateWithinWindow(date, start, end)) continue;
     const referenceMonth = `${ref[2]}-${String(monthIndex.get(ref[1].toLowerCase()) + 1).padStart(2, "0")}`;
-    events.push(employmentEvent(referenceMonth, date, `${Number(time[1])}:${time[2]} ${time[3]} ET`, "bls-release-schedule"));
+    events.push(blsScheduleEvent(schedule, referenceMonth, date, `${Number(time[1])}:${time[2]} ${time[3]} ET`, "bls-release-schedule"));
   }
   return dedupeAndSort(events);
 }
 
-export async function employmentFallback(fredEvents, start, end, today, loadBls = fetchText) {
+export function parseBlsEmploymentCalendar(html, start, end) {
+  return parseBlsCalendar(blsEmploymentSchedule, html, start, end);
+}
+export function employmentFallback(...args) {
+  return blsCalendarFallback(blsEmploymentSchedule, ...args);
+}
+export function cpiFallback(...args) {
+  return blsCalendarFallback(blsCpiSchedule, ...args);
+}
+
+async function blsCalendarFallback(schedule, fredEvents, start, end, today, loadBls = fetchText) {
   const hasUpcoming = events => events.some(event => event.date >= today);
   if (hasUpcoming(fredEvents)) return null;
   let official = [];
   try {
-    official = parseBlsEmploymentCalendar(await loadBls(blsEmploymentUrl, 8000), start, end);
+    official = parseBlsCalendar(schedule, await loadBls(schedule.url, 8000), start, end);
   } catch {
     // BLS may block some runner IPs. Use the bounded, verified copy below.
   }
   const useLive = hasUpcoming(official);
-  const fallback = useLive ? official : today <= blsEmploymentSnapshotExpires
-    ? blsEmploymentSnapshot.filter(([, date]) => dateWithinWindow(date, start, end))
-      .map(([month, date]) => employmentEvent(month, date, "8:30 AM ET", "bls-schedule-snapshot"))
+  const fallback = useLive ? official : today <= schedule.expires
+    ? schedule.snapshot.filter(([, date]) => dateWithinWindow(date, start, end))
+      .map(([month, date]) => blsScheduleEvent(schedule, month, date, "8:30 AM ET", "bls-schedule-snapshot"))
     : [];
   if (!hasUpcoming(fallback)) return null;
   const dates = new Set(fallback.map(event => event.date));
@@ -363,7 +389,7 @@ async function main() {
     }
     const fallback = release.rid === 50
       ? await employmentFallback(events, windowStartKey, windowEndKey, todayKey)
-      : null;
+      : release.rid === 10 ? await cpiFallback(events, windowStartKey, windowEndKey, todayKey) : null;
     if (fallback) ({events, scraper} = fallback);
     allEvents.push(...events);
     const status = fallback ? "fallback" : error ? "error" : events.length ? "ready" : "empty";
