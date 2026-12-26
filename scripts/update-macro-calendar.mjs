@@ -30,6 +30,20 @@ const blsCpiSchedule = {
     ["2027-04-01", "2027-05-12"], ["2027-05-01", "2027-06-10"]
   ]
 };
+// Official BLS PPI schedule, checked December 25, 2026. Reverify this
+// dated copy after March 12; never infer releases beyond published rows.
+const blsPpiSchedule = {
+  event: "Producer Price Index",
+  url: "https://www.bls.gov/schedule/news_release/ppi.htm",
+  checked: "December 25, 2026",
+  expires: "2027-03-12",
+  snapshot: [
+    ["2026-11-01", "2026-12-15"], ["2026-12-01", "2027-01-14"],
+    ["2027-01-01", "2027-02-12"], ["2027-02-01", "2027-03-12"],
+    ["2027-03-01", "2027-04-14"], ["2027-04-01", "2027-05-13"],
+    ["2027-05-01", "2027-06-11"]
+  ]
+};
 const blsEmploymentSchedule = {
   event: "Employment Situation", url: blsEmploymentUrl,
   checked: "December 12, 2026", expires: blsEmploymentSnapshotExpires, snapshot: blsEmploymentSnapshot
@@ -256,6 +270,10 @@ export function cpiFallback(...args) {
   return blsCalendarFallback(blsCpiSchedule, ...args);
 }
 
+export function ppiFallback(...args) {
+  return blsCalendarFallback(blsPpiSchedule, ...args);
+}
+
 async function blsCalendarFallback(schedule, fredEvents, start, end, today, loadBls = fetchText) {
   const hasUpcoming = events => events.some(event => event.date >= today);
   if (hasUpcoming(fredEvents)) return null;
@@ -389,7 +407,9 @@ async function main() {
     }
     const fallback = release.rid === 50
       ? await employmentFallback(events, windowStartKey, windowEndKey, todayKey)
-      : release.rid === 10 ? await cpiFallback(events, windowStartKey, windowEndKey, todayKey) : null;
+      : release.rid === 10 ? await cpiFallback(events, windowStartKey, windowEndKey, todayKey)
+      : release.rid === 46 ? await ppiFallback(events, windowStartKey, windowEndKey, todayKey)
+      : null;
     if (fallback) ({events, scraper} = fallback);
     allEvents.push(...events);
     const status = fallback ? "fallback" : error ? "error" : events.length ? "ready" : "empty";
