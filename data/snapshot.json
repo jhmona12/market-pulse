@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-26T14:42:24.617Z",
+  "generatedAt": "2026-12-26T18:31:33.083Z",
   "model": {
     "status": "ready",
-    "generatedAt": "2026-12-26T14:39:19.567739+00:00",
+    "generatedAt": "2026-12-26T18:27:40.618795+00:00",
     "asOfDate": "2026-12-24",
     "expectedAsOfDate": "2026-12-24",
     "isStale": false,
@@ -1368,44 +1368,56 @@
     }
   },
   "note": {
-    "headline": "Funding and credit signals argue for tighter risk control.",
-    "body": "Axios Macro readers see steady U.S. growth and higher Fed rates in 2027 Traders Union Stocks rebound into the Santa Claus rally window, but a new chip export law, narrow breadth, uncertain 2027 earnings, and a housing slump temper the cheer. 43% of screened names are above both the 50-day and 200-day averages; trend-confirmed model leaders are CEG, APP, VST, GNRC, PWR.",
+    "headline": "The trade truce lifted stocks, but export restrictions make the chip rebound a watch, not a buy.",
+    "body": "The U.S.-China truce extension lifted holiday trading, but reported export restrictions still threaten chip-equipment sales to China. Keep new exposure on hold until semiconductor prices and volume confirm the rebound.",
     "changed": [
-      "Earnings: No broad earnings-linked signal cleared the current screen; treat company reports as name-specific risk rather than a market driver.",
-      "Retail attention: The last successful Reddit sample (7.9 hours old) highlighted XRX; treat this as stale sentiment context, not verified news.",
       "Breadth: 55% of the screened universe is above the 50-day average, 60% is above the 200-day, and 43% clears both trend lines.",
+      "Market drivers: The six-month trade truce extension helped lift stocks on December 24, but reported restrictions on chipmaking equipment argue against treating the rally as an all-clear for suppliers. (S7, S8)",
+      "Earnings: Keep AI earnings exposure selective. The latest coverage points to Nvidia and Micron as major contributors to expected S&P 500 profit growth, yet Micron fell more than 6% after hours despite a beat and raise.",
+      "Earnings: No broad earnings-linked signal cleared the current screen; treat company reports as name-specific risk rather than a market driver.",
+      "Retail attention: The last successful Reddit sample (11.7 hours old) highlighted XRX; treat this as stale sentiment context, not verified news.",
       "Tactical implication: CEG (Top Decile), APP (Top Decile), VST (Top Decile), GNRC (Top Decile) are the setups that currently merit review after the market backdrop is considered."
     ],
     "watch": [
       "Next catalyst: Employment Situation on 2027-01-08 at 8:30 AM ET; Consumer Price Index on 2027-01-13 at 8:30 AM ET; Producer Price Index on 2027-01-14 at 8:30 AM ET; reassess rates and sector leadership after the release.",
       "Confirmation risk: COIN, LRCX, INTC, SNDK rank highly but are not momentum confirmed; keep them in the watch bucket until price trend improves.",
-      "Confirmation check: ETF leaders are SPY, QQQ, IWM; if they roll over while single-name ranks stay high, reduce confidence in the long book."
+      "Confirmation check: ETF leaders are SPY, QQQ, IWM; if they roll over while single-name ranks stay high, reduce confidence in the long book.",
+      "Check whether LRCX closes above $185.26 or AMAT above $307.44 within five trading sessions of the December 24 close, with stronger volume."
     ],
-    "generatedBy": "deterministic"
+    "generatedBy": "ai_with_fact_guardrails"
   },
   "aiRecommendations": {
-    "status": "ai_error",
+    "status": "ready",
     "model": "gpt-6.2-sol",
-    "headline": "Deterministic strategy fallback is showing because AI synthesis failed.",
-    "macroView": "The strategy memo is unavailable. The research below uses deterministic model rankings and sourced market context.",
-    "dailyRead": null,
-    "deeperRead": {
-      "status": "ready",
-      "lookbackDays": 7,
-      "summary": "AI Deeper Read was unavailable, so these are the highest-quality differentiated source angles selected deterministically. Strategy memo AI call failed.",
-      "cards": [
-        {
-          "sourceRef": "S12",
-          "sourceName": "Schwab Weekly Market Outlook",
-          "title": "Washington: What to Watch Now",
-          "url": "https://www.schwab.com/learn/story/washington-what-to-watch-now",
-          "publishedAt": "2026-12-22T18:55:38.000Z",
-          "thesis": "Learn what Washington developments could mean for investors, including a March funding deadline, new SEC and CFTC commissioners, and Nvidia scrutiny.",
-          "whyItMatters": "| Charles Schwab Search Insights & Education Government Policy Washington: What to Watch Now Learn what Washington developments could mean for investors, including a March funding deadline, new SEC and CFTC commissioners, and Nvidia scrutiny. December 22, 2026 • Michael Townsend Key takeaways Congress hits the finish line, pushing off the risk of a government shutdown to March.",
-          "marketReadThrough": "Monitor: confirm whether the source's stated Geopolitics and policy and Commodities and energy mechanism appears in related prices, yields, margins, or sector-relative performance.",
-          "variantAngle": "Inference: the investable question is whether the source's stated mechanism changes sector margins or policy expectations; the article does not establish that outcome on its own.",
-          "confidence": "High"
-        }
+    "usage": {
+      "model": "gpt-6.2-sol",
+      "inputTokens": 80270,
+      "cachedInputTokens": 0,
+      "outputTokens": 3853,
+      "reasoningTokens": 0,
+      "totalTokens": 84123,
+      "estimatedCostUsd": 0.19907,
+      "pricingPerMillion": {
+        "input": 2,
+        "cachedInput": 0.1,
+        "output": 10
+      }
+    },
+    "companyContextCount": 12,
+    "headline": "Funding and credit signals argue for tighter risk control.",
+    "macroView": "Axios Macro readers see steady U.S. growth and higher Fed rates in 2027 Traders Union Stocks rebound into the Santa Claus rally window, but a new chip export law, narrow breadth, uncertain 2027 earnings, and a housing slump temper the cheer. Next macro decision points: Employment Situation on 2027-01-08; Consumer Price Index on 2027-01-13; Producer Price Index on 2027-01-14. Sector confirmation: Communication Services +13.37% over 30D, +10.05% vs SPY; Information Technology +6.83% over 30D, +3.51% vs SPY; Industrials +5.33% over 30D, +2.01% vs SPY.",
+    "dailyRead": {
+      "headline": "The trade truce lifted stocks, but export restrictions make the chip rebound a watch, not a buy.",
+      "body": "The U.S.-China truce extension lifted holiday trading, but reported export restrictions still threaten chip-equipment sales to China. Keep new exposure on hold until semiconductor prices and volume confirm the rebound.",
+      "keyTakeaways": [
+        "Market drivers: The six-month trade truce extension helped lift stocks on December 24, but reported restrictions on chipmaking equipment argue against treating the rally as an all-clear for suppliers. (S7, S8)",
+        "Earnings: Keep AI earnings exposure selective. The latest coverage points to Nvidia and Micron as major contributors to expected S&P 500 profit growth, yet Micron fell more than 6% after hours despite a beat and raise.",
+        "Retail attention: Do not use the cached Reddit sample to confirm a trade; its only filtered ticker had one mention and did not overlap with the recommendation list.",
+        "Breadth: Do not mistake the technology bounce for a trend repair. XLK gained 6.83% over 30 days but remained below both its 50- and 200-day averages; IWM was also below both.",
+        "Model read: Treat the highest tactical ranks as research leads, not entries. The first four share the same score, and all 12 leading names were below their 200-day averages with weak volume confirmation."
+      ],
+      "watchItems": [
+        "Check whether LRCX closes above $185.26 or AMAT above $307.44 within five trading sessions of the December 24 close, with stronger volume."
       ]
     },
     "recommendations": [
@@ -1413,122 +1425,416 @@
         "symbol": "COIN",
         "action": "Watch for activation",
         "conviction": "Review",
-        "setup": "COIN: still ranks highly, but it is not momentum-confirmed. Flags include Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation; RSI 60; rules score n/a; rebound activation requires a close above $105.65 within 5 trading days.",
-        "whyNow": "Policy/geopolitics: Stocks rebound into the Santa Claus rally window, but a new chip export law, narrow breadth, uncertain 2027 earnings, and a housing slump temper the cheer.",
-        "rationale": "COIN: still ranks highly, but it is not momentum-confirmed. Flags include Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation; RSI 60; rules score n/a; rebound activation requires a close above $105.65 within 5 trading days.",
-        "companyOverview": "",
-        "marketCap": "",
-        "earningsContext": "",
-        "recentNews": "",
+        "setup": "Model rebound watch",
+        "whyNow": "Rank #1 of 500; -42.81% 60-day return versus SPY; below one or both major moving averages.",
+        "rationale": "The model ranks COIN highly, but price has not confirmed a rebound. Requires a close above $105.65 within 5 trading days before it is actionable. Rank #1 of 500; -42.81% 60-day return versus SPY; below one or both major moving averages.",
+        "companyOverview": "Coinbase (NASDAQ: COIN) is building the future of finance for people, institutions and their agents, with one place to trade crypto, equities, derivatives and prediction markets, use stablecoins, and connect AI agents with clear controls.",
+        "marketCap": "$26.9B",
+        "earningsContext": "Last reported 2026-10-29 for the Sep 2026 fiscal quarter; EPS 0.28 versus consensus -0.16; surprise 275%. Exact next report date was not available; Nasdaq lists the next forecast fiscal period as Dec 2026 with consensus -0.08.",
+        "recentNews": "No clear recent company-specific catalyst was found in the supplied headlines.",
         "macroLink": "Portfolio backdrop, not a company catalyst: Syz Group’s 10 market scenarios for 2027 include a central bank cyberattack, a UBS move to Miami and weight-loss pills cutting packaged-food demand",
         "macroEvidence": "CNBC Markets, 2026-12-26: An AI attack on a central bank and UBS in Miami?",
-        "modelEvidence": "Rank 1 of 500; percentile 100.0; reasons: Liquid versus universe.",
-        "technicalEvidence": "Close 101.72; 7D +9.53%; 30D -0.62%; 60D vs SPY -42.81%; RSI 60.",
-        "momentumEvidence": "Model Rebound Watch; Not Momentum Confirmed; Activation Pending; risk flags: Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation.",
+        "modelEvidence": "Rank #1 of 500; 100.0 percentile; reasons: Liquid versus universe.",
+        "technicalEvidence": "7D +9.53%; 14D +1.12%; 30D -0.62%; 60D vs SPY -42.81%; RSI 60; below one or both major moving averages",
+        "momentumEvidence": "Model rebound watch; risk flags: Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation.",
         "risk": "Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation",
-        "invalidation": "Downgrade if the name loses trend confirmation, the model rank falls materially, or the macro/source backdrop turns against the setup.",
+        "invalidation": "Downgrade if price loses trend confirmation, the model rank falls materially, or sector confirmation weakens.",
         "sourceRefs": [
-          "S2"
+          "S3",
+          "C1-EARNINGS",
+          "C1-MARKETCAP",
+          "C1-IR"
+        ],
+        "setupTags": [
+          "Model Rebound Watch",
+          "Not Momentum Confirmed",
+          "Activation Pending"
         ]
       },
       {
         "symbol": "LRCX",
         "action": "Watch for activation",
         "conviction": "Review",
-        "setup": "LRCX ranks highly in the model book and should be reviewed against the macro tape before any trade decision.",
-        "whyNow": "Policy/geopolitics: Stocks rebound into the Santa Claus rally window, but a new chip export law, narrow breadth, uncertain 2027 earnings, and a housing slump temper the cheer.",
-        "rationale": "LRCX is a top model candidate with -42.79% 60-day relative return versus SPY.",
-        "companyOverview": "",
-        "marketCap": "",
-        "earningsContext": "",
-        "recentNews": "",
+        "setup": "Model rebound watch",
+        "whyNow": "Rank #2 of 500; -42.79% 60-day return versus SPY; below one or both major moving averages.",
+        "rationale": "The model ranks LRCX highly, but price has not confirmed a rebound. Requires a close above $185.26 within 5 trading days before it is actionable. Rank #2 of 500; -42.79% 60-day return versus SPY; below one or both major moving averages.",
+        "companyOverview": "Lam Research Corporation is a global supplier of innovative wafer fabrication equipment and services to the semiconductor industry. Lam's equipment and services allow customers to build smaller and better-performing devices. In fact, today nearly every advanced chip is built with Lam technology. We combine superior...",
+        "marketCap": "$223.7B",
+        "earningsContext": "Last reported 2026-10-21 for the Sep 2026 fiscal quarter; EPS 2.2 versus consensus 2.17; surprise 1.38%. Exact next report date was not available; Nasdaq lists the next forecast fiscal period as Dec 2026 with consensus 2.34.",
+        "recentNews": "No clear recent company-specific catalyst was found in the supplied headlines.",
         "macroLink": "Portfolio backdrop, not a company catalyst: Syz Group’s 10 market scenarios for 2027 include a central bank cyberattack, a UBS move to Miami and weight-loss pills cutting packaged-food demand",
         "macroEvidence": "CNBC Markets, 2026-12-26: An AI attack on a central bank and UBS in Miami?",
-        "modelEvidence": "Rank 2 of 500; percentile 99.8; reasons: Liquid versus universe.",
-        "technicalEvidence": "Close 179.05; 7D -10.32%; 30D -8.58%; 60D vs SPY -42.79%; RSI 40.",
-        "momentumEvidence": "Model Rebound Watch; Not Momentum Confirmed; Activation Pending; risk flags: Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation.",
+        "modelEvidence": "Rank #2 of 500; 99.8 percentile; reasons: Liquid versus universe.",
+        "technicalEvidence": "7D -10.32%; 14D +0.66%; 30D -8.58%; 60D vs SPY -42.79%; RSI 40; below one or both major moving averages",
+        "momentumEvidence": "Model rebound watch; risk flags: Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation.",
         "risk": "Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation",
-        "invalidation": "Downgrade if the name loses trend confirmation, the model rank falls materially, or the macro/source backdrop turns against the setup.",
+        "invalidation": "Downgrade if price loses trend confirmation, the model rank falls materially, or sector confirmation weakens.",
         "sourceRefs": [
-          "S2"
+          "S7",
+          "S8",
+          "C2-EARNINGS",
+          "C2-MARKETCAP",
+          "C2-IR",
+          "S3"
+        ],
+        "setupTags": [
+          "Model Rebound Watch",
+          "Not Momentum Confirmed",
+          "Activation Pending"
         ]
       },
       {
         "symbol": "INTC",
-        "action": "Research long setup",
+        "action": "Watch, do not chase",
         "conviction": "Review",
-        "setup": "INTC ranks highly in the model book and should be reviewed against the macro tape before any trade decision.",
-        "whyNow": "Policy/geopolitics: Stocks rebound into the Santa Claus rally window, but a new chip export law, narrow breadth, uncertain 2027 earnings, and a housing slump temper the cheer.",
-        "rationale": "INTC is a top model candidate with -49.91% 60-day relative return versus SPY.",
-        "companyOverview": "",
-        "marketCap": "",
-        "earningsContext": "",
-        "recentNews": "",
+        "setup": "Not momentum confirmed",
+        "whyNow": "Rank #3 of 500; -49.91% 60-day return versus SPY; below one or both major moving averages.",
+        "rationale": "The model ranks INTC highly, but the setup is not clean momentum yet. Rank #3 of 500; -49.91% 60-day return versus SPY; below one or both major moving averages.",
+        "companyOverview": "Intel (Nasdaq: INTC) designs and manufactures advanced semiconductors that connect and power the modern world. Every day, our engineers create new technologies that enhance and shape the future of computing to enable new possibilities for every customer we serve.",
+        "marketCap": "$303.3B",
+        "earningsContext": "Last reported 2026-10-29 for the Sep 2026 fiscal quarter; EPS 0.41 versus consensus 0.28; surprise 46.43%. Exact next report date was not available; Nasdaq lists the next forecast fiscal period as Dec 2026 with consensus 0.15.",
+        "recentNews": "No clear recent company-specific catalyst was found in the supplied headlines.",
         "macroLink": "Portfolio backdrop, not a company catalyst: Syz Group’s 10 market scenarios for 2027 include a central bank cyberattack, a UBS move to Miami and weight-loss pills cutting packaged-food demand",
         "macroEvidence": "CNBC Markets, 2026-12-26: An AI attack on a central bank and UBS in Miami?",
-        "modelEvidence": "Rank 3 of 500; percentile 99.6; reasons: Long-horizon momentum ahead of sector median; Liquid versus universe.",
-        "technicalEvidence": "Close 57.07; 7D -2.59%; 30D +4.14%; 60D vs SPY -49.91%; RSI 47.",
-        "momentumEvidence": "Not Momentum Confirmed; risk flags: Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation.",
+        "modelEvidence": "Rank #3 of 500; 99.6 percentile; reasons: Long-horizon momentum ahead of sector median; Liquid versus universe.",
+        "technicalEvidence": "7D -2.59%; 14D +7.11%; 30D +4.14%; 60D vs SPY -49.91%; RSI 47; below one or both major moving averages",
+        "momentumEvidence": "Not momentum confirmed; risk flags: Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation.",
         "risk": "Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation",
-        "invalidation": "Downgrade if the name loses trend confirmation, the model rank falls materially, or the macro/source backdrop turns against the setup.",
+        "invalidation": "Downgrade if price loses trend confirmation, the model rank falls materially, or sector confirmation weakens.",
         "sourceRefs": [
-          "S2"
+          "S8",
+          "C3-EARNINGS",
+          "C3-MARKETCAP",
+          "C3-IR",
+          "S3"
+        ],
+        "setupTags": [
+          "Not Momentum Confirmed"
         ]
       },
       {
         "symbol": "SNDK",
-        "action": "Research long setup",
+        "action": "Watch, do not chase",
         "conviction": "Review",
-        "setup": "SNDK ranks highly in the model book and should be reviewed against the macro tape before any trade decision.",
-        "whyNow": "Policy/geopolitics: Stocks rebound into the Santa Claus rally window, but a new chip export law, narrow breadth, uncertain 2027 earnings, and a housing slump temper the cheer.",
-        "rationale": "SNDK is a top model candidate with -57.17% 60-day relative return versus SPY.",
-        "companyOverview": "",
-        "marketCap": "",
-        "earningsContext": "",
-        "recentNews": "",
+        "setup": "Not momentum confirmed",
+        "whyNow": "Rank #4 of 500; -57.17% 60-day return versus SPY; below one or both major moving averages.",
+        "rationale": "The model ranks SNDK highly, but the setup is not clean momentum yet. Rank #4 of 500; -57.17% 60-day return versus SPY; below one or both major moving averages.",
+        "companyOverview": "Built on more than three decades of innovation, Sandisk is a vertically integrated global semiconductor company dedicated to delivering memory technologies that help people and businesses unlock the potential of their data. From the enterprise SSDs powering AI infrastructure to consumer devices and connected systems...",
+        "marketCap": "$112.0B",
+        "earningsContext": "Last reported 2026-10-29 for the Sep 2026 fiscal quarter; EPS 6.11 versus consensus 5.77; surprise 5.89%. Exact next report date was not available; Nasdaq lists the next forecast fiscal period as Dec 2026 with consensus 7.02.",
+        "recentNews": "No clear recent company-specific catalyst was found in the supplied headlines.",
         "macroLink": "Portfolio backdrop, not a company catalyst: Syz Group’s 10 market scenarios for 2027 include a central bank cyberattack, a UBS move to Miami and weight-loss pills cutting packaged-food demand",
         "macroEvidence": "CNBC Markets, 2026-12-26: An AI attack on a central bank and UBS in Miami?",
-        "modelEvidence": "Rank 4 of 500; percentile 99.4; reasons: Long-horizon momentum ahead of sector median; Liquid versus universe.",
-        "technicalEvidence": "Close 87.46; 7D -9.41%; 30D +12.20%; 60D vs SPY -57.17%; RSI 36.",
-        "momentumEvidence": "Not Momentum Confirmed; risk flags: Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation.",
+        "modelEvidence": "Rank #4 of 500; 99.4 percentile; reasons: Long-horizon momentum ahead of sector median; Liquid versus universe.",
+        "technicalEvidence": "7D -9.41%; 14D +2.38%; 30D +12.20%; 60D vs SPY -57.17%; RSI 36; below one or both major moving averages",
+        "momentumEvidence": "Not momentum confirmed; risk flags: Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation.",
         "risk": "Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation",
-        "invalidation": "Downgrade if the name loses trend confirmation, the model rank falls materially, or the macro/source backdrop turns against the setup.",
+        "invalidation": "Downgrade if price loses trend confirmation, the model rank falls materially, or sector confirmation weakens.",
         "sourceRefs": [
-          "S2"
+          "S2",
+          "S18",
+          "C4-EARNINGS",
+          "C4-MARKETCAP",
+          "C4-IR",
+          "S3"
+        ],
+        "setupTags": [
+          "Not Momentum Confirmed"
+        ]
+      },
+      {
+        "symbol": "AMAT",
+        "action": "Watch for activation",
+        "conviction": "Review",
+        "setup": "Model rebound watch",
+        "whyNow": "Rank #5 of 500; -39.11% 60-day return versus SPY; below one or both major moving averages.",
+        "rationale": "The model ranks AMAT highly, but price has not confirmed a rebound. Requires a close above $307.44 within 5 trading days before it is actionable. Rank #5 of 500; -39.11% 60-day return versus SPY; below one or both major moving averages.",
+        "companyOverview": "Applied Materials, Inc. (Nasdaq: AMAT) is the leader in materials engineering solutions that are at the foundation of virtually every new semiconductor and advanced display in the world. The technology we create is essential to advancing AI and accelerating the commercialization of next-generation chips. At Applied,...",
+        "marketCap": "$234.2B",
+        "earningsContext": "Last reported 2026-11-12 for the Oct 2026 fiscal quarter; EPS 4.16 versus consensus 4.06; surprise 2.46%. Exact next report date was not available; Nasdaq lists the next forecast fiscal period as Jan 2027 with consensus 4.37.",
+        "recentNews": "No clear recent company-specific catalyst was found in the supplied headlines.",
+        "macroLink": "Portfolio backdrop, not a company catalyst: Syz Group’s 10 market scenarios for 2027 include a central bank cyberattack, a UBS move to Miami and weight-loss pills cutting packaged-food demand",
+        "macroEvidence": "CNBC Markets, 2026-12-26: An AI attack on a central bank and UBS in Miami?",
+        "modelEvidence": "Rank #5 of 500; 99.2 percentile; reasons: Long-horizon momentum ahead of sector median; Liquid versus universe.",
+        "technicalEvidence": "7D -8.90%; 14D +0.21%; 30D -8.10%; 60D vs SPY -39.11%; RSI 42; below one or both major moving averages",
+        "momentumEvidence": "Model rebound watch; risk flags: Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation.",
+        "risk": "Above-sector volatility; Below 50d trend; Below 200d trend; Weak volume confirmation",
+        "invalidation": "Downgrade if price loses trend confirmation, the model rank falls materially, or sector confirmation weakens.",
+        "sourceRefs": [
+          "S7",
+          "S8",
+          "C5-EARNINGS",
+          "C5-MARKETCAP",
+          "C5-IR",
+          "S3"
+        ],
+        "setupTags": [
+          "Model Rebound Watch",
+          "Not Momentum Confirmed",
+          "Activation Pending"
         ]
       }
     ],
+    "avoidList": {
+      "status": "ready",
+      "summary": "Avoid list is driven by the bottom of the XGBoost rank model: AAPL, ABBV, ACGL, YUM, ADP are the weakest current long candidates; bottom-rank concentration is most elevated versus universe weight in Utilities and Financials.",
+      "sectors": [
+        {
+          "sector": "Utilities",
+          "count": 15,
+          "examples": [
+            "AEE",
+            "CNP",
+            "CMS",
+            "D"
+          ],
+          "universeCount": 30,
+          "bottomSharePct": 20,
+          "universeSharePct": 6,
+          "representationRatio": 3.33,
+          "rationale": "Utilities is 3.33x represented in the bottom model window (15 of 75 names) versus its share of the full universe; examples include AEE, CNP, CMS, D."
+        },
+        {
+          "sector": "Financials",
+          "count": 24,
+          "examples": [
+            "ACGL",
+            "V",
+            "USB",
+            "TRV"
+          ],
+          "universeCount": 77,
+          "bottomSharePct": 32,
+          "universeSharePct": 15.4,
+          "representationRatio": 2.08,
+          "rationale": "Financials is 2.08x represented in the bottom model window (24 of 75 names) versus its share of the full universe; examples include ACGL, V, USB, TRV."
+        },
+        {
+          "sector": "Real Estate",
+          "count": 9,
+          "examples": [
+            "UDR",
+            "CPT",
+            "EXR",
+            "ESS"
+          ],
+          "universeCount": 29,
+          "bottomSharePct": 12,
+          "universeSharePct": 5.8,
+          "representationRatio": 2.07,
+          "rationale": "Real Estate is 2.07x represented in the bottom model window (9 of 75 names) versus its share of the full universe; examples include UDR, CPT, EXR, ESS."
+        }
+      ],
+      "companies": [
+        {
+          "symbol": "AAPL",
+          "name": "Apple Inc.",
+          "sector": "Information Technology",
+          "modelRank": 500,
+          "modelUniverseCount": 500,
+          "modelPercentile": 0,
+          "rulesScore": 0,
+          "relativeReturn60VsSpy": 6.5,
+          "rsi14": 50,
+          "above50": true,
+          "above200": true,
+          "riskFlags": [
+            "Weak volume confirmation"
+          ],
+          "modelEvidence": "AAPL ranks #500 of 500; +6.50% 60-day return versus SPY; price remains above both major moving averages, so the caution is model rank and relative strength rather than a broken absolute trend.",
+          "rationale": "Ranks near the bottom of the model book; avoid fresh long exposure unless the trend and relative-strength setup materially improves."
+        },
+        {
+          "symbol": "ABBV",
+          "name": "AbbVie",
+          "sector": "Health Care",
+          "modelRank": 499,
+          "modelUniverseCount": 500,
+          "modelPercentile": 0.2,
+          "rulesScore": 0,
+          "relativeReturn60VsSpy": 15.17,
+          "rsi14": 55,
+          "above50": true,
+          "above200": true,
+          "riskFlags": [
+            "Weak volume confirmation"
+          ],
+          "modelEvidence": "ABBV ranks #499 of 500; +15.17% 60-day return versus SPY; price remains above both major moving averages, so the caution is model rank and relative strength rather than a broken absolute trend.",
+          "rationale": "Ranks near the bottom of the model book; avoid fresh long exposure unless the trend and relative-strength setup materially improves."
+        },
+        {
+          "symbol": "ACGL",
+          "name": "Arch Capital Group",
+          "sector": "Financials",
+          "modelRank": 498,
+          "modelUniverseCount": 500,
+          "modelPercentile": 0.4,
+          "rulesScore": 0,
+          "relativeReturn60VsSpy": 14.49,
+          "rsi14": 41,
+          "above50": false,
+          "above200": true,
+          "riskFlags": [
+            "Below 50d trend",
+            "Weak volume confirmation"
+          ],
+          "modelEvidence": "ACGL ranks #498 of 500; +14.49% 60-day return versus SPY; trend alignment is weak or mixed.",
+          "rationale": "Ranks near the bottom of the model book; avoid fresh long exposure unless the trend and relative-strength setup materially improves."
+        },
+        {
+          "symbol": "YUM",
+          "name": "Yum! Brands",
+          "sector": "Consumer Discretionary",
+          "modelRank": 497,
+          "modelUniverseCount": 500,
+          "modelPercentile": 0.6,
+          "rulesScore": 0,
+          "relativeReturn60VsSpy": 26.31,
+          "rsi14": 49,
+          "above50": true,
+          "above200": true,
+          "riskFlags": [
+            "Weak volume confirmation"
+          ],
+          "modelEvidence": "YUM ranks #497 of 500; +26.31% 60-day return versus SPY; price remains above both major moving averages, so the caution is model rank and relative strength rather than a broken absolute trend.",
+          "rationale": "Ranks near the bottom of the model book; avoid fresh long exposure unless the trend and relative-strength setup materially improves."
+        },
+        {
+          "symbol": "ADP",
+          "name": "Automatic Data Processing",
+          "sector": "Industrials",
+          "modelRank": 496,
+          "modelUniverseCount": 500,
+          "modelPercentile": 0.8,
+          "rulesScore": 0,
+          "relativeReturn60VsSpy": 26.43,
+          "rsi14": 49,
+          "above50": true,
+          "above200": true,
+          "riskFlags": [
+            "Weak volume confirmation"
+          ],
+          "modelEvidence": "ADP ranks #496 of 500; +26.43% 60-day return versus SPY; price remains above both major moving averages, so the caution is model rank and relative strength rather than a broken absolute trend.",
+          "rationale": "Ranks near the bottom of the model book; avoid fresh long exposure unless the trend and relative-strength setup materially improves."
+        },
+        {
+          "symbol": "AEE",
+          "name": "Ameren",
+          "sector": "Utilities",
+          "modelRank": 495,
+          "modelUniverseCount": 500,
+          "modelPercentile": 1,
+          "rulesScore": 0,
+          "relativeReturn60VsSpy": 13.77,
+          "rsi14": 39,
+          "above50": false,
+          "above200": true,
+          "riskFlags": [
+            "Below 50d trend",
+            "Weak volume confirmation"
+          ],
+          "modelEvidence": "AEE ranks #495 of 500; +13.77% 60-day return versus SPY; trend alignment is weak or mixed.",
+          "rationale": "Ranks near the bottom of the model book; avoid fresh long exposure unless the trend and relative-strength setup materially improves."
+        },
+        {
+          "symbol": "V",
+          "name": "Visa Inc.",
+          "sector": "Financials",
+          "modelRank": 494,
+          "modelUniverseCount": 500,
+          "modelPercentile": 1.2,
+          "rulesScore": 0,
+          "relativeReturn60VsSpy": 27.36,
+          "rsi14": 63,
+          "above50": true,
+          "above200": true,
+          "riskFlags": [
+            "Weak volume confirmation"
+          ],
+          "modelEvidence": "V ranks #494 of 500; +27.36% 60-day return versus SPY; price remains above both major moving averages, so the caution is model rank and relative strength rather than a broken absolute trend.",
+          "rationale": "Ranks near the bottom of the model book; avoid fresh long exposure unless the trend and relative-strength setup materially improves."
+        },
+        {
+          "symbol": "USB",
+          "name": "U.S. Bancorp",
+          "sector": "Financials",
+          "modelRank": 493,
+          "modelUniverseCount": 500,
+          "modelPercentile": 1.4,
+          "rulesScore": 0,
+          "relativeReturn60VsSpy": -4.65,
+          "rsi14": 33,
+          "above50": false,
+          "above200": false,
+          "riskFlags": [
+            "Below 50d trend",
+            "Below 200d trend",
+            "Weak volume confirmation"
+          ],
+          "modelEvidence": "USB ranks #493 of 500; -4.65% 60-day return versus SPY; trend alignment is weak or mixed.",
+          "rationale": "Ranks near the bottom of the model book; avoid fresh long exposure unless the trend and relative-strength setup materially improves."
+        }
+      ]
+    },
     "portfolioNotes": [
-      "Use the Daily Read, Desk Calls, Momentum Book, and Model Scoreboard as the primary refreshed outputs for this run.",
-      "AI narrative synthesis failed, so company-specific recommendations are deterministic summaries of model-ranked candidates."
+      "Research trend-confirmed tactical leaders CEG first; model rank sets the review order, while recent returns and current market drivers determine whether and how much to trade.",
+      "Keep COIN, LRCX, INTC in the watch bucket until price confirmation improves; do not treat them as clean momentum plays yet.",
+      "Use sector confirmation as a check on single-name risk: Communication Services +13.37% over 30D, +10.05% vs SPY; Information Technology +6.83% over 30D, +3.51% vs SPY; Industrials +5.33% over 30D, +2.01% vs SPY."
     ],
     "openQuestions": [
-      "Retry the AI call if a narrative recommendation layer is required for this refresh.",
-      "Review the model candidates against the market-driver and source-tape sections before acting."
+      "Does Employment Situation on 2027-01-08 move yields or sector leadership enough to change the confirmed momentum list?",
+      "Do CEG keep their model rank and 50-day/200-day confirmation at the next refresh?",
+      "Do watch names COIN, LRCX, INTC regain the missing trend confirmation, or should they stay out of the active book?"
     ],
-    "avoidList": {
-      "summary": "The stay-away list is generated deterministically from the lowest-ranked model names when the model snapshot is available.",
-      "sectors": [],
-      "companies": []
-    },
-    "sourceRefs": []
+    "sourceRefs": [
+      "S2",
+      "S3",
+      "S7",
+      "S8",
+      "S18"
+    ],
+    "deeperRead": {
+      "status": "thin",
+      "lookbackDays": 7,
+      "summary": "Featured source angle: Schwab expects bipartisan scrutiny of how Nvidia’s most advanced chips were smuggled to China to continue in the new Congress.",
+      "cards": [
+        {
+          "sourceRef": "S12",
+          "sourceName": "Schwab Weekly Market Outlook",
+          "title": "Washington: What to Watch Now",
+          "thesis": "Schwab expects bipartisan scrutiny of how Nvidia’s most advanced chips were smuggled to China to continue in the new Congress.",
+          "whyItMatters": "For semiconductor investors, the focus is on how the chips reached China, not just on which chips face restrictions.",
+          "marketReadThrough": "Monitor: Whether lawmakers from both parties continue publicly pressing for answers about how the chips reached China once the new Congress convenes.",
+          "variantAngle": "Inference: Continued scrutiny could keep attention on enforcement of existing restrictions even without a change in the rules.",
+          "confidence": "Medium",
+          "url": "https://www.schwab.com/learn/story/washington-what-to-watch-now",
+          "publishedAt": "2026-12-22T18:55:38.000Z",
+          "sourceRefs": [
+            "S12"
+          ]
+        }
+      ]
+    }
   },
   "deeperRead": {
-    "status": "ready",
+    "status": "thin",
     "lookbackDays": 7,
-    "summary": "AI Deeper Read was unavailable, so these are the highest-quality differentiated source angles selected deterministically. Strategy memo AI call failed.",
+    "summary": "Featured source angle: Schwab expects bipartisan scrutiny of how Nvidia’s most advanced chips were smuggled to China to continue in the new Congress.",
     "cards": [
       {
         "sourceRef": "S12",
         "sourceName": "Schwab Weekly Market Outlook",
         "title": "Washington: What to Watch Now",
+        "thesis": "Schwab expects bipartisan scrutiny of how Nvidia’s most advanced chips were smuggled to China to continue in the new Congress.",
+        "whyItMatters": "For semiconductor investors, the focus is on how the chips reached China, not just on which chips face restrictions.",
+        "marketReadThrough": "Monitor: Whether lawmakers from both parties continue publicly pressing for answers about how the chips reached China once the new Congress convenes.",
+        "variantAngle": "Inference: Continued scrutiny could keep attention on enforcement of existing restrictions even without a change in the rules.",
+        "confidence": "Medium",
         "url": "https://www.schwab.com/learn/story/washington-what-to-watch-now",
         "publishedAt": "2026-12-22T18:55:38.000Z",
-        "thesis": "Learn what Washington developments could mean for investors, including a March funding deadline, new SEC and CFTC commissioners, and Nvidia scrutiny.",
-        "whyItMatters": "| Charles Schwab Search Insights & Education Government Policy Washington: What to Watch Now Learn what Washington developments could mean for investors, including a March funding deadline, new SEC and CFTC commissioners, and Nvidia scrutiny. December 22, 2026 • Michael Townsend Key takeaways Congress hits the finish line, pushing off the risk of a government shutdown to March.",
-        "marketReadThrough": "Monitor: confirm whether the source's stated Geopolitics and policy and Commodities and energy mechanism appears in related prices, yields, margins, or sector-relative performance.",
-        "variantAngle": "Inference: the investable question is whether the source's stated mechanism changes sector margins or policy expectations; the article does not establish that outcome on its own.",
-        "confidence": "High"
+        "sourceRefs": [
+          "S12"
+        ]
       }
     ]
   },
@@ -1541,12 +1847,12 @@
     "staleDataReused": false
   },
   "marketIntelligence": {
-    "generatedAt": "2026-12-26T14:41:39.255Z",
+    "generatedAt": "2026-12-26T18:29:59.897Z",
     "window": {
       "mode": "rolling_24h_with_important_older_context",
       "freshHours": 24,
       "importantLookbackHours": 96,
-      "previousRefreshAt": "2026-12-17T18:44:33.917Z"
+      "previousRefreshAt": "2026-12-26T14:42:24.617Z"
     },
     "marketDataStatus": {
       "status": "fresh",
@@ -1557,7 +1863,7 @@
       "staleDataReused": false
     },
     "officialMacro": {
-      "generatedAt": "2026-12-26T14:39:22.530Z",
+      "generatedAt": "2026-12-26T18:27:43.237Z",
       "lookbackHours": 96,
       "releases": []
     },
@@ -1607,9 +1913,9 @@
           "Credit and liquidity",
           "AI and semis"
         ],
-        "freshness": "Since prior refresh",
-        "ageHours": 8.7,
-        "score": 100,
+        "freshness": "Last 24 hours",
+        "ageHours": 12.5,
+        "score": 70,
         "tickers": []
       },
       {
@@ -1621,15 +1927,15 @@
         "url": "https://www.schwab.com/learn/story/weekly-digest",
         "publishedAt": "2026-12-24T15:49:54.000Z",
         "summary": "Stocks rebound into the Santa Claus rally window, but a new chip export law, narrow breadth, uncertain 2027 earnings, and a housing slump temper the cheer.",
-        "excerpt": "Watching Breadth, Chips, Earnings, and Santa | Charles Schwab Search Insights & Education Markets and Economy Watching Breadth, Chips, Earnings, and Santa Stocks rebound into the Santa Claus rally window, but a new chip export law, narrow breadth, uncertain 2027 earnings, and a housing slump temper the holiday cheer. December 24, 2026 • Beginner Every morning before the opening bell, the Schwab Market Update sets the stage for the day ahead, covering key market movers, economic developments, and emerging themes. Each edition includes \"Three things to watch\" while Thursdays feature a weekly section, \"Crypto currents.\" This recap revisits select items for those who may have missed them, helping traders head into the weekend better informed. Chip war MATCH gets lit The MATCH Act passed by Congress could hurt both China and the U.S. AI industry. \"A 'silicon curtain' between the U.S. and China risks trade war escalation and slowing the buildout of U.S. data centers,\" said Michelle Gibley, director of international equity research and strategy at the Schwab Center for Financial Research (SCFR). \"Tighter U.S. export controls and restrictions on remote access to U.S. cloud service providers could hurt China's AI ambitions. The addition of restrictions on chipmaking equipment in the MATCH Act is likely viewed as a serious escalation.\" MATCH bars licensing the most powerful AI chips to China, presumptively denies key tool licenses, and moves to block Chinese remote access to U.S. AI compute. It also affects U.S. relations with allies by trying to restrict exports of chip equipment to China from countries like Japan and the Netherlands. Dutch chip equipment maker ASML (ASML) generates about 20% of its sales in China and half of those sales could be affected by the rules, Reuters r",
+        "excerpt": "Watching Breadth, Chips, Earnings, and Santa | Charles Schwab Search Learn Markets and Economy Watching Breadth, Chips, Earnings, and Santa Stocks rebound into the Santa Claus rally window, but a new chip export law, narrow breadth, uncertain 2027 earnings, and a housing slump temper the holiday cheer. December 24, 2026 • Beginner Every morning before the opening bell, the Schwab Market Update sets the stage for the day ahead, covering key market movers, economic developments, and emerging themes. Each edition includes \"Three things to watch\" while Thursdays feature a weekly section, \"Crypto currents.\" This recap revisits select items for those who may have missed them, helping traders head into the weekend better informed. Chip war MATCH gets lit The MATCH Act passed by Congress could hurt both China and the U.S. AI industry. \"A 'silicon curtain' between the U.S. and China risks trade war escalation and slowing the buildout of U.S. data centers,\" said Michelle Gibley, director of international equity research and strategy at the Schwab Center for Financial Research (SCFR). \"Tighter U.S. export controls and restrictions on remote access to U.S. cloud service providers could hurt China's AI ambitions. The addition of restrictions on chipmaking equipment in the MATCH Act is likely viewed as a serious escalation.\" MATCH bars licensing the most powerful AI chips to China, presumptively denies key tool licenses, and moves to block Chinese remote access to U.S. AI compute. It also affects U.S. relations with allies by trying to restrict exports of chip equipment to China from countries like Japan and the Netherlands. Dutch chip equipment maker ASML (ASML) generates about 20% of its sales in China and half of those sales could be affected by the rules, Reuters reported. Meanwh",
         "themes": [
           "Earnings",
           "Geopolitics and policy",
           "AI and semis"
         ],
-        "freshness": "Since prior refresh",
-        "ageHours": 46.9,
-        "score": 92,
+        "freshness": "Important older item",
+        "ageHours": 50.7,
+        "score": 62,
         "tickers": []
       },
       {
@@ -1646,9 +1952,9 @@
           "Rates and central banks",
           "Macro and growth"
         ],
-        "freshness": "Since prior refresh",
-        "ageHours": 69.5,
-        "score": 76,
+        "freshness": "Important older item",
+        "ageHours": 73.3,
+        "score": 46,
         "tickers": []
       },
       {
@@ -1664,9 +1970,9 @@
         "themes": [
           "Commodities and energy"
         ],
-        "freshness": "Since prior refresh",
-        "ageHours": 36.3,
-        "score": 76,
+        "freshness": "Important older item",
+        "ageHours": 40.1,
+        "score": 46,
         "tickers": []
       }
     ],
@@ -1698,7 +2004,7 @@
     ],
     "earnings": {
       "status": "ready",
-      "generatedAt": "2026-12-26T14:41:39.242Z",
+      "generatedAt": "2026-12-26T18:29:59.887Z",
       "dates": [
         "2026-12-25",
         "2026-12-26",
@@ -1744,7 +2050,7 @@
               "marketCap": "$60,390,000",
               "fiscalQuarterEnding": "Sep/2026",
               "epsForecast": "",
-              "noOfEsts": "N/A",
+              "noOfEsts": "3",
               "sourceName": "Nasdaq earnings calendar",
               "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-25"
             },
@@ -1780,7 +2086,7 @@
               "marketCap": "$3,358,713",
               "fiscalQuarterEnding": "Sep/2026",
               "epsForecast": "",
-              "noOfEsts": "N/A",
+              "noOfEsts": "3",
               "sourceName": "Nasdaq earnings calendar",
               "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-25"
             },
@@ -1804,7 +2110,7 @@
               "marketCap": "$668,744",
               "fiscalQuarterEnding": "Sep/2026",
               "epsForecast": "",
-              "noOfEsts": "N/A",
+              "noOfEsts": "3",
               "sourceName": "Nasdaq earnings calendar",
               "sourceUrl": "https://www.nasdaq.com/market-activity/earnings?date=2026-12-25"
             }
@@ -1849,15 +2155,6 @@
         },
         {
           "id": "E3",
-          "title": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
-          "sourceName": "MarketWatch Top Stories RSS",
-          "url": "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories",
-          "publishedAt": "2026-12-25T20:30:00.000Z",
-          "summary": "The National Security Agency warned that AI’s ability to improve itself could overwhelm current security defenses.",
-          "tickers": []
-        },
-        {
-          "id": "E4",
           "title": "Watching Breadth, Chips, Earnings, and Santa",
           "sourceName": "Schwab Weekly Market Outlook",
           "url": "https://www.schwab.com/learn/story/weekly-digest",
@@ -1866,7 +2163,7 @@
           "tickers": []
         },
         {
-          "id": "E5",
+          "id": "E4",
           "title": "Stocks Up in Shortened Session After Trade Truce",
           "sourceName": "Schwab Weekly Market Outlook",
           "url": "https://www.schwab.com/learn/story/stock-market-update-open",
@@ -1875,7 +2172,7 @@
           "tickers": []
         },
         {
-          "id": "E6",
+          "id": "E5",
           "title": "Market News | Wells Fargo Investment Institute",
           "sourceName": "Wells Fargo Advisors Stock Market News",
           "url": "https://www.wellsfargoadvisors.com/research-analysis/commentary/stock-market-news.htm?linknav=topnav:ourInsights:marketCommentary:stockMarket",
@@ -1884,7 +2181,7 @@
           "tickers": []
         },
         {
-          "id": "E7",
+          "id": "E6",
           "title": "Financial stability and macroprudential policy",
           "sourceName": "ECB Monetary Policy Decisions",
           "url": "https://www.ecb.europa.eu/ecb/orga/tasks/stability/html/index.en.html",
@@ -1893,7 +2190,7 @@
           "tickers": []
         },
         {
-          "id": "E8",
+          "id": "E7",
           "title": "Darden Restaurants stock rises on Uber Eats partnership, Olive Garden rebound",
           "sourceName": "CNBC Earnings RSS",
           "url": "https://www.cnbc.com/2026/12/18/darden-restaurants-dri-q2-2027-earnings.html",
@@ -1902,7 +2199,7 @@
           "tickers": []
         },
         {
-          "id": "E9",
+          "id": "E8",
           "title": "Wall Street's official 2027 stock market outlook: The latest CNBC Market Strategist Survey",
           "sourceName": "CNBC Markets",
           "url": "https://www.cnbc.com/2023/05/11/market-strategist-survey-forecast.html",
@@ -1915,7 +2212,7 @@
     },
     "reddit": {
       "status": "cache_fallback",
-      "generatedAt": "2026-12-26T14:39:26.579Z",
+      "generatedAt": "2026-12-26T18:27:47.260Z",
       "authMode": "oauth",
       "metricMode": "ranked_attention",
       "sampleCoverage": {
@@ -2399,7 +2696,7 @@
       ],
       "currentFetchErrors": [],
       "sourceGeneratedAt": "2026-12-26T06:46:58.663Z",
-      "cacheAgeHours": 7.9
+      "cacheAgeHours": 11.7
     },
     "marketMovers": {
       "source": "Yahoo Finance predefined screeners",
@@ -2814,7 +3111,7 @@
       "Commodities: Copper hit a one-year low in mid-December. $332 billion in new mine investment is needed to close a projected supply gap by 2050. (M4)",
       "AI/semis: Syz Group’s 10 market scenarios for 2027 include a central bank cyberattack, a UBS move to Miami and weight-loss pills cutting packaged-food demand (M1)",
       "Earnings: No broad earnings-linked signal cleared the current screen; treat company reports as name-specific risk rather than a market driver.",
-      "Retail attention: The last successful Reddit sample (7.9 hours old) highlighted XRX; treat this as stale sentiment context, not verified news."
+      "Retail attention: The last successful Reddit sample (11.7 hours old) highlighted XRX; treat this as stale sentiment context, not verified news."
     ]
   },
   "avoidList": {
@@ -56594,7 +56891,7 @@
           "url": "https://www.schwab.com/learn/story/weekly-digest",
           "publishedAt": "2026-12-24T15:49:54.000Z",
           "summary": "Stocks rebound into the Santa Claus rally window, but a new chip export law, narrow breadth, uncertain 2027 earnings, and a housing slump temper the cheer.",
-          "excerpt": "Watching Breadth, Chips, Earnings, and Santa | Charles Schwab Search Insights & Education Markets and Economy Watching Breadth, Chips, Earnings, and Santa Stocks rebound into the Santa Claus rally window, but a new chip export law, narrow breadth, uncertain 2027 earnings, and a housing slump temper the holiday cheer. December 24, 2026 • Beginner Every morning before the opening bell, the Schwab Market Update sets the stage for the day ahead, covering key market movers, economic developments, and emerging themes. Each edition includes \"Three things to watch\" while Thursdays feature a weekly section, \"Crypto currents.\" This recap revisits select items for those who may have missed them, helping traders head into the weekend better informed. Chip war MATCH gets lit The MATCH Act passed by Congress could hurt both China and the U.S. AI industry. \"A 'silicon curtain' between the U.S. and China risks trade war escalation and slowing the buildout of U.S. data centers,\" said Michelle Gibley, director of international equity research and strategy at the Schwab Center for Financial Research (SCFR). \"Tighter U.S. export controls and restrictions on remote access to U.S. cloud service providers could hurt China's AI ambitions. The addition of restrictions on chipmaking equipment in the MATCH Act is likely viewed as a serious escalation.\" MATCH bars licensing the most powerful AI chips to China, presumptively denies key tool licenses, and moves to block Chinese remote access to U.S. AI compute. It also affects U.S. relations with allies by trying to restrict exports of chip equipment to China from countries like Japan and the Netherlands. Dutch chip equipment maker ASML (ASML) generates about 20% of its sales in China and half of those sales could be affected by the rules, Reuters r",
+          "excerpt": "Watching Breadth, Chips, Earnings, and Santa | Charles Schwab Search Learn Markets and Economy Watching Breadth, Chips, Earnings, and Santa Stocks rebound into the Santa Claus rally window, but a new chip export law, narrow breadth, uncertain 2027 earnings, and a housing slump temper the holiday cheer. December 24, 2026 • Beginner Every morning before the opening bell, the Schwab Market Update sets the stage for the day ahead, covering key market movers, economic developments, and emerging themes. Each edition includes \"Three things to watch\" while Thursdays feature a weekly section, \"Crypto currents.\" This recap revisits select items for those who may have missed them, helping traders head into the weekend better informed. Chip war MATCH gets lit The MATCH Act passed by Congress could hurt both China and the U.S. AI industry. \"A 'silicon curtain' between the U.S. and China risks trade war escalation and slowing the buildout of U.S. data centers,\" said Michelle Gibley, director of international equity research and strategy at the Schwab Center for Financial Research (SCFR). \"Tighter U.S. export controls and restrictions on remote access to U.S. cloud service providers could hurt China's AI ambitions. The addition of restrictions on chipmaking equipment in the MATCH Act is likely viewed as a serious escalation.\" MATCH bars licensing the most powerful AI chips to China, presumptively denies key tool licenses, and moves to block Chinese remote access to U.S. AI compute. It also affects U.S. relations with allies by trying to restrict exports of chip equipment to China from countries like Japan and the Netherlands. Dutch chip equipment maker ASML (ASML) generates about 20% of its sales in China and half of those sales could be affected by the rules, Reuters reported. Meanwh",
           "discoveredFrom": "https://www.schwab.com/learn/story/weekly-market-outlook"
         },
         {
@@ -56612,7 +56909,7 @@
           "url": "https://www.schwab.com/learn/story/washington-what-to-watch-now",
           "publishedAt": "2026-12-22T18:55:38.000Z",
           "summary": "Learn what Washington developments could mean for investors, including a March funding deadline, new SEC and CFTC commissioners, and Nvidia scrutiny.",
-          "excerpt": "Washington: What to Watch Now | Charles Schwab Search Insights & Education Government Policy Washington: What to Watch Now Learn what Washington developments could mean for investors, including a March funding deadline, new SEC and CFTC commissioners, and Nvidia scrutiny. December 22, 2026 • Michael Townsend Key takeaways Congress hits the finish line, pushing off the risk of a government shutdown to March. The next Congress starts on January 3 with clashes looming between Democrats' ambitions and President Donald Trump's veto power. The Senate confirms new commissioners for vacancies at the Securities and Exchange Commission (SEC) and the Commodity Futures Trading Commission (CFTC). Bipartisan scrutiny of how Nvidia's most advanced chips were smuggled to China will continue in the new Congress. Donated SpaceX shares are being deposited into Trump Accounts, the new savings vehicle for children. The 119th Congress completed its work on December 21. Facing a December 11 government shutdown, lawmakers came together to extend the bulk of government funding until March 19, meaning the new Congress will face a new shutdown deadline just 11 weeks after taking the oath of office in January. As part of the agreement, the legislative branch, military construction projects, and the Department of Veterans Affairs received full funding for the remainder of the fiscal year, through September 30, 2027, so they will not be impacted by a potential government shutdown in March. The final days of this Congress also saw lawmakers pass tough new export controls for advanced artificial intelligence technology, semiconductors, and related manufacturing equipment in the wake of the Nvidia scandal and widespread concern about the smuggling of powerful chips to China. Congress also approved a bi",
+          "excerpt": "Washington: What to Watch Now | Charles Schwab Search Learn Government Policy Washington: What to Watch Now Learn what Washington developments could mean for investors, including a March funding deadline, new SEC and CFTC commissioners, and Nvidia scrutiny. December 22, 2026 • Michael Townsend Key takeaways Congress hits the finish line, pushing off the risk of a government shutdown to March. The next Congress starts on January 3 with clashes looming between Democrats' ambitions and President Donald Trump's veto power. The Senate confirms new commissioners for vacancies at the Securities and Exchange Commission (SEC) and the Commodity Futures Trading Commission (CFTC). Bipartisan scrutiny of how Nvidia's most advanced chips were smuggled to China will continue in the new Congress. Donated SpaceX shares are being deposited into Trump Accounts, the new savings vehicle for children. The 119th Congress completed its work on December 21. Facing a December 11 government shutdown, lawmakers came together to extend the bulk of government funding until March 19, meaning the new Congress will face a new shutdown deadline just 11 weeks after taking the oath of office in January. As part of the agreement, the legislative branch, military construction projects, and the Department of Veterans Affairs received full funding for the remainder of the fiscal year, through September 30, 2027, so they will not be impacted by a potential government shutdown in March. The final days of this Congress also saw lawmakers pass tough new export controls for advanced artificial intelligence technology, semiconductors, and related manufacturing equipment in the wake of the Nvidia scandal and widespread concern about the smuggling of powerful chips to China. Congress also approved a bill imposing new",
           "discoveredFrom": "https://www.schwab.com/learn/story/weekly-market-outlook"
         }
       ],
@@ -56997,20 +57294,20 @@
       "articles": [
         {
           "sourceName": "MarketWatch Top Stories RSS",
+          "title": "3 reasons this is a great time to buy stocks — and 3 stocks that insiders love",
+          "url": "https://www.marketwatch.com/story/3-reasons-why-this-is-a-great-time-to-buy-stocks-and-3-stocks-that-insiders-love-e597b053?mod=mw_rss_topstories",
+          "publishedAt": "2026-12-26T17:10:00.000Z",
+          "summary": "Corporate insiders are unusually bullish, and that’s a good sign for everyday investors.",
+          "excerpt": "Corporate insiders are unusually bullish, and that’s a good sign for everyday investors.",
+          "discoveredFrom": "https://feeds.content.dowjones.io/public/rss/mw_topstories"
+        },
+        {
+          "sourceName": "MarketWatch Top Stories RSS",
           "title": "The S&P 500’s earnings growth runs through Nvidia and Micron — for now",
           "url": "https://www.marketwatch.com/story/the-s-p-500s-earnings-growth-runs-through-nvidia-and-micron-for-now-4d483bc0?mod=mw_rss_topstories",
           "publishedAt": "2026-12-26T13:01:00.000Z",
           "summary": "Nvidia and Micron are poised to lift S&P 500 profit growth for one more year. Then come the tough questions.",
           "excerpt": "Nvidia and Micron are poised to lift S&P 500 profit growth for one more year. Then come the tough questions.",
-          "discoveredFrom": "https://feeds.content.dowjones.io/public/rss/mw_topstories"
-        },
-        {
-          "sourceName": "MarketWatch Top Stories RSS",
-          "title": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
-          "url": "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories",
-          "publishedAt": "2026-12-25T20:30:00.000Z",
-          "summary": "The National Security Agency warned that AI’s ability to improve itself could overwhelm current security defenses.",
-          "excerpt": "The National Security Agency warned that AI’s ability to improve itself could overwhelm current security defenses.",
           "discoveredFrom": "https://feeds.content.dowjones.io/public/rss/mw_topstories"
         }
       ],
