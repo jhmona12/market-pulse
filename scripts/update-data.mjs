@@ -20,7 +20,7 @@ import {
 import { parseRedditRssListing, redditListingPostsFromJson, redditSortsForMode, redditSourcesForMode, recentRedditPosts, redditMetricsFromPosts } from "./ingest/reddit.mjs";
 import { fetchJsonWithRetry, fetchTextWithRetry } from "./ingest/http.mjs";
 import { fetchRedditAccessToken } from "./ingest/reddit-auth.mjs";
-import { buildAiMemoInputPayload, buildAiRecommendationResponseSchema } from "./snapshot/ai-memo.mjs";
+import { buildAiContextPrompt, buildAiMemoInputPayload, buildAiRecommendationResponseSchema } from "./snapshot/ai-memo.mjs";
 import { loadModelEvidence } from "./snapshot/model-evidence.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -4255,11 +4255,11 @@ async function buildAiDeeperRead({ apiKey, aiModel, candidates, sourceTape = [],
         content: [
           {
             type: "input_text",
-            text: `Create Deeper Read from these candidates only:\n${JSON.stringify({
+            text: buildAiContextPrompt("Create Deeper Read from these candidates only:", {
               lookbackDays: deeperReadLookbackDays,
               previousRefreshSources: (history.lastCards || []).map((card) => card.sourceName).filter(Boolean),
               candidates
-            }, null, 2)}`
+            })
           }
         ]
       }
@@ -4321,6 +4321,7 @@ async function buildAiDeeperRead({ apiKey, aiModel, candidates, sourceTape = [],
     const json = await response.json();
     if (!response.ok) throw new Error(json.error?.message || `${response.status} ${response.statusText}`);
     const usage = estimateOpenAiCost(aiModel, json.usage);
+    if (json.usage) console.log(`OpenAI usage (Deeper Read): ${JSON.stringify(usage)}`);
     const text = responseText(json);
     if (!text) throw new Error("OpenAI response did not include Deeper Read text.");
     await recordUsage({
@@ -4488,7 +4489,7 @@ async function buildAiRecommendations({ opportunities, macro, calendar, sources,
         content: [
           {
             type: "input_text",
-            text: `Create the AI strategy memo from this dashboard snapshot:\n${JSON.stringify(payload, null, 2)}`
+            text: buildAiContextPrompt("Create the AI strategy memo from this dashboard snapshot:", payload)
           }
         ]
       }
@@ -4522,6 +4523,7 @@ async function buildAiRecommendations({ opportunities, macro, calendar, sources,
       const json = await response.json();
       if (!response.ok) throw new Error(json.error?.message || `${response.status} ${response.statusText}`);
       const usage = estimateOpenAiCost(aiModel, json.usage);
+      if (json.usage) console.log(`OpenAI usage (strategy memo): ${JSON.stringify(usage)}`);
       const text = responseText(json);
       if (!text) throw new Error("OpenAI response did not include final text; try a larger max_output_tokens value or a lower reasoning effort.");
       const parsed = normalizeAiRecommendationContext(JSON.parse(text), companyContexts, sourceRefIds, sourceTape, marketIntelligence);
