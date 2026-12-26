@@ -255,7 +255,14 @@ function buildAiRecommendationResponseSchema({ validSymbols = [], validAvoidSymb
   };
 }
 
-export { buildAiMemoInputPayload, buildAiRecommendationResponseSchema };
+// Serialize only at the API boundary. Compact JSON preserves every value, key,
+// nesting level, array order and source ID that the pretty-printed input carried.
+// Keep the report schema and evidence selection unchanged.
+function buildAiContextPrompt(prefix, context) {
+  return `${prefix}\n${JSON.stringify(context)}`;
+}
+
+export { buildAiContextPrompt, buildAiMemoInputPayload, buildAiRecommendationResponseSchema };
 
 export function memoGroundingFailures(recommendations = []) {
   const unsupportedCompanyNews = recommendations.filter((item) => {
