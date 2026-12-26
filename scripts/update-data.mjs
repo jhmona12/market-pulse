@@ -22,6 +22,7 @@ import { fetchJsonWithRetry, fetchTextWithRetry } from "./ingest/http.mjs";
 import { fetchRedditAccessToken } from "./ingest/reddit-auth.mjs";
 import { buildAiContextPrompt, buildAiMemoInputPayload, buildAiRecommendationResponseSchema } from "./snapshot/ai-memo.mjs";
 import { loadModelEvidence } from "./snapshot/model-evidence.mjs";
+import { RESEARCH_MEMORY_FILE, loadResearchMemory, buildPriorResearchMemory } from "./snapshot/research-memory.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const maxTickers = Number.parseInt(process.env.MAX_TICKERS || "0", 10);
@@ -4458,6 +4459,14 @@ async function buildAiRecommendations({ opportunities, macro, calendar, sources,
     ...companySourceRefs.map((source) => source.id)
   ].filter(Boolean);
   const validAvoidSymbols = avoidCandidates.map((item) => item.symbol).filter(Boolean);
+  const researchMemory = await loadResearchMemory(join(root, RESEARCH_MEMORY_FILE));
+  const priorResearchMemory = buildPriorResearchMemory(researchMemory, {
+    currentSources: [...sourceTape, ...officialMacroSourceRefs, ...companySourceRefs,
+      ...(marketIntelligence?.professionalDrivers || [])]
+  });
+  if (priorResearchMemory) {
+    console.log(`Research memory context: ${priorResearchMemory.entries.length} prior findings, ${Buffer.byteLength(JSON.stringify({ priorResearchMemory }))} bytes.`);
+  }
   const payload = buildAiMemoInputPayload({
     modelSummary,
     macro,
@@ -4477,7 +4486,8 @@ async function buildAiRecommendations({ opportunities, macro, calendar, sources,
     opportunities,
     compactCandidate,
     macroReleaseLookbackHours,
-    validRecommendationSymbols: validSymbols
+    validRecommendationSymbols: validSymbols,
+    priorResearchMemory
   });
 
   const requestBody = {
