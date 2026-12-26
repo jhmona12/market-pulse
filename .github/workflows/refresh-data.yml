@@ -335,6 +335,11 @@ jobs:
           UPDATE_REFRESH_LEDGER: "1"
         run: node scripts/write-refresh-status.mjs success "Refresh completed, passed verification, and was confirmed live on GitHub Pages."
 
+      - name: Retain research memory after live verification
+        if: success() && steps.live_pages.outputs.live_confirmed == 'true' && steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true' && steps.publish_guard.outputs.remote_changed != 'true'
+        continue-on-error: true
+        run: node scripts/refresh/update-research-memory.mjs
+
       - name: Commit published refresh outputs
         id: commit_success_outputs
         if: success() && steps.pacific_time.outputs.run_refresh == 'true' && steps.pilot_guard.outputs.already_live != 'true' && steps.publish_guard.outputs.remote_changed != 'true' && (steps.deployment.outcome == 'success' || steps.deployment_retry.outcome == 'success')
@@ -351,6 +356,7 @@ jobs:
           fi
           echo "remote_changed=false" >> "$GITHUB_OUTPUT"
           git add data/snapshot.json data/market-breadth.json data/model-scorebook.json data/model-monitoring.json data/long-horizon-research.json data/refresh-status.json data/refresh-ledger.json data/macro-calendar.json
+          if [ -f data/research-memory.json ]; then git add data/research-memory.json; fi
           if git diff --cached --quiet; then
             echo "No refresh output changes to commit."
           else
