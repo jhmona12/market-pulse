@@ -114,7 +114,8 @@ function writeGithubOutputs(result) {
       `tactical_outcome=${result.tacticalOutcome}`,
       `strategic_outcome=${result.strategicOutcome}`,
       `last_phase=${result.lastPhase}`,
-      `attempts_used=${result.attemptsUsed}`
+      `attempts_used=${result.attemptsUsed}`,
+      `last_status=${result.lastStatus}`
     ].join("\n") + "\n"
   );
 }

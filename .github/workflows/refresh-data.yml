@@ -358,6 +358,22 @@ jobs:
             git push
           fi
 
+      - name: Explain refresh failure
+        if: failure()
+        continue-on-error: true
+        env:
+          SCORING_OUTCOME: ${{ steps.score_models.outcome }}
+          SCORING_EXIT: ${{ steps.score_models.outputs.last_status }}
+          SCORING_PHASE: ${{ steps.score_models.outputs.last_phase }}
+          SNAPSHOT_OUTCOME: ${{ steps.snapshot_refresh.outcome }}
+          SNAPSHOT_PHASE: ${{ steps.snapshot_refresh.outputs.failure_phase }}
+          DEPLOY_OUTCOME: ${{ steps.deployment.outcome }}
+          DEPLOY_RETRY_OUTCOME: ${{ steps.deployment_retry.outcome }}
+          LIVE_OUTCOME: ${{ steps.live_pages.outcome }}
+          LIVE_CONFIRMED: ${{ steps.live_pages.outputs.live_confirmed }}
+          PUBLISH_OUTCOME: ${{ steps.commit_success_outputs.outcome }}
+        run: node scripts/refresh/failure-summary.mjs
+
       - name: Restore last verified dashboard artifacts after failure
         id: failure_recovery
         if: failure() && steps.pacific_time.outputs.run_refresh == 'true' && steps.pacific_time.outputs.protected_slot != 'true' && steps.pilot_guard.outcome != 'failure'

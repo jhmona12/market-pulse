@@ -39,8 +39,9 @@ test("the monitor CLI exits unsuccessfully for the missed evening after midnight
   writeFileSync(join(root, "data/refresh-ledger.json"), JSON.stringify({ successfulTargets: ["2026-09-09-morning"] }));
   const result = spawnSync(process.execPath, ["scripts/monitor-refreshes.mjs"], {
     cwd: root, encoding: "utf8",
-    env: { ACTUAL_START_UTC_OVERRIDE: "2026-09-10T08:20:28Z", SCHEDULE_TIMEZONE: "America/Los_Angeles" }
+    env: { GITHUB_STEP_SUMMARY: join(root, "summary.md"), ACTUAL_START_UTC_OVERRIDE: "2026-09-10T08:20:28Z", SCHEDULE_TIMEZONE: "America/Los_Angeles" }
   });
   assert.equal(result.status, 1);
   assert.deepEqual(JSON.parse(result.stdout).missing, ["2026-09-09-evening"]);
+  assert.match(readFileSync(join(root, "summary.md"), "utf8"), /No confirmed repository publication: 2026-09-09-evening/);
 });
