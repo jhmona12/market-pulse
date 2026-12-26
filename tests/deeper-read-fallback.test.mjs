@@ -38,6 +38,13 @@ test("accepted AI analysis is preserved with source-owned attribution", async ()
       assert.equal(request.model, "gpt-6.2-sol");
       assert.equal(request.reasoning.effort, "low");
       assert.equal(request.text.format.type, "json_schema");
+      assert.equal(request.max_output_tokens, 2500);
+      const prefix = "Create Deeper Read from these candidates only:\n";
+      const prompt = request.input[0].content[0].text;
+      assert.ok(prompt.startsWith(prefix));
+      const context = { lookbackDays: 7, previousRefreshSources: [], candidates };
+      assert.deepEqual(JSON.parse(prompt.slice(prefix.length)), context);
+      assert.equal(prompt, prefix + JSON.stringify(context));
       return { ok: true, json: async () => ({ output_text: JSON.stringify({
       status: "ready", cards: [{
         sourceRef: "S1", title: "AI cannot override the source title", thesis,

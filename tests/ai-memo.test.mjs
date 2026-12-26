@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
-import { buildAiMemoInputPayload, buildAiRecommendationResponseSchema, memoGroundingFailures } from "../scripts/snapshot/ai-memo.mjs";
+import { buildAiContextPrompt, buildAiMemoInputPayload, buildAiRecommendationResponseSchema, memoGroundingFailures } from "../scripts/snapshot/ai-memo.mjs";
 import { deterministicRecommendationFallback } from "../scripts/update-data.mjs";
 
 const fixture = (name) => new URL(`./fixtures/${name}`, import.meta.url);
@@ -35,6 +35,21 @@ test("builds a bounded AI memo input payload from deterministic dashboard inputs
     rsi14: 61
   });
   assert.equal(payload.topMomentum.length, 2);
+  const prefix = "Create the AI strategy memo from this dashboard snapshot:";
+  const previousPrompt = prefix + "\n" + JSON.stringify(payload, null, 2);
+  const optimizedPrompt = buildAiContextPrompt(prefix, payload);
+  assert.equal(optimizedPrompt.slice(0, prefix.length + 1), prefix + "\n");
+  assert.deepEqual(JSON.parse(optimizedPrompt.slice(prefix.length + 1)), JSON.parse(previousPrompt.slice(prefix.length + 1)));
+  assert.ok(Buffer.byteLength(optimizedPrompt) < Buffer.byteLength(previousPrompt));
+});
+
+test("compact prompts preserve quotes, Unicode, whitespace inside evidence, nulls and duplicate references", () => {
+  const article = { id: "S1", excerpt: 'Quoted "evidence" with spaces  and a newline\n; CPI ±0.2% — café.', url: "https://example.com/a?x=1&y=2" };
+  const context = { sources: [article, article], unavailable: null, flags: [true, false, 0, -1, ""], nested: { validRefs: ["S1", "S1"], score: 0.123456 } };
+  const prefix = "Create Deeper Read from these candidates only:";
+  const prompt = buildAiContextPrompt(prefix, context);
+  assert.equal(prompt, prefix + "\n" + JSON.stringify(context));
+  assert.deepEqual(JSON.parse(prompt.slice(prefix.length + 1)), context);
 });
 
 test("builds dynamic AI response schema enums for symbols and source refs", async () => {
