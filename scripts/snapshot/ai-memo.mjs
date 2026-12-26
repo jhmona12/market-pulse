@@ -1,3 +1,5 @@
+import { MEMORY_PROMPT_BYTES } from "./research-memory.mjs";
+
 function fixedNumber(value, digits = 2) {
   const number = Number(value);
   return Number.isFinite(number) ? Number(number.toFixed(digits)) : null;
@@ -23,7 +25,8 @@ function buildAiMemoInputPayload({
   opportunities,
   compactCandidate,
   macroReleaseLookbackHours,
-  validRecommendationSymbols
+  validRecommendationSymbols,
+  priorResearchMemory
 }) {
   return {
     generatedAt,
@@ -108,7 +111,10 @@ function buildAiMemoInputPayload({
       .filter((item) => item.type === "etf")
       .slice(0, 10)
       .map(compactCandidate),
-    validRecommendationSymbols: [...new Set((validRecommendationSymbols || (companyContexts || []).map((item) => item.symbol)).filter(Boolean))]
+    validRecommendationSymbols: [...new Set((validRecommendationSymbols || (companyContexts || []).map((item) => item.symbol)).filter(Boolean))],
+    ...(Array.isArray(priorResearchMemory?.entries) && priorResearchMemory.entries.length &&
+      Buffer.byteLength(JSON.stringify({ priorResearchMemory }), "utf8") + 1 <= MEMORY_PROMPT_BYTES
+      ? { priorResearchMemory } : {})
   };
 }
 
