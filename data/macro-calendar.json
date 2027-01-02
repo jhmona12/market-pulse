@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2027-01-02T00:18:03.463Z",
+  "generatedAt": "2027-01-02T13:17:53.006Z",
   "window": {
-    "today": "2027-01-01",
+    "today": "2027-01-02",
     "lookbackDays": 7,
     "monthsAhead": 6,
-    "startDate": "2026-12-25",
-    "endDate": "2027-07-01"
+    "startDate": "2026-12-26",
+    "endDate": "2027-07-02"
   },
   "sources": [
     {
       "source": "BLS Employment Situation",
       "status": "fallback",
-      "eventCount": 6,
+      "eventCount": 7,
       "scraper": "bls-release-schedule"
     },
     {
@@ -301,6 +301,18 @@
       "source": "BLS",
       "importance": "High",
       "sourceUrl": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "sourceName": "BLS release schedule",
+      "scraper": "bls-release-schedule"
+    },
+    {
+      "date": "2027-07-02",
+      "time": "8:30 AM ET",
+      "event": "Employment Situation",
+      "title": "Employment Situation",
+      "referenceMonth": "2027-06",
+      "source": "BLS",
+      "importance": "High",
+      "sourceUrl": "https://www.bls.gov/schedule/news_release/empsit.htm",
       "sourceName": "BLS release schedule",
       "scraper": "bls-release-schedule"
     }
